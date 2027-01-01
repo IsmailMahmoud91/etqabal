@@ -1,18 +1,308 @@
 [
- {"slug":"fifth-settlement","nameAr":"التجمع الخامس","nameEn":"Fifth Settlement","wave":1,"boxes":[[29.975,31.40,30.05,31.54]]},
- {"slug":"first-third-settlement","nameAr":"التجمع الأول والثالث","nameEn":"First & Third Settlement","wave":1,"boxes":[[30.05,31.40,30.095,31.478]]},
- {"slug":"rehab","nameAr":"الرحاب","nameEn":"Al Rehab","wave":1,"boxes":[[30.045,31.478,30.078,31.515]]},
- {"slug":"madinaty","nameAr":"مدينتي","nameEn":"Madinaty","wave":1,"boxes":[[30.065,31.595,30.118,31.69]]},
- {"slug":"shorouk","nameAr":"الشروق","nameEn":"El Shorouk","wave":1,"boxes":[[30.118,31.56,30.20,31.665]]},
- {"slug":"nasr-city","nameAr":"مدينة نصر","nameEn":"Nasr City","wave":2,"boxes":[[30.025,31.305,30.085,31.39]]},
- {"slug":"heliopolis","nameAr":"مصر الجديدة","nameEn":"Heliopolis","wave":2,"boxes":[[30.078,31.30,30.112,31.345]]},
- {"slug":"nozha-sheraton","nameAr":"النزهة وشيراتون","nameEn":"El Nozha & Sheraton","wave":2,"boxes":[[30.085,31.345,30.145,31.42]]},
- {"slug":"maadi","nameAr":"المعادي وزهراء المعادي","nameEn":"Maadi & Zahraa El Maadi","wave":2,"boxes":[[29.935,31.235,29.99,31.345]]},
- {"slug":"mokattam","nameAr":"المقطم","nameEn":"Mokattam","wave":2,"boxes":[[29.99,31.275,30.03,31.345]]},
- {"slug":"katameya","nameAr":"القطامية","nameEn":"Katameya","wave":2,"boxes":[[29.955,31.345,30.0,31.40]]},
- {"slug":"new-capital-badr","nameAr":"العاصمة الإدارية والمستقبل وبدر","nameEn":"New Capital, Mostakbal & Badr","wave":3,"boxes":[[29.93,31.64,30.065,31.97],[30.10,31.665,30.20,31.78]]},
- {"slug":"zeitoun-kobba","nameAr":"الزيتون وحدائق القبة","nameEn":"El Zeitoun & Hadayek El Kobba","wave":3,"boxes":[[30.083,31.27,30.125,31.30],[30.112,31.30,30.125,31.315]]},
- {"slug":"ain-shams-matareya","nameAr":"عين شمس والمطرية","nameEn":"Ain Shams & El Matareya","wave":3,"boxes":[[30.112,31.30,30.155,31.345]]},
- {"slug":"shubra","nameAr":"شبرا وروض الفرج","nameEn":"Shubra & Rod El Farag","wave":3,"boxes":[[30.065,31.225,30.115,31.262]]},
- {"slug":"helwan-15may","nameAr":"حلوان و15 مايو","nameEn":"Helwan & 15 May","wave":3,"boxes":[[29.79,31.28,29.905,31.42]]}
+ {
+  "slug": "fifth-settlement",
+  "nameAr": "التجمع الخامس",
+  "nameEn": "Fifth Settlement",
+  "wave": 1,
+  "boxes": [
+   [
+    29.975,
+    31.4,
+    30.05,
+    31.54
+   ]
+  ]
+ },
+ {
+  "slug": "first-third-settlement",
+  "nameAr": "التجمع الأول والثالث",
+  "nameEn": "First & Third Settlement",
+  "wave": 1,
+  "boxes": [
+   [
+    30.05,
+    31.4,
+    30.095,
+    31.478
+   ]
+  ]
+ },
+ {
+  "slug": "rehab",
+  "nameAr": "الرحاب",
+  "nameEn": "Al Rehab",
+  "wave": 1,
+  "boxes": [
+   [
+    30.045,
+    31.478,
+    30.078,
+    31.515
+   ]
+  ]
+ },
+ {
+  "slug": "madinaty",
+  "nameAr": "مدينتي",
+  "nameEn": "Madinaty",
+  "wave": 1,
+  "boxes": [
+   [
+    30.065,
+    31.595,
+    30.118,
+    31.69
+   ]
+  ]
+ },
+ {
+  "slug": "shorouk",
+  "nameAr": "الشروق",
+  "nameEn": "El Shorouk",
+  "wave": 1,
+  "boxes": [
+   [
+    30.118,
+    31.56,
+    30.2,
+    31.665
+   ]
+  ]
+ },
+ {
+  "slug": "nasr-city",
+  "nameAr": "مدينة نصر",
+  "nameEn": "Nasr City",
+  "wave": 2,
+  "boxes": [
+   [
+    30.025,
+    31.305,
+    30.085,
+    31.39
+   ]
+  ]
+ },
+ {
+  "slug": "heliopolis",
+  "nameAr": "مصر الجديدة",
+  "nameEn": "Heliopolis",
+  "wave": 2,
+  "boxes": [
+   [
+    30.078,
+    31.3,
+    30.112,
+    31.345
+   ]
+  ]
+ },
+ {
+  "slug": "nozha-sheraton",
+  "nameAr": "النزهة وشيراتون",
+  "nameEn": "El Nozha & Sheraton",
+  "wave": 2,
+  "boxes": [
+   [
+    30.085,
+    31.345,
+    30.145,
+    31.42
+   ]
+  ]
+ },
+ {
+  "slug": "maadi",
+  "nameAr": "المعادي وزهراء المعادي",
+  "nameEn": "Maadi & Zahraa El Maadi",
+  "wave": 2,
+  "boxes": [
+   [
+    29.935,
+    31.235,
+    29.99,
+    31.345
+   ]
+  ]
+ },
+ {
+  "slug": "mokattam",
+  "nameAr": "المقطم",
+  "nameEn": "Mokattam",
+  "wave": 2,
+  "boxes": [
+   [
+    29.99,
+    31.275,
+    30.03,
+    31.345
+   ]
+  ]
+ },
+ {
+  "slug": "katameya",
+  "nameAr": "القطامية",
+  "nameEn": "Katameya",
+  "wave": 2,
+  "boxes": [
+   [
+    29.955,
+    31.345,
+    30.0,
+    31.4
+   ]
+  ]
+ },
+ {
+  "slug": "new-capital-badr",
+  "nameAr": "العاصمة الإدارية والمستقبل وبدر",
+  "nameEn": "New Capital, Mostakbal & Badr",
+  "wave": 3,
+  "boxes": [
+   [
+    29.93,
+    31.64,
+    30.065,
+    31.97
+   ],
+   [
+    30.1,
+    31.665,
+    30.2,
+    31.78
+   ]
+  ]
+ },
+ {
+  "slug": "zeitoun-kobba",
+  "nameAr": "الزيتون وحدائق القبة",
+  "nameEn": "El Zeitoun & Hadayek El Kobba",
+  "wave": 3,
+  "boxes": [
+   [
+    30.083,
+    31.27,
+    30.125,
+    31.3
+   ],
+   [
+    30.112,
+    31.3,
+    30.125,
+    31.315
+   ]
+  ]
+ },
+ {
+  "slug": "ain-shams-matareya",
+  "nameAr": "عين شمس والمطرية",
+  "nameEn": "Ain Shams & El Matareya",
+  "wave": 3,
+  "boxes": [
+   [
+    30.112,
+    31.3,
+    30.155,
+    31.345
+   ]
+  ]
+ },
+ {
+  "slug": "shubra",
+  "nameAr": "شبرا وروض الفرج",
+  "nameEn": "Shubra & Rod El Farag",
+  "wave": 3,
+  "boxes": [
+   [
+    30.065,
+    31.225,
+    30.115,
+    31.262
+   ]
+  ]
+ },
+ {
+  "slug": "helwan-15may",
+  "nameAr": "حلوان و15 مايو",
+  "nameEn": "Helwan & 15 May",
+  "wave": 3,
+  "boxes": [
+   [
+    29.79,
+    31.28,
+    29.905,
+    31.42
+   ]
+  ]
+ },
+ {
+  "slug": "salam-marg",
+  "nameAr": "السلام والمرج وجسر السويس",
+  "nameEn": "El Salam, El Marg & Gesr El Suez",
+  "wave": 4,
+  "boxes": [
+   [
+    30.145,
+    31.33,
+    30.22,
+    31.46
+   ]
+  ]
+ },
+ {
+  "slug": "downtown-zamalek",
+  "nameAr": "وسط البلد والزمالك",
+  "nameEn": "Downtown & Zamalek",
+  "wave": 4,
+  "boxes": [
+   [
+    30.03,
+    31.215,
+    30.075,
+    31.262
+   ]
+  ]
+ },
+ {
+  "slug": "sayeda-old-cairo",
+  "nameAr": "السيدة زينب ومصر القديمة",
+  "nameEn": "Sayeda Zeinab & Old Cairo",
+  "wave": 4,
+  "boxes": [
+   [
+    29.995,
+    31.22,
+    30.045,
+    31.275
+   ]
+  ]
+ },
+ {
+  "slug": "basatin-dar-elsalam",
+  "nameAr": "البساتين ودار السلام",
+  "nameEn": "El Basatin & Dar El Salam",
+  "wave": 4,
+  "boxes": [
+   [
+    29.965,
+    31.235,
+    29.995,
+    31.29
+   ]
+  ]
+ },
+ {
+  "slug": "waily-abbasia",
+  "nameAr": "الوايلي والعباسية والشرابية",
+  "nameEn": "El Waily, Abbasia & El Sharabiya",
+  "wave": 4,
+  "boxes": [
+   [
+    30.055,
+    31.262,
+    30.09,
+    31.3
+   ]
+  ]
+ }
 ]
