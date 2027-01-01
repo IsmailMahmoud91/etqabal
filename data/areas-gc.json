@@ -1,0 +1,306 @@
+[
+ {
+  "slug": "october",
+  "nameAr": "أكتوبر",
+  "nameEn": "october",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "haram",
+  "nameAr": "الهرم",
+  "nameEn": "Haram",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "faisal",
+  "nameAr": "فيصل",
+  "nameEn": "Faisal",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "al-ayat",
+  "nameAr": "العياط",
+  "nameEn": "Al Ayat",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "manshaet-el-qanater",
+  "nameAr": "منشأة القناطر",
+  "nameEn": "Manshaet El Qanater",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "aatfeh",
+  "nameAr": "اطفيح",
+  "nameEn": "Aatfeh",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "doki",
+  "nameAr": "الدقى",
+  "nameEn": "Doki",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "el-saf",
+  "nameAr": "الصف",
+  "nameEn": "El Saf",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "el-mohandeseen",
+  "nameAr": "المهندسين",
+  "nameEn": "El-Mohandeseen",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "north-giza",
+  "nameAr": "شمال الجيزة",
+  "nameEn": "North Giza",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "el-badrashein",
+  "nameAr": "البدرشين",
+  "nameEn": "El Badrashein",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "hadayek-el-ahram",
+  "nameAr": "حدائق الأهرام",
+  "nameEn": "Hadayek El ahram",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "al-warraq",
+  "nameAr": "الوراق",
+  "nameEn": "Al Warraq",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "imababa",
+  "nameAr": "إمبابة",
+  "nameEn": "Imababa",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "kirdasah",
+  "nameAr": "كرداسة",
+  "nameEn": "Kirdasah",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "omraneya",
+  "nameAr": "العمرانية",
+  "nameEn": "Omraneya",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "ausim",
+  "nameAr": "اوسيم",
+  "nameEn": "Ausim",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "abu-alnumros",
+  "nameAr": "ابو النمرس",
+  "nameEn": "Abu AlNumros",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "bolak-el-dakror",
+  "nameAr": "بولاق الدكرور",
+  "nameEn": "Bolak El-Dakror",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "agouza",
+  "nameAr": "العجوزة",
+  "nameEn": "Agouza",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "south-giza",
+  "nameAr": "جنوب الجيزة",
+  "nameEn": "South Giza",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "al-hawamdeyah",
+  "nameAr": "الحوامدية",
+  "nameEn": "Al Hawamdeyah",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "al-marioteya",
+  "nameAr": "المريوطية",
+  "nameEn": "Al-Marioteya",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "cairo-alexandria-desert-road",
+  "nameAr": "طريق القاهرة الأسكندرية الصحراوي",
+  "nameEn": "Cairo-Alexandria Desert Road",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "other-giza",
+  "nameAr": "أحياء أخرى في الجيزة",
+  "nameEn": "Other districts in Giza",
+  "city": "giza",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "banha",
+  "nameAr": "بنها",
+  "nameEn": "Banha",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "shebin-el-qanater",
+  "nameAr": "شبين القناطر",
+  "nameEn": "Shebin El-Qanater",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "toukh",
+  "nameAr": "طوخ",
+  "nameEn": "Toukh",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "al-khankah",
+  "nameAr": "الخانكة",
+  "nameEn": "Al Khankah",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "qalyub",
+  "nameAr": "قليوب",
+  "nameEn": "Qalyub",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "el-qanater-el-khairia",
+  "nameAr": "القناطر الخيرية",
+  "nameEn": "El-Qanater El-Khairia",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "el-obour",
+  "nameAr": "العبور",
+  "nameEn": "El-Obour",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "kafr-shokr",
+  "nameAr": "كفر شكر",
+  "nameEn": "Kafr Shokr",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "east-shabra-el-khema",
+  "nameAr": "غرب شبرا الخيمة",
+  "nameEn": "East Shabra El-Khema",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "west-shabra-el-khema",
+  "nameAr": "شرق شبرا الخيمة",
+  "nameEn": "West Shabra El-Khema",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "shabra-el-khema",
+  "nameAr": "شبرا الخيمة",
+  "nameEn": "Shabra El-Khema",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "qaha",
+  "nameAr": "قها",
+  "nameEn": "Qaha",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ },
+ {
+  "slug": "el-khosos",
+  "nameAr": "الخصوص",
+  "nameEn": "El-Khosos",
+  "city": "qalyubia",
+  "wave": 5,
+  "boxes": []
+ }
+]

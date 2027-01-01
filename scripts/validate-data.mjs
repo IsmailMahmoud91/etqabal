@@ -1,11 +1,14 @@
 // Fails the build when a record breaks the data rules (CI gate).
 import fs from "node:fs";
-import { plainName, km, areaDist, isArabic, PHONE_RE, EMAIL_RE, JUNK_EMAIL, cleanUrl, cleanSocial, networkOf, siteHost, NOT_OWN_SITE, FEE_MIN, FEE_MAX, FOREIGN_FEE_MIN, FOREIGN_FEE_MAX, feeOk, feeLineOk, junkReason, AZHAR_RE, nameKey, sameCoreConflict, completeness, FIELDS, ratingOk, RATING_MIN_COUNT, EASYSCHOOLS_RATING_MIN_COUNT, isCategoryFee, CATEGORY_FEE_NOTE } from "./lib-quality.mjs";
+import { sameLocality, inGreaterCairo, GC_BOUNDS, plainName, km, areaDist, isArabic, PHONE_RE, EMAIL_RE, JUNK_EMAIL, cleanUrl, cleanSocial, networkOf, siteHost, NOT_OWN_SITE, FEE_MIN, FEE_MAX, FOREIGN_FEE_MIN, FOREIGN_FEE_MAX, feeOk, feeLineOk, junkReason, AZHAR_RE, nameKey, sameCoreConflict, completeness, FIELDS, ratingOk, RATING_MIN_COUNT, EASYSCHOOLS_RATING_MIN_COUNT, isCategoryFee, CATEGORY_FEE_NOTE } from "./lib-quality.mjs";
 const root = new URL("..", import.meta.url).pathname;
 const schools = JSON.parse(fs.readFileSync(root + "data/generated/schools.json", "utf8"));
-const areaList = JSON.parse(fs.readFileSync(root + "data/areas.json", "utf8"));
+const areaList = JSON.parse(fs.readFileSync(root + "data/generated/areas.json", "utf8")); // data/areas.json + data/areas-gc.json, merged by build-data
+const cityList = JSON.parse(fs.readFileSync(root + "data/cities.json", "utf8")), cities = new Set(cityList.map((c) => c.slug));
+const handMade = JSON.parse(fs.readFileSync(root + "data/areas.json", "utf8"));
 const stats = JSON.parse(fs.readFileSync(root + "data/generated/stats.json", "utf8"));
 const areas = new Set(areaList.map((a) => a.slug));
+const boxed = new Set(areaList.filter((a) => a.boxes.length).map((a) => a.slug)), cityOf = Object.fromEntries(areaList.map((a) => [a.slug, a.city]));
 const TYPES = new Set(["gov", "exp", "private", "lang", "intl", "azhar", null]);
 const KINDS = new Set(["school", "nursery", "higher"]);
 const SOCIAL = new Set(["facebook", "instagram", "youtube", "linkedin"]);
@@ -24,16 +27,16 @@ for (const s of schools) {
   for (const x of s.sources || []) if (!/^https?:\/\//.test(x.url) || !/^\d{4}-\d{2}-\d{2}$/.test(x.date)) e("source needs url and date");
   if (new Set((s.sources || []).map((x) => x.url)).size !== (s.sources || []).length) e("the same source is listed twice");
   for (const f of s.fees || []) if (!(f.amount > 0) || !f.grade || !f.year || !/^https?:\/\//.test(f.sourceUrl || "")) e("fee needs amount, grade, year and sourceUrl");
-  if (s.lat != null && (s.lat < 29.5 || s.lat > 30.5 || s.lng < 31 || s.lng > 32.1)) e("coordinates outside Greater Cairo");
+  if (s.lat != null && !inGreaterCairo(s.lat, s.lng)) e(`coordinates outside Greater Cairo (lat ${GC_BOUNDS.s}-${GC_BOUNDS.n}, lng ${GC_BOUNDS.w}-${GC_BOUNDS.e})`);
   for (const u of [s.website, ...Object.values(s.social || {})]) if (u && !/^https?:\/\//.test(u)) e(`bad url ${u}`);
 
   // ── quality rules ──
   // names: a real place a parent can apply to
   { const why = junkReason(s); if (why) e(`not an education place or junk name (${why})`); }
   if (s.nameEn && isArabic(s.nameEn)) e("Arabic name in the English slot");
-  // coordinates must agree with the area (boxes are approximate, so 3 km of slack)
+  // coordinates must agree with the area (boxes are approximate, so 3 km of slack); an area generated from a district has no boxes, so no check
   if ((s.lat == null) !== (s.lng == null)) e("lat and lng must come together");
-  if (s.lat != null && areas.has(s.area) && areaDist(areaList, s.area, s.lat, s.lng) > 3) e(`coordinates are ${areaDist(areaList, s.area, s.lat, s.lng).toFixed(1)} km away from area ${s.area}`);
+  if (s.lat != null && boxed.has(s.area) && areaDist(areaList, s.area, s.lat, s.lng) > 3) e(`coordinates are ${areaDist(areaList, s.area, s.lat, s.lng).toFixed(1)} km away from area ${s.area}`);
   // phones: normalised, no repeats
   for (const p of s.phones || []) if (!PHONE_RE.test(p)) e(`phone not normalised: ${p}`);
   if (new Set(s.phones || []).size !== (s.phones || []).length) e("phone repeated inside the record");
@@ -66,25 +69,41 @@ for (const s of schools) {
 }
 // Duplicates: the same name, kind and area twice is one place (unless both are mapped more than 1 km apart,
 // or the two names disagree on gender / stage / shift / type, which makes them branches or sections).
+// Inside an "other districts" area the district must match too (sameLocality).
 {
   const byName = new Map();
   for (const s of schools) for (const n of new Set([s.nameAr, s.nameEn].filter(Boolean).map(plainName))) { const k = `${s.kind}|${s.area}|${n}`; (byName.get(k) || byName.set(k, []).get(k)).push(s); }
   const seen = new Set();
   for (const [k, l] of byName) for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) {
     const a = l[i], b = l[j], d = km(a, b), pair = `${a.id}|${b.id}`;
-    if (a === b || seen.has(pair) || (d != null && d > 1)) continue;
+    if (a === b || seen.has(pair) || (d != null && d > 1) || !sameLocality(a, b)) continue;
     const ka = [a.nameAr, a.nameEn].filter(Boolean).map((n) => nameKey(n, a.area)), kb = [b.nameAr, b.nameEn].filter(Boolean).map((n) => nameKey(n, b.area));
     if (ka.some((x) => kb.some((y) => sameCoreConflict(x, y)))) continue;
     seen.add(pair); errs.push(`${a.slug} and ${b.slug}: duplicate records (${k.split("|")[2]})`);
   }
 }
+// areas and cities: unique ASCII slugs, every area in a known city, the hand-made list carried over untouched
+{
+  const seenA = new Set();
+  for (const a of areaList) {
+    if (!/^[a-z0-9-]+$/.test(a.slug || "")) errs.push(`area ${a.slug}: slug must be lower-case ASCII`);
+    if (seenA.has(a.slug)) errs.push(`area ${a.slug}: listed twice`); seenA.add(a.slug);
+    if (!a.nameAr || !String(a.nameAr).trim()) errs.push(`area ${a.slug}: no Arabic name`);
+    if (!cities.has(a.city)) errs.push(`area ${a.slug}: city "${a.city}" is not in data/cities.json`);
+    if (!Array.isArray(a.boxes) || a.boxes.some((b) => !Array.isArray(b) || b.length !== 4 || b.some((x) => typeof x !== "number"))) errs.push(`area ${a.slug}: boxes must be a list of [south, west, north, east]`);
+  }
+  if (new Set(cityList.map((c) => c.slug)).size !== cityList.length || cityList.some((c) => !/^[a-z0-9-]+$/.test(c.slug || "") || !c.nameAr)) errs.push("cities.json: every city needs a unique ASCII slug and an Arabic name");
+  if (JSON.stringify(areaList.slice(0, handMade.length)) !== JSON.stringify(handMade)) errs.push("generated/areas.json must start with data/areas.json exactly as it is");
+}
 // stats.json must carry the coverage table the site and the quality report read
 {
   const c = stats.coverage;
-  if (!c || !c.overall || !c.perKind || !c.perArea) errs.push("stats.json: coverage is missing");
+  if (!c || !c.overall || !c.perKind || !c.perArea || !c.perCity || !stats.perCity) errs.push("stats.json: coverage or perCity is missing");
   else {
     for (const a of areas) if (!c.perArea[a]) errs.push(`stats.json: no coverage for area ${a}`);
     for (const k of KINDS) if (!c.perKind[k]) errs.push(`stats.json: no coverage for kind ${k}`);
+    for (const ci of cities) { const n = schools.filter((s) => cityOf[s.area] === ci).length; if (stats.perCity[ci] !== n || c.perCity[ci]?.records !== n) errs.push(`stats.json: perCity.${ci} does not match schools.json (${n})`); }
+    if (Object.values(stats.perCity).reduce((t, n) => t + n, 0) !== schools.length) errs.push("stats.json: perCity does not add up to the total");
     for (const f of Object.keys(FIELDS)) if (!(f in c.overall)) errs.push(`stats.json: coverage lacks field ${f}`);
     if (c.overall.records !== schools.length || stats.total !== schools.length) errs.push("stats.json: totals do not match schools.json");
   }

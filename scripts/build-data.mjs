@@ -6,10 +6,15 @@
 //   3. kind and type are corrected from evidence in the name (typeAuto stays true when the type is inferred);
 //   4. every record gets a completeness score and the list is sorted by it.
 import fs from "node:fs";
-import { fold, plainName, km, boxArea, areaDist, isArabic, normPhones, LEGACY_PHONE, cleanLinks, cleanEmail, siteHost, NOT_OWN_SITE, networkOf, feeOk, feeLineOk, junkReason, classify, AZHAR_RE, nameKey, compareKeys, sameCoreConflict, typeClassOf, FIELDS, completeness, ratingOk, betterRating, CATEGORY_FEE_NOTE } from "./lib-quality.mjs";
+import { sameLocality, fold, plainName, km, boxArea, areaDist, isArabic, normPhones, LEGACY_PHONE, cleanLinks, cleanEmail, siteHost, NOT_OWN_SITE, networkOf, feeOk, feeLineOk, junkReason, classify, AZHAR_RE, nameKey, compareKeys, sameCoreConflict, typeClassOf, FIELDS, completeness, ratingOk, betterRating, CATEGORY_FEE_NOTE } from "./lib-quality.mjs";
 const root = new URL("..", import.meta.url).pathname;
 const rd = (p) => JSON.parse(fs.readFileSync(root + p, "utf8"));
-const areas = rd("data/areas.json");
+// Areas: the hand-made Cairo ones (data/areas.json, with boxes) + the districts the Greater Cairo import generated (data/areas-gc.json, no boxes).
+const cities = rd("data/cities.json");
+const gcAreas = fs.existsSync(root + "data/areas-gc.json") ? rd("data/areas-gc.json") : [];
+const areas = [...rd("data/areas.json"), ...gcAreas];
+{ const seenA = new Set(); for (const a of areas) { if (seenA.has(a.slug)) throw new Error(`area slug listed twice: ${a.slug}`); seenA.add(a.slug); if (!cities.some((c) => c.slug === a.city)) throw new Error(`area ${a.slug}: unknown city ${a.city}`); } }
+const cityOf = Object.fromEntries(areas.map((a) => [a.slug, a.city]));
 const osm = rd("data/raw/osm-cairo.json");
 const osmDate = (osm.osm3s?.timestamp_osm_base || "").slice(0, 10);
 const curatedDir = root + "data/curated/";
@@ -50,7 +55,11 @@ const isOsm = (r) => (r.id || "").startsWith("osm-"); // its coordinates were ma
 //    (or, for gender/stage, to share a phone); boys and girls branches, shifts and sections of different types are never merged.
 function matchPair(a, b, crossArea) {
   if ((a.kind === "higher") !== (b.kind === "higher")) return null;
-  const d = km(a, b), sameArea = a.area === b.area;
+  const d = km(a, b), sameArea = sameLocality(a, b);
+  // Cheap way out first (this runs for every pair of records): two places in different areas can only be one place when both are
+  // mapped within 1 km of each other, or when one has no coordinates and the area of exactly one of them was only guessed from text.
+  // Every rule below already requires one of these, so this changes no result; it only skips the name comparison.
+  if (!sameArea && !(d != null && d <= 1) && !(crossArea && d == null && !!a._loose !== !!b._loose)) return null;
   const sharedPhone = a._phones.some((p) => b._phones.includes(p)), sharedSite = !!a._site && a._site === b._site;
   const close = d != null && d <= 0.3;
   const phoneEvid = sharedPhone && (d != null ? d <= 0.3 : sameArea);
@@ -293,6 +302,7 @@ for (const s of final) { let k = s.slug, i = 2; while (seen.has(k)) k = `${s.slu
 // Richest records first, so lists and the home page open on the places a parent can actually decide about.
 final.sort((a, b) => b.completeness - a.completeness || (b.curated ? 1 : 0) - (a.curated ? 1 : 0) || (a.nameAr || a.nameEn).localeCompare(b.nameAr || b.nameEn, "ar"));
 fs.mkdirSync(root + "data/generated", { recursive: true });
+fs.writeFileSync(root + "data/generated/areas.json", JSON.stringify(areas));
 fs.writeFileSync(root + "data/generated/schools.json", JSON.stringify(final));
 if (!fs.existsSync(root + "data/generated/previews.json")) fs.writeFileSync(root + "data/generated/previews.json", "{}");
 
@@ -305,15 +315,17 @@ const coverage = {
   fields: Object.fromEntries(Object.entries(FIELDS).map(([k, f]) => [k, { weight: f.w, kinds: f.kinds }])),
   overall: cover(final),
   perKind: Object.fromEntries(KINDS.map((k) => [k, cover(final.filter((s) => s.kind === k))])),
+  perCity: Object.fromEntries(cities.map((c) => [c.slug, cover(final.filter((s) => cityOf[s.area] === c.slug))])),
   perArea: Object.fromEntries(areas.map((a) => [a.slug, cover(final.filter((s) => s.area === a.slug))])),
   perAreaKind: Object.fromEntries(areas.map((a) => [a.slug, Object.fromEntries(KINDS.map((k) => [k, cover(final.filter((s) => s.area === a.slug && s.kind === k))]))])),
 };
 const per = Object.fromEntries(areas.map((a) => [a.slug, final.filter((s) => s.area === a.slug).length]));
+const perCity = Object.fromEntries(cities.map((c) => [c.slug, final.filter((s) => cityOf[s.area] === c.slug).length]));
 const perKind = Object.fromEntries(KINDS.map((k) => [k, final.filter((s) => s.kind === k).length]));
 const perType = {}; for (const s of final) if (s.kind === "school") bump(perType, s.type || "unknown");
 const built = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(root + "data/generated/stats.json", JSON.stringify({ total: final.length, curated: final.filter((s) => s.curated).length, sourced: final.filter((s) => s.sources.length > 1 || !s.id.startsWith("osm")).length, perArea: per, perKind, perType, osmDate, built, coverage }));
+fs.writeFileSync(root + "data/generated/stats.json", JSON.stringify({ total: final.length, curated: final.filter((s) => s.curated).length, sourced: final.filter((s) => s.sources.length > 1 || !s.id.startsWith("osm")).length, perArea: per, perCity, perKind, perType, osmDate, built, coverage }));
 if (fs.existsSync(root + "data/easyschools-import-stats.json")) Q.easyschoolsImport = rd("data/easyschools-import-stats.json");
-Q.output = { total: final.length, perKind, perType, perArea: per, multiSource: final.filter((s) => new Set(srcOf(s)).size > 1).length };
+Q.output = { total: final.length, perKind, perType, perCity, perArea: per, multiSource: final.filter((s) => new Set(srcOf(s)).size > 1).length };
 fs.writeFileSync(root + "data/generated/quality.json", JSON.stringify(Q, null, 1));
-console.log(`schools: ${final.length} (curated merged ${merged}, added ${added}; duplicates merged ${Q.merged.total}, dropped ${Q.dropped.total})`, per);
+console.log(`schools: ${final.length} (curated merged ${merged}, added ${added}; duplicates merged ${Q.merged.total}, dropped ${Q.dropped.total})`, perCity, gcAreas.length ? `${areas.length} areas` : per);

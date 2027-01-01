@@ -1,5 +1,5 @@
 import type { Rating, School } from "./types";
-import areasJson from "@/data/areas.json";
+import areasJson from "@/data/generated/areas.json";
 export const TYPE: Record<string, string> = { gov: "حكومي", exp: "رسمي لغات (تجريبي)", private: "خاص", lang: "لغات", intl: "دولي (إنترناشونال)", azhar: "أزهري" };
 export const KIND: Record<string, string> = { school: "مدرسة", nursery: "حضانة", higher: "جامعة أو معهد" };
 export const KINDS: Record<string, string> = { school: "المدارس", nursery: "الحضانات", higher: "الجامعات والمعاهد" };
@@ -14,9 +14,11 @@ export const egp = (n: number, cur?: string) => n.toLocaleString("en-US") + " " 
 
 // ---- Card / results helpers (derived only from what the record already says; nothing is guessed) ----
 
-const AREA_NAMES: Record<string, string> = Object.fromEntries((areasJson as { slug: string; nameAr: string }[]).map((a) => [a.slug, a.nameAr]));
+const AREA_LIST = areasJson as { slug: string; nameAr: string; city: string; wave: number }[];
+const AREA_NAMES: Record<string, string> = Object.fromEntries(AREA_LIST.map((a) => [a.slug, a.nameAr]));
 export const areaLabel = (slug: string) => AREA_NAMES[slug] || slug;
-export const WAVE1: string[] = (areasJson as { slug: string; wave: number }[]).filter((a) => a.wave === 1).map((a) => a.slug);
+export const AREA_CITY: Record<string, string> = Object.fromEntries(AREA_LIST.map((a) => [a.slug, a.city]));
+export const WAVE1: string[] = AREA_LIST.filter((a) => a.wave === 1).map((a) => a.slug);
 
 export type FeeInfo = { min: number; max: number; cur: string; src: string; year?: string };
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
@@ -78,14 +80,44 @@ export const fmtRating = (v: number) => v.toFixed(1);
 export const ratingCount = (n: number) => (n === 1 ? "تقييم واحد" : n === 2 ? "تقييمين" : n <= 10 ? `${n} تقييمات` : `${n.toLocaleString("en-US")} تقييم`);
 // Top rated first: only ratings with enough votes are ranked (by value, then by count); everything else keeps its order after them.
 export const byRating = <T extends { rating: Rating | null }>(a: T, b: T) => { const ok = (x: T) => (x.rating && x.rating.count >= RATING_MIN ? x.rating : null), ra = ok(a), rb = ok(b); return ra && rb ? rb.value - ra.value || rb.count - ra.count : ra ? -1 : rb ? 1 : 0; };
+// Monogram colour: an index into the 5 tones, fixed by the record id so a place keeps its colour on every page.
+export const TONES = 5;
+export const toneOf = (id: string) => [...id].reduce((a, c) => a + c.charCodeAt(0), 0) % TONES;
 // The slim record cards, results and compare work on, so phones do not download every fee row and source of every place.
 export type CardSchool = {
-  id: string; slug: string; nameAr: string | null; nameEn: string | null; kind: School["kind"]; type: School["type"]; gender: School["gender"]; curricula: string[]; area: string;
+  tone: number; slug: string; nameAr: string | null; nameEn: string | null; kind: School["kind"]; type: School["type"]; gender: School["gender"]; curricula: string[]; area: string; city: string;
   lat: number | null; lng: number | null; phone: string | null; wa: string | null; website: string | null; adm: string | null; stages: string[]; stagesText: string | null;
   fee: FeeInfo | null; rating: Rating | null; preview?: string | null; fbPic?: string | null; status: School["status"]; checked: string; score: number;
 };
 export const slim = (s: School): CardSchool => ({
-  id: s.id, slug: s.slug, nameAr: s.nameAr, nameEn: s.nameEn, kind: s.kind, type: s.type, gender: s.gender, curricula: s.curricula, area: s.area, lat: s.lat, lng: s.lng,
+  tone: toneOf(s.id), slug: s.slug, nameAr: s.nameAr, nameEn: s.nameEn, kind: s.kind, type: s.type, gender: s.gender, curricula: s.curricula, area: s.area, city: AREA_CITY[s.area] || "", lat: s.lat, lng: s.lng,
   phone: s.phones[0] || null, wa: waNumber(s.phones), website: s.website, adm: s.admission?.url || null, stages: stageSet(s), stagesText: stagesText(s), fee: feeOf(s), rating: ratingOf(s),
   preview: s.preview || null, fbPic: s.fbPic || null, status: s.status, checked: s.checked, score: scoreOf(s),
 });
+
+// ---- Wire format of the slim record (data/cards.json and the "similar" rail on school pages) ----
+// Short keys, and nothing that is empty or can be rebuilt: the city comes from the area, the WhatsApp number from the phone,
+// the stages line from the stages, the Facebook picture from the page id. pack() and unpack() are exact inverses (checked at build).
+const ST = "kpms", FB_PIC = /^https:\/\/graph\.facebook\.com\/([^/]+)\/picture\?type=large$/;
+const stagesLine = (st: string[]) => (st.length ? st.map((x) => STAGE[x] || x).join(" · ") : null);
+export type PackedCard = { s: string; a: string; c: number; t?: number; n?: string; e?: string; k?: "n" | "h"; y?: string; g?: string; u?: string[]; l?: [number, number]; p?: string; w?: string; o?: string; d?: string; st?: string; x?: string | 0; f?: [number, number, string, string?, string?]; r?: [number, number, string, string, string]; v?: string; b?: string; bu?: string; q?: string; h: string };
+export function pack(c: CardSchool): PackedCard {
+  const o: PackedCard = { s: c.slug, a: c.area, c: c.score, h: c.checked };
+  if (c.tone) o.t = c.tone; if (c.nameAr) o.n = c.nameAr; if (c.nameEn) o.e = c.nameEn; if (c.kind !== "school") o.k = c.kind === "nursery" ? "n" : "h";
+  if (c.type) o.y = c.type; if (c.gender) o.g = c.gender; if (c.curricula.length) o.u = c.curricula; if (c.lat != null && c.lng != null) o.l = [c.lat, c.lng];
+  if (c.phone) o.p = c.phone; if (c.wa !== waNumber(c.phone ? [c.phone] : [])) o.w = c.wa || ""; if (c.website) o.o = c.website; if (c.adm) o.d = c.adm;
+  if (c.stages.length) o.st = c.stages.map((x) => ST[ORDER.indexOf(x)]).join(""); if (c.stagesText !== stagesLine(c.stages)) o.x = c.stagesText || 0;
+  if (c.fee) { o.f = [c.fee.min, c.fee.max, c.fee.src]; if (c.fee.cur !== "EGP" || c.fee.year) o.f.push(c.fee.cur); if (c.fee.year) o.f.push(c.fee.year); }
+  if (c.rating) o.r = [c.rating.value, c.rating.count, c.rating.source, c.rating.url, c.rating.date];
+  if (c.preview) o.v = c.preview; if (c.fbPic) { const m = c.fbPic.match(FB_PIC); if (m) o.b = m[1]; else o.bu = c.fbPic; } if (c.status !== "auto") o.q = c.status;
+  return o;
+}
+export function unpack(o: PackedCard): CardSchool {
+  const stages = [...(o.st || "")].map((x) => ORDER[ST.indexOf(x)]), phone = o.p || null;
+  return {
+    tone: o.t || 0, slug: o.s, nameAr: o.n || null, nameEn: o.e || null, kind: o.k === "n" ? "nursery" : o.k === "h" ? "higher" : "school", type: (o.y || null) as School["type"], gender: (o.g || null) as School["gender"],
+    curricula: o.u || [], area: o.a, city: AREA_CITY[o.a] || "", lat: o.l ? o.l[0] : null, lng: o.l ? o.l[1] : null, phone, wa: o.w !== undefined ? o.w || null : waNumber(phone ? [phone] : []), website: o.o || null, adm: o.d || null,
+    stages, stagesText: o.x !== undefined ? o.x || null : stagesLine(stages), fee: o.f ? { min: o.f[0], max: o.f[1], src: o.f[2], cur: o.f[3] || "EGP", ...(o.f[4] ? { year: o.f[4] } : {}) } : null,
+    rating: o.r ? { value: o.r[0], count: o.r[1], source: o.r[2], url: o.r[3], date: o.r[4] } : null, preview: o.v || null, fbPic: o.b ? `https://graph.facebook.com/${o.b}/picture?type=large` : o.bu || null, status: (o.q || "auto") as School["status"], checked: o.h, score: o.c,
+  };
+}

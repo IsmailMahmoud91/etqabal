@@ -1,6 +1,8 @@
+"use client";
+// Client components on purpose: the header and footer are the same on every page, and as client components they are not
+// repeated inside each page's inline data (about 4 KB less per page, twice: the HTML and the .txt payload).
 import Link from "next/link";
-import { REPO } from "@/lib/data";
-const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+import { BASE as base, REPO } from "@/lib/site";
 const NAV = [["المدارس", "/schools/?kind=school"], ["الحضانات", "/schools/?kind=nursery"], ["الجامعات والمعاهد", "/schools/?kind=higher"], ["المناطق", "/areas/"], ["قارن", "/compare/"], ["إزاي بنوثّق", "/about/"]];
 export function Header() {
   return (
@@ -12,11 +14,11 @@ export function Header() {
     </header>
   );
 }
-export function Footer() {
+export function Footer({ coverage }: { coverage: string }) {
   return (
     <footer className="site-footer">
       <div className="wrap cols">
-        <div><b className="f-brand">اتقبل</b><p>دليل حضانات ومدارس وجامعات القاهرة. كل معلومة عليها مصدرها وتاريخها، واللي مش متأكدين منه بنقول عليه.</p></div>
+        <div><b className="f-brand">اتقبل</b><p>دليل حضانات ومدارس وجامعات {coverage}. كل معلومة عليها مصدرها وتاريخها، واللي مش متأكدين منه بنقول عليه.</p></div>
         <div><b>تصفّح</b>{NAV.map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}</div>
         <div><b>ساعدنا نظبط البيانات</b><a href={`${REPO}/issues/new`}>بلّغ عن معلومة غلط أو ناقصة</a><Link href="/about/">مصادر البيانات وطريقة التوثيق</Link></div>
       </div>

@@ -322,3 +322,8 @@ table { border-collapse: collapse; width: 100%; } th, td { text-align: start; pa
   .demo-banner { font-size: 13px; text-align: start; }
 }
 .compare td .stamp { white-space: normal; }
+
+/* Greater Cairo: city groups on the areas page and on the home page, and the results loading state */
+.city-group { scroll-margin-top: 80px; } .city-group > section { display: flex; flex-direction: column; gap: 10px; } .city-group h3 { font-size: 15px; color: var(--muted); }
+.city-pills { display: flex; flex-direction: column; gap: 14px; } .city-pills h3 { font-size: 15px; margin-bottom: 6px; } .city-pills h3 a { color: var(--ink); } .city-pills h3 small { font-weight: 400; font-size: 13px; color: var(--muted); }
+.loading { min-height: 40vh; }

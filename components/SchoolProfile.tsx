@@ -1,3 +1,7 @@
+"use client";
+// A client component on purpose. As a server component its whole rendered tree was written twice more into every school page
+// (the inline payload in the HTML and the .txt payload); as a client component only its props are: the record and six packed cards.
+// Nothing here may import lib/data (that would put every record into the browser bundle).
 import Link from "next/link";
 import BackLink from "@/components/BackLink";
 import CompareButton from "@/components/CompareButton";
@@ -6,13 +10,14 @@ import Fees from "@/components/Fees";
 import ReviewsPanel from "@/components/Reviews";
 import { RatingLine } from "@/components/Stars";
 import { Icon, Mono, SchoolCard, Stamp } from "@/components/ui";
-import { REPO, areaName } from "@/lib/data";
+import { REPO } from "@/lib/site";
 import type { Review, School } from "@/lib/types";
-import { CURR, GENDER, KIND, KINDS, SOCIAL, TYPE, feeFull, feeOf, monthAr, ratingOf, stagesText, telHref, title, waNumber, type CardSchool } from "@/lib/labels";
+import { CURR, GENDER, KIND, KINDS, SOCIAL, TYPE, feeFull, feeOf, monthAr, ratingOf, stagesText, telHref, title, waNumber, areaLabel, unpack, type PackedCard } from "@/lib/labels";
 
 // The whole profile of one place. Used by the real school pages and by the fictional /demo/ page, so the demo is a true preview.
-export default function SchoolProfile({ s, similar, reviews, demo }: { s: School; similar: CardSchool[]; reviews: Review[]; demo?: boolean }) {
-  const name = title(s), typeLabel = s.type ? TYPE[s.type] : null, fee = feeOf(s), stages = stagesText(s), wa = waNumber(s.phones), area = demo ? "منطقة تجريبية" : areaName(s.area), rating = ratingOf(s);
+export default function SchoolProfile({ s, similar: packed, reviews, demo }: { s: School; similar: PackedCard[]; reviews: Review[]; demo?: boolean }) {
+  const similar = packed.map(unpack);
+  const name = title(s), typeLabel = s.type ? TYPE[s.type] : null, fee = feeOf(s), stages = stagesText(s), wa = waNumber(s.phones), area = demo ? "منطقة تجريبية" : areaLabel(s.area), rating = ratingOf(s);
   const social = Object.entries(s.social || {}).filter(([, v]) => v) as [string, string][];
   const d = 0.006, hasPos = s.lat != null && s.lng != null;
   const fb = s.social?.facebook && /facebook\.com\/[^/?#]+/.test(s.social.facebook) && !/sharer|share\//.test(s.social.facebook) ? s.social.facebook : null;

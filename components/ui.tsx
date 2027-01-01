@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { School } from "@/lib/types";
-import { STATUS, TYPE, KIND, CURR, GENDER, monthAr, title, areaLabel, feeShort, telHref, type CardSchool } from "@/lib/labels";
+import { STATUS, TYPE, KIND, CURR, GENDER, monthAr, title, areaLabel, feeShort, telHref, toneOf, type CardSchool } from "@/lib/labels";
 import { CompareToggle } from "./CompareButton";
 import Logo from "./Logo";
 import Thumb from "./Thumb";
@@ -19,9 +19,10 @@ export function Missing({ what }: { what: string }) {
   return <p className="missing"><Stamp status="stale" /> {what} مش متوفرة عندنا لسه بمصدر موثوق. مش هنكتب رقم من غير مصدر.</p>;
 }
 const TONE = ["#1f5f52", "#3d6fae", "#84487a", "#47607a", "#1c7350"];
-export function Mono({ s, size = 52 }: { s: Pick<School, "nameAr" | "nameEn" | "id"> & { website?: string | null; fbPic?: string | null }; size?: number }) {
+// `tone` (slim card records) or `id` (full records) picks the colour; both give the same one for the same place.
+export function Mono({ s, size = 52 }: { s: Pick<School, "nameAr" | "nameEn"> & { id?: string; tone?: number; website?: string | null; fbPic?: string | null }; size?: number }) {
   const n = (s.nameAr || s.nameEn || "").replace(/^(المدرسة|المدارس|مدرسة|مدرسه|مدارس|حضانة|حضانه|روضة|معهد|معاهد|جامعة|كلية|أكاديمية|the)\s+/i, "");
-  const tone = TONE[[...s.id].reduce((a, c) => a + c.charCodeAt(0), 0) % TONE.length];
+  const tone = TONE[s.tone ?? toneOf(s.id || "")];
   return <Logo website={s.website || null} fbPic={s.fbPic} size={size}><span className="mono" aria-hidden="true" style={{ width: size, height: size, fontSize: size * 0.46, background: tone }}>{n.replace(/^ال/, "").slice(0, 1).toUpperCase()}</span></Logo>;
 }
 export function Lens({ size = 200, className = "" }: { size?: number; className?: string }) {
@@ -74,4 +75,13 @@ const PATHS: Record<string, string> = {
 };
 export function Icon({ name }: { name: string }) {
   return <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d={PATHS[name]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+// Options of an area <select>: one city = a flat list; several cities and none chosen = grouped by city.
+export type AreaOpt = { slug: string; nameAr: string; city: string; count?: number };
+export type CityOpt = { slug: string; nameAr: string; count?: number };
+export function AreaOptions({ areas, cities, city }: { areas: AreaOpt[]; cities: CityOpt[]; city: string }) {
+  const opt = (a: AreaOpt) => <option key={a.slug} value={a.slug}>{a.nameAr}{a.count != null ? ` (${a.count})` : ""}</option>;
+  if (city) return <>{areas.filter((a) => a.city === city).map(opt)}</>;
+  if (cities.length < 2) return <>{areas.map(opt)}</>;
+  return <>{cities.map((c) => <optgroup key={c.slug} label={c.nameAr}>{areas.filter((a) => a.city === c.slug).map(opt)}</optgroup>)}</>;
 }

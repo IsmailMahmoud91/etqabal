@@ -3,6 +3,7 @@
   "slug": "fifth-settlement",
   "nameAr": "التجمع الخامس",
   "nameEn": "Fifth Settlement",
+  "city": "cairo",
   "wave": 1,
   "boxes": [
    [
@@ -17,6 +18,7 @@
   "slug": "first-third-settlement",
   "nameAr": "التجمع الأول والثالث",
   "nameEn": "First & Third Settlement",
+  "city": "cairo",
   "wave": 1,
   "boxes": [
    [
@@ -31,6 +33,7 @@
   "slug": "rehab",
   "nameAr": "الرحاب",
   "nameEn": "Al Rehab",
+  "city": "cairo",
   "wave": 1,
   "boxes": [
    [
@@ -45,6 +48,7 @@
   "slug": "madinaty",
   "nameAr": "مدينتي",
   "nameEn": "Madinaty",
+  "city": "cairo",
   "wave": 1,
   "boxes": [
    [
@@ -59,6 +63,7 @@
   "slug": "shorouk",
   "nameAr": "الشروق",
   "nameEn": "El Shorouk",
+  "city": "cairo",
   "wave": 1,
   "boxes": [
    [
@@ -73,6 +78,7 @@
   "slug": "nasr-city",
   "nameAr": "مدينة نصر",
   "nameEn": "Nasr City",
+  "city": "cairo",
   "wave": 2,
   "boxes": [
    [
@@ -87,6 +93,7 @@
   "slug": "heliopolis",
   "nameAr": "مصر الجديدة",
   "nameEn": "Heliopolis",
+  "city": "cairo",
   "wave": 2,
   "boxes": [
    [
@@ -101,6 +108,7 @@
   "slug": "nozha-sheraton",
   "nameAr": "النزهة وشيراتون",
   "nameEn": "El Nozha & Sheraton",
+  "city": "cairo",
   "wave": 2,
   "boxes": [
    [
@@ -115,6 +123,7 @@
   "slug": "maadi",
   "nameAr": "المعادي وزهراء المعادي",
   "nameEn": "Maadi & Zahraa El Maadi",
+  "city": "cairo",
   "wave": 2,
   "boxes": [
    [
@@ -129,6 +138,7 @@
   "slug": "mokattam",
   "nameAr": "المقطم",
   "nameEn": "Mokattam",
+  "city": "cairo",
   "wave": 2,
   "boxes": [
    [
@@ -143,12 +153,13 @@
   "slug": "katameya",
   "nameAr": "القطامية",
   "nameEn": "Katameya",
+  "city": "cairo",
   "wave": 2,
   "boxes": [
    [
     29.955,
     31.345,
-    30.0,
+    30,
     31.4
    ]
   ]
@@ -157,6 +168,7 @@
   "slug": "new-capital-badr",
   "nameAr": "العاصمة الإدارية والمستقبل وبدر",
   "nameEn": "New Capital, Mostakbal & Badr",
+  "city": "cairo",
   "wave": 3,
   "boxes": [
    [
@@ -177,6 +189,7 @@
   "slug": "zeitoun-kobba",
   "nameAr": "الزيتون وحدائق القبة",
   "nameEn": "El Zeitoun & Hadayek El Kobba",
+  "city": "cairo",
   "wave": 3,
   "boxes": [
    [
@@ -197,6 +210,7 @@
   "slug": "ain-shams-matareya",
   "nameAr": "عين شمس والمطرية",
   "nameEn": "Ain Shams & El Matareya",
+  "city": "cairo",
   "wave": 3,
   "boxes": [
    [
@@ -211,6 +225,7 @@
   "slug": "shubra",
   "nameAr": "شبرا وروض الفرج",
   "nameEn": "Shubra & Rod El Farag",
+  "city": "cairo",
   "wave": 3,
   "boxes": [
    [
@@ -225,6 +240,7 @@
   "slug": "helwan-15may",
   "nameAr": "حلوان و15 مايو",
   "nameEn": "Helwan & 15 May",
+  "city": "cairo",
   "wave": 3,
   "boxes": [
    [
@@ -239,6 +255,7 @@
   "slug": "salam-marg",
   "nameAr": "السلام والمرج وجسر السويس",
   "nameEn": "El Salam, El Marg & Gesr El Suez",
+  "city": "cairo",
   "wave": 4,
   "boxes": [
    [
@@ -253,6 +270,7 @@
   "slug": "downtown-zamalek",
   "nameAr": "وسط البلد والزمالك",
   "nameEn": "Downtown & Zamalek",
+  "city": "cairo",
   "wave": 4,
   "boxes": [
    [
@@ -267,6 +285,7 @@
   "slug": "sayeda-old-cairo",
   "nameAr": "السيدة زينب ومصر القديمة",
   "nameEn": "Sayeda Zeinab & Old Cairo",
+  "city": "cairo",
   "wave": 4,
   "boxes": [
    [
@@ -281,6 +300,7 @@
   "slug": "basatin-dar-elsalam",
   "nameAr": "البساتين ودار السلام",
   "nameEn": "El Basatin & Dar El Salam",
+  "city": "cairo",
   "wave": 4,
   "boxes": [
    [
@@ -295,6 +315,7 @@
   "slug": "waily-abbasia",
   "nameAr": "الوايلي والعباسية والشرابية",
   "nameEn": "El Waily, Abbasia & El Sharabiya",
+  "city": "cairo",
   "wave": 4,
   "boxes": [
    [

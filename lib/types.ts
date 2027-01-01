@@ -21,4 +21,6 @@ export type School = {
   admission: { status?: "open" | "closed"; url?: string; note?: string; opens?: string } | null;
   about: string | null; rating?: Rating | null; completeness?: number; preview?: string | null; fbPic?: string | null; features: string[]; sources: Source[]; status: Status; checked: string; curated?: boolean;
 };
-export type Area = { slug: string; nameAr: string; nameEn: string; wave: number; boxes: number[][] };
+// `city` is a slug from data/cities.json. Areas generated from a source's districts (Greater Cairo import) have wave 5 and no boxes.
+export type Area = { slug: string; nameAr: string; nameEn: string; city: string; wave: number; boxes: number[][] };
+export type City = { slug: string; nameAr: string };

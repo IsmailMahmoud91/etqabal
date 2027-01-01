@@ -5,13 +5,16 @@ import { CURR, GENDER, KIND, TYPE, areaLabel, feeShort, fmtRating, ratingCount, 
 import { Mono, Stamp } from "./ui";
 import { Star } from "./Stars";
 import { MAX, useCompare, writeList } from "./compare";
+import { useCards } from "./useCards";
 
-export default function CompareTable({ schools }: { schools: CardSchool[] }) {
+export default function CompareTable() {
+  const { cards: schools, error, retry } = useCards();
   const { list, toggle } = useCompare();
   const [ready, setReady] = useState(false); const [copied, setCopied] = useState(false);
   // A shared link (?s=a,b,c) replaces the saved list once, then the list is the single source.
-  useEffect(() => { const p = new URLSearchParams(window.location.search).get("s"); if (p) writeList(p.split(",").filter((x) => schools.some((s) => s.slug === x)).slice(0, MAX)); setReady(true); }, [schools]);
-  if (!ready) return <p className="hint">بنحمّل المقارنة…</p>;
+  useEffect(() => { if (!schools) return; const p = new URLSearchParams(window.location.search).get("s"); if (p) writeList(p.split(",").filter((x) => schools.some((s) => s.slug === x)).slice(0, MAX)); setReady(true); }, [schools]);
+  if (error && !schools) return <div className="empty" role="alert"><b>ما قدرناش نحمّل البيانات</b><span>اتأكد من الاتصال بالإنترنت وجرّب تاني.</span><button type="button" className="btn btn-primary btn-sm" onClick={retry}>جرّب تاني</button></div>;
+  if (!ready || !schools) return <p className="hint">بنحمّل المقارنة…</p>;
   const items = list.map((sl) => schools.find((s) => s.slug === sl)).filter(Boolean) as CardSchool[];
   if (!items.length) return <div className="empty"><b>لسه ما اخترتش أماكن للمقارنة</b><span>علّم على "قارن" في كارت أي مدرسة أو حضانة. تقدر تقارن لحد {MAX}.</span><Link className="btn btn-primary" href="/schools/">ابدأ البحث</Link></div>;
   const none = <span className="na">غير متوفر</span>;

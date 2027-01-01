@@ -13,6 +13,12 @@ export const plainName = (s) => fold(s).split(" ").filter((t) => t && !/^(school
 // ───────────────────────── geography ─────────────────────────
 export const km = (a, b) => (a && b && a.lat != null && b.lat != null ? Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 96) : null);
 export const inCairo = (lat, lng) => lat > 29.5 && lat < 30.5 && lng > 31 && lng < 32.1;
+// Greater Cairo sanity bounds: Cairo, Giza with 6th of October and Sheikh Zayed, Qalyubia up to Banha. Coordinates outside are dropped.
+export const GC_BOUNDS = { s: 29.6, n: 30.6, w: 30.75, e: 32.1 };
+export const inGreaterCairo = (lat, lng) => lat >= GC_BOUNDS.s && lat <= GC_BOUNDS.n && lng >= GC_BOUNDS.w && lng <= GC_BOUNDS.e;
+// The "other districts" area of a city collects places from districts far apart, so inside it "same area" also needs the same district.
+export const FOLDED_AREA = /^other-/;
+export const sameLocality = (a, b) => a.area === b.area && (!FOLDED_AREA.test(a.area || "") || fold(a.district || "") === fold(b.district || ""));
 export const boxDist = (lat, lng, [s, w, n, e]) => Math.hypot(Math.max(s - lat, 0, lat - n) * 111, Math.max(w - lng, 0, lng - e) * 96);
 export const areaDist = (areas, slug, lat, lng) => Math.min(...(areas.find((a) => a.slug === slug)?.boxes || []).map((b) => boxDist(lat, lng, b)), Infinity);
 export const boxArea = (areas, lat, lng) => areas.find((a) => a.boxes.some((b) => boxDist(lat, lng, b) === 0))?.slug || null;

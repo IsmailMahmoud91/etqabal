@@ -2,13 +2,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { TYPE } from "@/lib/labels";
+import { AreaOptions, type AreaOpt, type CityOpt } from "./ui";
 import { gradeFor, nextSchoolYear } from "@/lib/age";
 
 const STAGES: [string, string][] = [["nursery", "حضانة"], ["kg", "رياض أطفال (KG)"], ["primary", "ابتدائي"], ["prep", "إعدادي"], ["secondary", "ثانوي"]];
-export default function SearchConsole({ areas }: { areas: { slug: string; nameAr: string; count: number }[] }) {
+export default function SearchConsole({ areas, cities }: { areas: AreaOpt[]; cities: CityOpt[] }) {
   const router = useRouter();
   const [who, setWho] = useState<"child" | "self">("child");
-  const [stage, setStage] = useState(""); const [type, setType] = useState(""); const [area, setArea] = useState(""); const [birth, setBirth] = useState(""); const [q, setQ] = useState("");
+  const [stage, setStage] = useState(""); const [type, setType] = useState(""); const [area, setArea] = useState(""); const [city, setCity] = useState(""); const [birth, setBirth] = useState(""); const [q, setQ] = useState("");
   const year = nextSchoolYear();
   const g = birth ? gradeFor(birth, year) : null;
   const go = (e: React.FormEvent) => {
@@ -17,7 +18,7 @@ export default function SearchConsole({ areas }: { areas: { slug: string; nameAr
     const st = stage || g?.stage || "";
     if (who === "self") p.set("kind", "higher"); else if (st === "nursery") p.set("kind", "nursery"); else { p.set("kind", "school"); if (st) p.set("stage", st); }
     if (type && who === "child") p.set("type", type);
-    if (area) p.set("area", area); if (q) p.set("q", q);
+    if (city) p.set("city", city); if (area) p.set("area", area); if (q) p.set("q", q);
     router.push(`/schools/?${p}`);
   };
   return (
@@ -36,7 +37,8 @@ export default function SearchConsole({ areas }: { areas: { slug: string; nameAr
         </>
       ) : null}
       <div className="fields">
-        <label><span>المنطقة</span><select value={area} onChange={(e) => setArea(e.target.value)}><option value="">كل المناطق</option>{areas.map((a) => <option key={a.slug} value={a.slug}>{a.nameAr} ({a.count})</option>)}</select></label>
+        {cities.length > 1 ? <label><span>المحافظة</span><select value={city} onChange={(e) => { const c = e.target.value; setCity(c); if (c && areas.find((a) => a.slug === area)?.city !== c) setArea(""); }}><option value="">الكل (القاهرة الكبرى)</option>{cities.map((c) => <option key={c.slug} value={c.slug}>{c.nameAr} ({c.count})</option>)}</select></label> : null}
+        <label><span>المنطقة</span><select value={area} onChange={(e) => setArea(e.target.value)}><option value="">{city ? `كل مناطق ${cities.find((c) => c.slug === city)?.nameAr || ""}` : "كل المناطق"}</option><AreaOptions areas={areas} cities={cities} city={city} /></select></label>
         {who === "child" ? <label><span>تاريخ ميلاد الطفل (اختياري)</span><input type="date" value={birth} onChange={(e) => setBirth(e.target.value)} /></label> : null}
         <label><span>اسم المكان (اختياري)</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="مثال: النيل" /></label>
         <button className="btn btn-primary go" type="submit">ابحث</button>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import SearchConsole from "@/components/SearchConsole";
 import { cards } from "@/components/cards";
 import { Lens, SchoolCard, Stamp } from "@/components/ui";
-import { areas, stats } from "@/lib/data";
+import { COVERAGE, areas, cities, stats } from "@/lib/data";
 import { BUDGETS, TYPE, WAVE1, inBudget, monthAr } from "@/lib/labels";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -21,6 +21,9 @@ export default function Home() {
   const types = Object.entries(TYPE).map(([k, t]) => [k, t, sch.filter((s) => s.type === k).length] as const).filter((x) => x[2]);
   const budgets = BUDGETS.map(([k, t]) => [k, t, sch.filter((s) => inBudget(s.fee, k)).length] as const).filter((x) => x[2]);
   const withFee = sch.filter((s) => s.fee).length;
+  const live = areas.filter((a) => stats.perArea[a.slug]);
+  // Ways into the other governorates: their biggest areas (the "other districts" area is reached from the areas page).
+  const topAreas = (city: string) => live.filter((a) => a.city === city && !/^other-/.test(a.slug)).sort((x, y) => stats.perArea[y.slug] - stats.perArea[x.slug]).slice(0, 6);
   return (
     <>
       <section className="hero">
@@ -32,7 +35,7 @@ export default function Home() {
         </div><div className="hero-photos" aria-hidden="true"><img src={`${base}/photos/class-color.jpg`} alt="" /><img src={`${base}/photos/play-b.jpg`} alt="" /><img src={`${base}/photos/library-b.jpg`} alt="" /></div>
         </div>
       </section>
-      <div className="wrap lift"><SearchConsole areas={areas.map((a) => ({ slug: a.slug, nameAr: a.nameAr, count: stats.perArea[a.slug] || 0 }))} /></div>
+      <div className="wrap lift"><SearchConsole areas={live.map((a) => ({ slug: a.slug, nameAr: a.nameAr, city: a.city, count: stats.perArea[a.slug] }))} cities={cities} /></div>
       <section className="wrap section">
         <div className="kinds">
           {kinds.map(([t, n, unit, h, d]) => <Link key={h} href={h} className="tile"><b>{t}</b><span className="big">{n} <small>{unit}</small></span><span>{d}</span></Link>)}
@@ -41,6 +44,7 @@ export default function Home() {
       <section className="wrap section">
         <h2>تصفّح المدارس</h2>
         <div className="panel">
+          {cities.length > 1 ? <div><h3>حسب المحافظة</h3><div className="pills">{cities.map((c) => <Link key={c.slug} href={`/schools/?kind=school&city=${c.slug}`} className="area-pill">{c.nameAr}<b>{sch.filter((s) => s.city === c.slug).length}</b></Link>)}</div></div> : null}
           <div><h3>حسب النوع</h3><div className="pills">{types.map(([k, t, n]) => <Link key={k} href={`/schools/?kind=school&type=${k}`} className="area-pill">{t}<b>{n}</b></Link>)}</div></div>
           {budgets.length ? <div><h3>حسب المصاريف في السنة</h3><div className="pills">{budgets.map(([k, t, n]) => <Link key={k} href={`/schools/?kind=school&budget=${k}`} className="area-pill">{t}<b>{n}</b></Link>)}</div></div> : null}
           <p className="sub">النوع معروف عندنا لـ {types.reduce((a, x) => a + x[2], 0)} مدرسة والمصاريف منشورة لـ {withFee}، من {sch.length}. الباقي لسه مش موثّق.</p>
@@ -59,8 +63,9 @@ export default function Home() {
         </section>
       ) : null}
       <section className="wrap section">
-        <div className="sec-head"><div><h2>المناطق</h2><p className="sub">{stats.total} مكان في {areas.length} منطقة في القاهرة. آخر تحديث للبيانات {monthAr(stats.built)}.</p></div><Link href="/areas/">كل المناطق ({areas.length})</Link></div>
-        <div className="pills">{areas.filter((a) => a.wave === 1).map((a) => <Link key={a.slug} href={`/areas/${a.slug}/`} className="area-pill">{a.nameAr}<b>{stats.perArea[a.slug] || 0}</b></Link>)}</div>
+        <div className="sec-head"><div><h2>المناطق</h2><p className="sub">{stats.total} مكان في {live.length} منطقة في {COVERAGE}. آخر تحديث للبيانات {monthAr(stats.built)}.</p></div><Link href="/areas/">كل المناطق ({live.length})</Link></div>
+        {cities.length > 1 ? <div className="city-pills">{cities.map((c) => <div key={c.slug}><h3><Link href={`/areas/#city-${c.slug}`}>{c.nameAr}</Link> <small>{c.count} مكان</small></h3><div className="pills">{(c.slug === "cairo" ? areas.filter((a) => a.wave === 1) : topAreas(c.slug)).map((a) => <Link key={a.slug} href={`/areas/${a.slug}/`} className="area-pill">{a.nameAr}<b>{stats.perArea[a.slug] || 0}</b></Link>)}</div></div>)}</div>
+          : <div className="pills">{areas.filter((a) => a.wave === 1).map((a) => <Link key={a.slug} href={`/areas/${a.slug}/`} className="area-pill">{a.nameAr}<b>{stats.perArea[a.slug] || 0}</b></Link>)}</div>}
       </section>
       <section className="wrap section">
         <div className="trust">
