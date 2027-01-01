@@ -126,3 +126,5 @@ thead th { background: var(--sunken); font-size: 14px; } tbody th { font-weight:
   .filters { max-width: none; } .school-side { position: static; max-width: none; } .card { max-width: none; } .lbl { min-width: 0; flex-basis: 100%; }
   .site-header nav { margin-inline-start: 0; flex-basis: 100%; } .hero { padding-top: 36px; }
 }
+.more-filters summary { cursor: pointer; font-weight: 700; padding: 8px 0; } .more-filters[open] summary { margin-bottom: 4px; } .more-filters { display: flex; flex-direction: column; gap: 12px; } .more-filters fieldset { margin-top: 12px; }
+.missing b { font-weight: 700; } .missing .stamp { background: var(--surface); margin-inline-end: 6px; }

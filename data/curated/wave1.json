@@ -1,1 +1,521 @@
-[]
+[
+ {
+  "osmId": "osm-w251152518",
+  "area": "fifth-settlement",
+  "nameEn": "Dwight School Cairo",
+  "type": "intl",
+  "grades": {
+   "from": "PreK",
+   "to": "Grade 5"
+  },
+  "phones": [
+   "+20 105 593 3777",
+   "+20 2 2120 3044"
+  ],
+  "address": "Cairo Festival City, New Cairo",
+  "admission": {
+   "url": "https://dwightcairo.org/admissions/apply-now/",
+   "note": "الموقع بيقول إن التقديم مفتوح لسنة 2027-28 من PreK لحد Grade 9."
+  },
+  "website": "https://dwightcairo.org",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: Dwight School Cairo",
+    "url": "https://dwightcairo.org",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-n13910237630",
+  "area": "fifth-settlement",
+  "nameEn": "Bedayia International School",
+  "type": "intl",
+  "curricula": [
+   "american",
+   "ib"
+  ],
+  "phones": [
+   "01110444469",
+   "01110444599"
+  ],
+  "email": "Admission@bedayia.com",
+  "address": "البنفسج، القاهرة الجديدة (الفرع الرئيسي) · Golden Square",
+  "admission": {
+   "url": "https://admission.bedayia.com/",
+   "note": "الموقع بيقول إن التقديم مفتوح لـ KG1 و KG2."
+  },
+  "about": "مدرسة دولية فيها Early Childhood وابتدائي وإعدادي وثانوي، بدبلومة أمريكية و IBDP، وليها فرعين في القاهرة الجديدة.",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: Bedayia International School",
+    "url": "https://www.bedayia.com/",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-n14178593501",
+  "area": "fifth-settlement",
+  "nameEn": "Leaders International College",
+  "type": "intl",
+  "curricula": [
+   "ib",
+   "american",
+   "ig"
+  ],
+  "phones": [
+   "02 26410641",
+   "01272924777",
+   "01201117506"
+  ],
+  "email": "admission@leadersintcollege.com",
+  "address": "متفرع من شارع التسعين، التجمع الخامس",
+  "admission": {
+   "url": "https://leadersintcollege.com/admissions"
+  },
+  "social": {
+   "facebook": "https://www.facebook.com/share/1RSZBCVMbK/",
+   "instagram": "https://www.instagram.com/leadersintcollege",
+   "linkedin": "https://www.linkedin.com/company/leaders-int-college/"
+  },
+  "about": "بتقدّم برامج IB (PYP و MYP و DP) والدبلومة الأمريكية والبرنامج البريطاني IGCSE، لأعمار من 3 لـ 19 سنة.",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: Leaders International College",
+    "url": "https://leadersintcollege.com/",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-w721860139",
+  "area": "madinaty",
+  "nameEn": "Madinaty Integrated Language School (MILS)",
+  "type": "lang",
+  "curricula": [
+   "national",
+   "french"
+  ],
+  "phones": [
+   "01028050327",
+   "01028050305",
+   "01028050286"
+  ],
+  "email": "registrar@mils-egypt.com",
+  "address": "Wadi Road, behind South Park, opposite B6, Madinaty",
+  "admission": {
+   "url": "https://mils-egypt.com/Admissions",
+   "note": "القسم الفرنسي بيقبل من Pre-K لحد Grade 12 لسنة 2027-2028 حسب الموقع."
+  },
+  "social": {
+   "facebook": "https://www.facebook.com/MadinatyIntegratedLanguageSchools/",
+   "instagram": "https://www.instagram.com/mils.cairo/",
+   "linkedin": "https://www.linkedin.com/company/madinaty-integrated-language-school-mils/"
+  },
+  "about": "مدرسة لغات في مدينتي بالمنهج الوطني (قسم إنجليزي) وفيها قسم فرنسي.",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: MILS",
+    "url": "https://mils-egypt.com/",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-n13669915801",
+  "area": "fifth-settlement",
+  "nameEn": "Modern American School of Egypt 2000 (MASE)",
+  "type": "intl",
+  "curricula": [
+   "american"
+  ],
+  "admission": {
+   "url": "https://mase.edu.eg/admission/"
+  },
+  "social": {
+   "facebook": "https://www.facebook.com/ModernAmericanSchoolofEgypt",
+   "instagram": "https://www.instagram.com/mase.cairo/",
+   "youtube": "https://www.youtube.com/channel/UCBVxp8tyVyH-8i5FV5e7paw"
+  },
+  "about": "مدرسة بالمنهج الأمريكي من رياض الأطفال لحد الثانوي.",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: MASE",
+    "url": "https://mase.edu.eg/",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-w1096331442",
+  "area": "shorouk",
+  "nameEn": "Nefertari International Schools (NIS) — El Shorouk Campus",
+  "type": "intl",
+  "curricula": [
+   "american",
+   "ig",
+   "french",
+   "ib",
+   "national"
+  ],
+  "phones": [
+   "+201116666574"
+  ],
+  "email": "Info@nis-egypt.com",
+  "admission": {
+   "url": "https://admin.nis-blb.com/#/online-application"
+  },
+  "social": {
+   "facebook": "https://www.facebook.com/nis2000/",
+   "instagram": "https://www.instagram.com/egypt_nis/"
+  },
+  "about": "مجموعة مدارس بتقدّم أقسام أمريكي وبريطاني وفرنسي و IB وقسم وطني لغات.",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: NIS",
+    "url": "https://nis-egypt.com/",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-n5249629043",
+  "remove": true
+ },
+ {
+  "osmId": "osm-w1573994381",
+  "area": "fifth-settlement",
+  "nameEn": "Sphinx International School",
+  "phones": [
+   "+20 102 837 6610",
+   "+20 102 102 9861"
+  ],
+  "email": "admissions@sphinx.school",
+  "address": "Al Bustan Compound, Northern Investors, New Cairo",
+  "admission": {
+   "url": "https://www.sphinx.school/admission/"
+  },
+  "social": {
+   "facebook": "https://web.facebook.com/sphinx.intl.school",
+   "instagram": "https://www.instagram.com/sphinx.intl.school/",
+   "youtube": "https://www.youtube.com/channel/UCDvUifeZOCUZUzznCgJ1jlQ"
+  },
+  "sources": [
+   {
+    "name": "الموقع الرسمي: Sphinx School",
+    "url": "https://www.sphinx.school",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-n9286224566",
+  "area": "rehab",
+  "nameEn": "Gheriany International School",
+  "type": "intl",
+  "curricula": [
+   "american",
+   "ig"
+  ],
+  "admission": {
+   "url": "https://www.gherianyschools.com/page/p/Admission-information"
+  },
+  "social": {
+   "facebook": "https://www.facebook.com/gherianyinternationalschool/",
+   "instagram": "https://www.instagram.com/gherianyschools/",
+   "youtube": "https://www.youtube.com/channel/UCWd94TMmYhbRX391DT0bFsw"
+  },
+  "about": "فيها مدرسة أمريكية ومدرسة بريطانية وقسم Semi-International.",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: Gheriany Schools",
+    "url": "http://www.gherianyschools.com",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-w251157448",
+  "area": "fifth-settlement",
+  "nameEn": "Modern English School Cairo (MES)",
+  "type": "intl",
+  "curricula": [
+   "ig",
+   "american",
+   "ib"
+  ],
+  "phones": [
+   "19836"
+  ],
+  "email": "mescairo@mescairo.com",
+  "address": "جنوب أكاديمية الشرطة، القاهرة الجديدة",
+  "admission": {
+   "url": "https://www.mescairo.com/admission.asp"
+  },
+  "social": {
+   "facebook": "https://www.facebook.com/Modern-English-School-Cairo-114982685276634/",
+   "instagram": "https://www.instagram.com/mescairo/",
+   "youtube": "https://www.youtube.com/channel/UCjpbi96q8TnWWkyFPEr0QYw"
+  },
+  "about": "بتبدأ من EYFS و KS1 و KS2، وفي الثانوي فيها قسم بريطاني وقسم أمريكي و IB Diploma.",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: MES Cairo",
+    "url": "https://www.mescairo.com/mesnew/index.asp",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "slug": "ncbis",
+  "area": "fifth-settlement",
+  "kind": "school",
+  "nameEn": "New Cairo British International School (NCBIS)",
+  "nameAr": null,
+  "type": "intl",
+  "curricula": [
+   "ig",
+   "ib"
+  ],
+  "grades": {
+   "from": "Nursery",
+   "to": "Sixth Form"
+  },
+  "phones": [
+   "+20 22 565 7115"
+  ],
+  "address": "Road 17, 1st District, 3rd Zone, 5th Settlement, New Cairo",
+  "website": "https://www.ncbis.co.uk/",
+  "admission": {
+   "url": "https://ncbis.co.uk/admissions/welcome-from-admissions/"
+  },
+  "social": {
+   "facebook": "https://www.facebook.com/New.Cairo.British.International.School/",
+   "instagram": "https://www.instagram.com/ncbisegypt/",
+   "youtube": "https://www.youtube.com/@ncbiseg"
+  },
+  "about": "مدرسة بريطانية دولية من الحضانة لحد Sixth Form، وفيها قسم هولندي وبرنامج IB Diploma.",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: NCBIS",
+    "url": "https://www.ncbis.co.uk/",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-w156407107",
+  "area": "fifth-settlement",
+  "nameEn": "Hayah International Academy",
+  "type": "intl",
+  "curricula": [
+   "ib",
+   "american"
+  ],
+  "grades": {
+   "from": "PS",
+   "to": "G12"
+  },
+  "phones": [
+   "01065539666"
+  ],
+  "email": "info@hayahacademy.com",
+  "address": "جنوب أكاديمية الشرطة، الحي الخامس، القاهرة الجديدة",
+  "website": "https://www.hayahacademy.com/",
+  "admission": {
+   "url": "https://hayahacademy.com/?page_id=231"
+  },
+  "social": {
+   "facebook": "https://web.facebook.com/hayahinternationalacademy/",
+   "instagram": "https://www.instagram.com/Hayahacademy/",
+   "youtube": "https://www.youtube.com/user/hayahacademy"
+  },
+  "about": "بتقدّم برامج IB (PYP و MYP و DP) والدبلومة الأمريكية. الفرع الرئيسي في القاهرة الجديدة وليها فرع في الشيخ زايد.",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: Hayah International Academy",
+    "url": "https://www.hayahacademy.com/",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "slug": "cairo-english-school",
+  "area": "first-third-settlement",
+  "kind": "school",
+  "nameEn": "Cairo English School (CES)",
+  "nameAr": null,
+  "type": "intl",
+  "curricula": [
+   "ig",
+   "ib"
+  ],
+  "address": "Mirage City, New Cairo",
+  "website": "https://www.cesegypt.com/",
+  "admission": {
+   "url": "https://www.cesegypt.com/admissions"
+  },
+  "social": {
+   "facebook": "https://www.facebook.com/cairoenglishschool/",
+   "instagram": "https://www.instagram.com/cairoenglishschool/",
+   "youtube": "https://www.youtube.com/@CairoEnglishSchoolEgypt",
+   "linkedin": "https://eg.linkedin.com/company/cairo-english-school"
+  },
+  "about": "بتدرّس المنهج الإنجليزي الوطني من Foundation Stage لحد الثانوي، وفيها A Level و IB Diploma.",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: Cairo English School",
+    "url": "https://www.cesegypt.com/",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-n14081772303",
+  "area": "fifth-settlement",
+  "nameEn": "The International School of Elite Education (ISEE)",
+  "type": "intl",
+  "curricula": [
+   "ig",
+   "american",
+   "ib"
+  ],
+  "phones": [
+   "01111143226",
+   "0226108473",
+   "01103400878"
+  ],
+  "address": "التجمع الخامس، متفرع من شارع التسعين، خلف كمبوند المصراوية",
+  "admission": {
+   "url": "https://elite-portal.com/AdmissionApplication/Index/ISEE"
+  },
+  "social": {
+   "facebook": "https://www.facebook.com/ISEE.Egypt",
+   "instagram": "https://www.instagram.com/eliteeducation_school"
+  },
+  "about": "فيها مدرسة بريطانية ومدرسة أمريكية وبرنامج IB.",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: ISEE",
+    "url": "https://isee-eg.com/",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "slug": "ais-egypt-main",
+  "area": "mokattam",
+  "kind": "school",
+  "nameEn": "American International School in Egypt (AIS) — Main Campus",
+  "nameAr": null,
+  "type": "intl",
+  "curricula": [
+   "american",
+   "ib"
+  ],
+  "grades": {
+   "from": "KG1",
+   "to": "Grade 12"
+  },
+  "address": "Uptown Cairo, El Mokattam",
+  "website": "https://www.aisegypt.com/",
+  "admission": {
+   "url": "https://www.aisegypt.com/admissions/apply"
+  },
+  "social": {
+   "facebook": "https://www.facebook.com/AISEgypt",
+   "instagram": "https://www.instagram.com/aisegypt_maincampus/",
+   "linkedin": "https://eg.linkedin.com/company/american-international-school-in-egypt"
+  },
+  "about": "منهج أمريكي من KG1 لحد Grade 12، مع IB Diploma في Grade 11 و 12.",
+  "sources": [
+   {
+    "name": "الموقع الرسمي: AIS Egypt",
+    "url": "https://www.aisegypt.com/",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-w859625338",
+  "area": "madinaty",
+  "type": "intl",
+  "grades": {
+   "from": "Pre School",
+   "to": "Year 12"
+  },
+  "website": "https://www.bism-cairo.com",
+  "admission": {
+   "url": "https://www.bism-cairo.com/Admissions/How-to-Apply"
+  },
+  "about": "مدرسة بريطانية تابعة لـ GEMS، لأعمار من 3 لـ 18 سنة. صفحة GEMS بتذكر مصاريف من 91,885 لـ 171,317 ج.م من غير ما تحدد السنة الدراسية، فممكن تكون قديمة.",
+  "sources": [
+   {
+    "name": "صفحة المدرسة على موقع GEMS Education",
+    "url": "https://www.gemseducation.com/en/Our-Schools/All-Our-Schools/GEMS-British-International-School-Madinaty",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-w859625356",
+  "area": "madinaty",
+  "type": "lang",
+  "curricula": [
+   "national"
+  ],
+  "grades": {
+   "from": "Pre KG",
+   "to": "Grade 12"
+  },
+  "website": "http://www.madinatylanguagesch.com",
+  "admission": {
+   "url": "http://www.madinatylanguagesch.com/Admissions/How-to-apply"
+  },
+  "about": "مدرسة لغات بالمنهج الوطني تابعة لـ GEMS، لأعمار من 3 لـ 18 سنة. صفحة GEMS بتذكر مصاريف 26,657 ج.م من غير ما تحدد الصف ولا السنة، فممكن تكون قديمة.",
+  "sources": [
+   {
+    "name": "صفحة المدرسة على موقع GEMS Education",
+    "url": "https://www.gemseducation.com/en/Our-Schools/All-Our-Schools/Madinaty-Language-School---Cairo",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-n8564623337",
+  "area": "fifth-settlement",
+  "type": "gov",
+  "typeNote": "مدارس النيل المصرية تابعة لوزارة التربية والتعليم.",
+  "admission": {
+   "url": "https://nes.moe.gov.eg/Edumaster/Admission",
+   "note": "تقديم سنة 2027/2028 اتفتح يوم 9 نوفمبر 2026. الموقع بيقول إن التقديم لـ Pre-KG و KG1 اتقفل لحين اختبارات القبول، وهيتفتح تاني لو فيه أماكن في مراحل تانية."
+  },
+  "sources": [
+   {
+    "name": "بوابة تقديم مدارس النيل المصرية (وزارة التربية والتعليم)",
+    "url": "https://nes.moe.gov.eg/Edumaster/Admission",
+    "date": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "osmId": "osm-w1573748783",
+  "area": "fifth-settlement",
+  "type": "gov",
+  "curricula": [
+   "japanese"
+  ],
+  "admission": {
+   "url": "https://ejs4students.moe.gov.eg",
+   "note": "تقديم المدارس المصرية اليابانية لسنة 2027/28 اتفتح يوم 6 ديسمبر 2026 لمدة شهر على بوابة الوزارة. كل المدارس بتقبل KG1، وباقي الصفوف حسب الأماكن المتاحة."
+  },
+  "sources": [
+   {
+    "name": "الأهرام أونلاين: فتح تقديم المدارس المصرية اليابانية 2027/28",
+    "url": "https://english.ahram.org.eg/News/585216.aspx",
+    "date": "2027-01-01"
+   }
+  ]
+ }
+]

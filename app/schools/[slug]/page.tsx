@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CompareButton from "@/components/CompareButton";
-import { Missing, Mono, SchoolCard, Stamp } from "@/components/ui";
+import { Mono, SchoolCard, Stamp } from "@/components/ui";
 import { REPO, areaName, schools } from "@/lib/data";
 import { CURR, GENDER, KIND, SOCIAL, STAGE, TYPE, egp, monthAr, title } from "@/lib/labels";
 
@@ -26,6 +26,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     ["المصاريف", s.fees.length ? `من ${egp(Math.min(...s.fees.map((f) => f.amount)))}` : "غير متوفر"],
   ];
   const issue = `${REPO}/issues/new?title=${encodeURIComponent("تصحيح بيانات: " + title(s))}&body=${encodeURIComponent(`المكان: ${title(s)} (${s.slug})\nالمعلومة الغلط أو الناقصة:\nالمصدر الصحيح (رابط):\n`)}`;
+  const missing = [!s.about && "نبذة عن المكان", !s.grades && !s.stages.length && "الصفوف المتاحة", !s.fees.length && "المصاريف", !s.admission?.url && "مواعيد وشروط التقديم", !s.phones.length && !s.website && "بيانات التواصل"].filter(Boolean) as string[];
   return (
     <>
       <section className="band school-hero"><div className="wrap">
@@ -41,23 +42,24 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </div></section>
       <div className="wrap school">
         <div className="school-main">
+          {missing.length ? <div className="missing"><Stamp status="stale" /> لسه ما وثّقناش: <b>{missing.join("، ")}</b>. مش بنكتب معلومة من غير مصدر، فسبناها فاضية. <a href={issue}>عندك مصدر؟ ابعته</a>.</div> : null}
           <dl className="glance">{glance.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className={v === "غير متوفر" ? "na" : ""}>{v}</dd></div>)}</dl>
           <section><h2>عن المكان</h2>
-            {s.about ? <p>{s.about}</p> : <Missing what="نبذة عن المكان" />}
-            {s.type && s.typeAuto ? <p className="note">النوع ({typeLabel}) اتحدد آليًا من اسم المكان، وممكن يكون مش دقيق. <a href={issue}>صحّحه</a>.</p> : null}
+            {s.about ? <p>{s.about}</p> : null}
+            {s.type && s.typeAuto ? <p className="note">النوع ({typeLabel}) اتحدد آليًا من اسم المكان أو من القائمة اللي جه منها، وممكن يكون مش دقيق. <a href={issue}>صحّحه</a>.</p> : null}
             {!s.type && s.kind === "school" ? <p className="note">نوع المدرسة (حكومي، خاص، لغات…) مش واضح من المصدر، فسبناه غير محدد.</p> : null}
             {s.features.length ? <ul className="feat">{s.features.map((x) => <li key={x}>{x}</li>)}</ul> : null}
           </section>
           <section><h2>الصفوف والمصاريف</h2>
-            {s.grades ? <p>الصفوف المتاحة: من <b>{s.grades.from}</b> إلى <b>{s.grades.to}</b>.</p> : s.stages.length ? <p>المراحل حسب اسم المكان: {s.stages.map((x) => STAGE[x]).join("، ")}.</p> : <Missing what="الصفوف المتاحة" />}
+            {s.grades ? <p>الصفوف المتاحة: من <b>{s.grades.from}</b> إلى <b>{s.grades.to}</b>.</p> : s.stages.length ? <p>المراحل حسب اسم المكان: {s.stages.map((x) => STAGE[x]).join("، ")}.</p> : null}
             {s.fees.length ? (
               <div className="table-scroll"><table className="fees"><thead><tr><th scope="col">الصف</th><th scope="col">المصاريف في السنة</th><th scope="col">السنة الدراسية</th><th scope="col">المصدر</th></tr></thead>
                 <tbody>{s.fees.map((f, i) => <tr key={i}><th scope="row">{f.grade}</th><td>{egp(f.amount)}{f.note ? <small> {f.note}</small> : null}</td><td>{f.year}</td><td><a href={f.sourceUrl}>المصدر</a></td></tr>)}</tbody></table></div>
-            ) : <Missing what="المصاريف" />}
+            ) : null}
           </section>
           <section><h2>التقديم</h2>
             {s.admission?.note ? <p>{s.admission.note}</p> : null}
-            {s.admission?.url ? <p><a className="btn btn-accent" href={s.admission.url}>صفحة التقديم الرسمية</a></p> : <Missing what="مواعيد وشروط التقديم" />}
+            {s.admission?.url ? <p><a className="btn btn-accent" href={s.admission.url}>صفحة التقديم الرسمية</a></p> : null}
             <p className="note">لحد ما نوثّق المواعيد، أضمن طريقة إنك تكلّم المكان مباشرة من بيانات التواصل.</p>
           </section>
           <section><h2>المكان</h2>
@@ -81,7 +83,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {s.website ? <a className="btn" href={s.website}>الموقع الرسمي</a> : null}
           {s.email ? <a className="btn" href={`mailto:${s.email}`} dir="ltr">{s.email}</a> : null}
           {social.map(([k, v]) => <a key={k} className="btn" href={v}>{SOCIAL[k] || k}</a>)}
-          {!s.phones.length && !s.website && !s.email && !social.length ? <Missing what="بيانات التواصل" /> : null}
+          {!s.phones.length && !s.website && !s.email && !social.length ? <p className="note">مفيش بيانات تواصل موثّقة لسه.</p> : null}
           <CompareButton slug={s.slug} />
         </aside>
       </div>

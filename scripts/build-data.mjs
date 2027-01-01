@@ -7,7 +7,7 @@ const areas = rd("data/areas.json");
 const osm = rd("data/raw/osm-cairo.json");
 const osmDate = (osm.osm3s?.timestamp_osm_base || "").slice(0, 10);
 const curatedDir = root + "data/curated/";
-const curated = fs.readdirSync(curatedDir).filter((f) => f.endsWith(".json")).flatMap((f) => JSON.parse(fs.readFileSync(curatedDir + f, "utf8")));
+const curated = fs.readdirSync(curatedDir).filter((f) => f.endsWith(".json")).sort().flatMap((f) => JSON.parse(fs.readFileSync(curatedDir + f, "utf8")));
 
 const areaOf = (lat, lng) => areas.find((a) => a.boxes.some(([s, w, n, e]) => lat >= s && lat <= n && lng >= w && lng <= e))?.slug || null;
 const slugify = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
@@ -37,7 +37,7 @@ function classify(t) {
   return { kind, type, stages, gender };
 }
 const clean = (u) => (u ? (/^https?:\/\//.test(u) ? u : "https://" + u) : null);
-const skip = /^(uc ?mas|uc ?math|يو سى ماس|miss english)$/i;
+const skip = /^(u\.? ?c\.? ?mas|uc ?math|يو سى ماس|miss english|nursery|school|مدرسة|حضانة)$/i;
 
 const out = [];
 for (const e of osm.elements) {
@@ -62,17 +62,24 @@ for (const e of osm.elements) {
     sources: [src], status: "auto", checked: osmDate,
   });
 }
+// Drop OSM duplicates: same normalised name within ~700 m (a campus mapped twice).
+for (let i = out.length - 1; i >= 0; i--) {
+  const a = out[i];
+  const j = out.findIndex((b, k) => k < i && b.kind === a.kind && norm(b.nameEn || b.nameAr) === norm(a.nameEn || a.nameAr) && Math.hypot(a.lat - b.lat, a.lng - b.lng) < 0.007);
+  if (j >= 0) { const b = out[j]; for (const k of ["nameAr", "nameEn", "website", "email", "address"]) b[k] ||= a[k]; if (!b.phones.length) b.phones = a.phones; out.splice(i, 1); }
+}
 // Curated records: matched to an OSM record by osmId or by normalised name inside the same area, otherwise added as new.
 let merged = 0, added = 0;
 for (const c of curated) {
+  if (c.remove) { const i = out.findIndex((s) => s.id === c.osmId); if (i >= 0) out.splice(i, 1); continue; }
   let base = out.find((s) => (c.osmId && s.id === c.osmId) || (s.area === c.area && [s.nameAr, s.nameEn].some((n) => n && [c.nameAr, c.nameEn].some((m) => m && norm(n) === norm(m)))));
-  if (base) merged++; else { added++; base = { id: `cur-${slugify(c.nameEn || c.slug)}`, slug: slugify(c.nameEn || c.slug), lat: null, lng: null, phones: [], social: {}, stages: [], curricula: [], fees: [], features: [], sources: [], grades: null, admission: null, about: null, email: null, website: null, address: null, gender: null, typeAuto: false }; out.push(base); }
-  const { sources = [], social = {}, osmId, ...rest } = c;
+  if (base) merged++; else { added++; base = { id: `cur-${slugify(c.nameEn || c.slug)}`, slug: slugify(c.nameEn || c.slug), lat: null, lng: null, phones: [], social: {}, kind: "school", type: null, status: "auto", stages: [], curricula: [], fees: [], features: [], sources: [], grades: null, admission: null, about: null, email: null, website: null, address: null, gender: null, typeAuto: false }; out.push(base); }
+  const { sources = [], social = {}, osmId, slug: _s, ...rest } = c;
   for (const [k, v] of Object.entries(rest)) if (v !== null && v !== undefined && !(Array.isArray(v) && !v.length)) base[k] = v;
-  if (rest.type) base.typeAuto = false;
+  if (rest.type) base.typeAuto = !!c.slug && !rest.grades && !rest.website;
   base.social = { ...base.social, ...social };
   base.sources = [...sources, ...base.sources];
-  base.curated = true;
+  base.curated = !!(base.admission || base.fees.length || base.grades);
   base.checked = sources.map((s) => s.date).sort().pop() || base.checked;
 }
 const seen = new Set();
@@ -81,5 +88,5 @@ out.sort((a, b) => (b.curated ? 1 : 0) - (a.curated ? 1 : 0) || (a.nameAr || a.n
 fs.mkdirSync(root + "data/generated", { recursive: true });
 fs.writeFileSync(root + "data/generated/schools.json", JSON.stringify(out));
 const per = Object.fromEntries(areas.map((a) => [a.slug, out.filter((s) => s.area === a.slug).length]));
-fs.writeFileSync(root + "data/generated/stats.json", JSON.stringify({ total: out.length, curated: out.filter((s) => s.curated).length, perArea: per, osmDate, built: new Date().toISOString().slice(0, 10) }));
+fs.writeFileSync(root + "data/generated/stats.json", JSON.stringify({ total: out.length, curated: out.filter((s) => s.curated).length, sourced: out.filter((s) => s.sources.length > 1 || !s.id.startsWith('osm')).length, perArea: per, osmDate, built: new Date().toISOString().slice(0, 10) }));
 console.log(`schools: ${out.length} (curated merged ${merged}, added ${added})`, per);

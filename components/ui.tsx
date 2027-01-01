@@ -17,9 +17,9 @@ export function Missing({ what }: { what: string }) {
 }
 const TONE = ["#1f5f52", "#3d6fae", "#84487a", "#47607a", "#1c7350"];
 export function Mono({ s, size = 52 }: { s: Pick<School, "nameAr" | "nameEn" | "id">; size?: number }) {
-  const n = (s.nameAr || s.nameEn || "").replace(/^(مدرسة|مدارس|حضانة|معهد|جامعة|كلية|the)\s+/i, "");
+  const n = (s.nameAr || s.nameEn || "").replace(/^(المدرسة|المدارس|مدرسة|مدرسه|مدارس|حضانة|حضانه|روضة|معهد|معاهد|جامعة|كلية|أكاديمية|the)\s+/i, "");
   const tone = TONE[[...s.id].reduce((a, c) => a + c.charCodeAt(0), 0) % TONE.length];
-  return <span className="mono" aria-hidden="true" style={{ width: size, height: size, fontSize: size * 0.46, background: tone }}>{n.slice(0, 1).toUpperCase()}</span>;
+  return <span className="mono" aria-hidden="true" style={{ width: size, height: size, fontSize: size * 0.46, background: tone }}>{n.replace(/^ال/, "").slice(0, 1).toUpperCase()}</span>;
 }
 export function Lens({ size = 200, className = "" }: { size?: number; className?: string }) {
   return <svg aria-hidden="true" viewBox="0 0 120 120" width={size} height={size} className={className}><path d="M78 78l30 30" fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" /><circle cx="52" cy="52" r="38" fill="none" stroke="currentColor" strokeWidth="9" /></svg>;

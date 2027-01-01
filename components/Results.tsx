@@ -35,8 +35,10 @@ export default function Results({ schools, areas }: { schools: School[]; areas: 
         <aside className="filters" aria-label="الفلاتر">
           <label><span>اسم المكان</span><input type="search" value={f.q} onChange={(e) => set("q", e.target.value)} placeholder="اكتب جزء من الاسم" /></label>
           <label><span>المنطقة</span><select value={f.area} onChange={(e) => set("area", e.target.value)}><option value="">كل المناطق</option>{areas.map((a) => <option key={a.slug} value={a.slug}>{a.nameAr}</option>)}</select></label>
+          <details className="more-filters"><summary>فلاتر أكتر</summary>
           {f.kind === "school" ? <fieldset><legend>المرحلة (من اسم المدرسة)</legend>{["primary", "prep", "secondary"].map((k) => <label key={k} className="check"><input type="radio" name="stage" checked={f.stage === k} onChange={() => set("stage", k)} />{STAGE[k]}</label>)}<label className="check"><input type="radio" name="stage" checked={!f.stage} onChange={() => set("stage", "")} />كل المراحل</label></fieldset> : null}
           <fieldset><legend>البيانات المتاحة</legend><label className="check"><input type="checkbox" checked={f.rich} onChange={(e) => set("rich", e.target.checked)} />فيها تفاصيل أكتر</label><label className="check"><input type="checkbox" checked={f.site} onChange={(e) => set("site", e.target.checked)} />ليها موقع رسمي</label></fieldset>
+          </details>
         </aside>
         <div className="results-main">
           {f.kind === "school" ? <div className="typebar"><span className="lbl" id="tb">نوع التعليم</span><div className="chips" role="group" aria-labelledby="tb"><button className="chip chip-lg" aria-pressed={!f.type} onClick={() => set("type", "")}>كل الأنواع</button>{Object.entries(TYPE).map(([k, t]) => <button key={k} className="chip chip-lg" aria-pressed={f.type === k} onClick={() => set("type", k)}>{t}</button>)}</div></div> : null}

@@ -1,0 +1,1847 @@
+[
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Al Amal School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "67 Street 10 Maadi - Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Al Amal School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Albashaer International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Shatr13 Zahraa Elmaadi, Next to Carrefour, Maadi",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Albashaer International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Al Kodse International School - KIS",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Maadi st. 3",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Al Kodse International School - KIS",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Amgad International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Taqseem Lasilky Division, New Maadi",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Amgad International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "British International Modern School (BIMS)",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Area5, Segment 13, Zahraa El-Maadi",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "British International Modern School (BIMS)",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Citadel International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Zahraa El Maadi-Area A1",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Citadel International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Global Achievers International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Building 1, 306 street-Maadi",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Global Achievers International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Maadi Narmer School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "126, Misr Helwan Agriculture Road, Maadi",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Maadi Narmer School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Maadi Community School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "No.10 Road 77 (off Dmshek Street), Maadi",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Maadi Community School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Manara Language School, Maadi",
+  "curricula": [
+   "ig"
+  ],
+  "address": "El Ofq El Gedid St-Zahraa El Maadi",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Manara Language School, Maadi",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Manhattan International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Zahraa El Maady, behind Carrefour",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Manhattan International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "mokattam",
+  "kind": "school",
+  "nameEn": "Mokatam International Language School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "St. number 9, el Mokkatam",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Mokatam International Language School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "New Horizon School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Sector 3 - Zahraa El Maadi",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "New Horizon School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Noor British International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Zahraa El Maadi, Section 8",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Noor British International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "mokattam",
+  "kind": "school",
+  "nameEn": "Noon International College",
+  "curricula": [
+   "ig"
+  ],
+  "address": "3/6092 - Al Qouds Mosque street - Mokattam",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Noon International College",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Ouroba Language School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "1 Amr street, District 6, New Maadi",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Ouroba Language School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Sakkara Language School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Zahraa Al Maadi City - Block no.3",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Sakkara Language School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Sun of knowledge British International School (SBIS)",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Zahraa Elmaadi, investment area",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Sun of knowledge British International School (SBIS)",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "The British School in Cairo",
+  "curricula": [
+   "ig"
+  ],
+  "address": "D3 Ring Road, ElMaadi",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "The British School in Cairo",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Thebes El Maadi International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "El Katamya in front of Carrefour",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Thebes El Maadi International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "maadi",
+  "kind": "school",
+  "nameEn": "Victory College British Department",
+  "curricula": [
+   "ig"
+  ],
+  "address": "250 Degla - Maadi",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Victory College British Department",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "mokattam",
+  "kind": "school",
+  "nameEn": "Virginia International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Golden Gates Compound, Al Mokattam, Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Virginia International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "katameya",
+  "kind": "school",
+  "nameEn": "Stars International Schools",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Piece 41 off 7, Katameya",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Stars International Schools",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "katameya",
+  "kind": "school",
+  "nameEn": "Windrose International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Ring Road – Ain Sukhna Exit, Katameya, Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Windrose International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "katameya",
+  "kind": "school",
+  "nameEn": "Al Karma International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Ring Road - El Kattameya",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Al Karma International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "katameya",
+  "kind": "school",
+  "nameEn": "Malvern College Egypt",
+  "curricula": [
+   "ig"
+  ],
+  "address": "B2 – B3 South Ring Road Investment Zone, Kattameya",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Malvern College Egypt",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "katameya",
+  "kind": "school",
+  "nameEn": "British Ramses School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Piece 2, A Schools area, Katamya",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "British Ramses School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "katameya",
+  "kind": "school",
+  "nameEn": "Palm International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Palm city - ring road, beside one qattameya",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Palm International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "katameya",
+  "kind": "school",
+  "nameEn": "Egyptian Language School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Modern Cairo City, Ring Road, Katameya",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Egyptian Language School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "mokattam",
+  "kind": "school",
+  "nameEn": "Green Hills College",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Second district, Yasser Rizk axis, Mokattam, Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Green Hills College",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "katameya",
+  "kind": "school",
+  "nameEn": "El Safwah Generation International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Plot 20A, Katameya Investment Land",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "El Safwah Generation International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "mokattam",
+  "kind": "school",
+  "nameEn": "Mid Cairo International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Second district, Mokattam, Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Mid Cairo International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "nasr-city",
+  "kind": "school",
+  "nameEn": "Al Rowad Language School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "8 Mostafa El Nahhas St., 8th District, Nasr City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Al Rowad Language School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "nasr-city",
+  "kind": "school",
+  "nameEn": "Al Retaj International School - British Section",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Hassan Maa'moun Str., Nasr City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Al Retaj International School - British Section",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "heliopolis",
+  "kind": "school",
+  "nameEn": "Armenian International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "19 Al Badeya, Almazah, Heliopolis",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Armenian International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "nasr-city",
+  "kind": "school",
+  "nameEn": "Dr Nermine Ismail School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Mostafa El Nahas St., District 11, Nasr City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Dr Nermine Ismail School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "heliopolis",
+  "kind": "school",
+  "nameEn": "El Nasr School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "32 Abou Bakr El Saddik St., Heliopolis",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "El Nasr School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "nasr-city",
+  "kind": "school",
+  "nameEn": "Manara Language School, Nasr City",
+  "curricula": [
+   "ig"
+  ],
+  "address": "21 Dr. Hassan Ibrahim Street, Nasr City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Manara Language School, Nasr City",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "nasr-city",
+  "kind": "school",
+  "nameEn": "Manaret El-Eman International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Block D, Area 4, Elwaha City, Nasr City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Manaret El-Eman International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "nozha-sheraton",
+  "kind": "school",
+  "nameEn": "Own Heliopolis Language School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Masaken Misr, Sheraton",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Own Heliopolis Language School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "heliopolis",
+  "kind": "school",
+  "nameEn": "Rajac British School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "3 El Sheikh Ali Mahmoud, Heliopolis",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Rajac British School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "nasr-city",
+  "kind": "school",
+  "nameEn": "Roots International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Omarat Madinat Al Fath, Nasr City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Roots International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "heliopolis",
+  "kind": "school",
+  "nameEn": "St. Fatima International School AL Hegaz",
+  "curricula": [
+   "ig"
+  ],
+  "address": "152 Al-Hegaz St., Heliopolis",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "St. Fatima International School AL Hegaz",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "nasr-city",
+  "kind": "school",
+  "nameEn": "Talaea El Mostaqbal (Future British School)",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Al-Othman St., extension of Hassan Maamoun, Nasr City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Talaea El Mostaqbal (Future British School)",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "first-third-settlement",
+  "kind": "school",
+  "nameEn": "Aspire International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Plot No. 2 / Al-Banafseg Services Center No. 2, 1st Settlement",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Aspire International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "fifth-settlement",
+  "kind": "school",
+  "nameEn": "British International College of Cairo",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Fifth District, 1st Area, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "British International College of Cairo",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "fifth-settlement",
+  "kind": "school",
+  "nameEn": "Capital International Schools",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Area 17, KH El Nargees district, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "osmId": "osm-n14178584701"
+ },
+ {
+  "area": "fifth-settlement",
+  "kind": "school",
+  "nameEn": "The International School of Choueifat, Cairo",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Fifth Urban Community, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "osmId": "osm-w47388170"
+ },
+ {
+  "area": "fifth-settlement",
+  "kind": "school",
+  "nameEn": "Egypt British International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "5th Urban District, El Banafseg Zone, Area 1, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "osmId": "osm-w213140407"
+ },
+ {
+  "area": "fifth-settlement",
+  "kind": "school",
+  "nameEn": "Gulf English School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Cairo St. 2, 55th District, 5th Settlement, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Gulf English School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "first-third-settlement",
+  "kind": "school",
+  "nameEn": "Green Heights International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "First District, Alaman Alaam Compound, behind Mirage City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Green Heights International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "first-third-settlement",
+  "kind": "school",
+  "nameEn": "Imperial College Egypt - ICE",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Gardenia Compound, near Taj Sultan Compound, First Settlement",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Imperial College Egypt - ICE",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "first-third-settlement",
+  "kind": "school",
+  "nameEn": "Kayan International College",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Block K1, Sector 8, New Cairo 1",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Kayan International College",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "first-third-settlement",
+  "kind": "school",
+  "nameEn": "Manor House School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "First District, first suburb, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Manor House School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "first-third-settlement",
+  "kind": "school",
+  "nameEn": "Manchester International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "1st Settlement, Yasmine Zone, behind the Police Academy",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Manchester International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "first-third-settlement",
+  "kind": "school",
+  "nameEn": "Manarat Al Farouk Islamic Language School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Al Tagamoa al awal, Al Nakhil compound, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Manarat Al Farouk Islamic Language School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "first-third-settlement",
+  "kind": "school",
+  "nameEn": "Merryland International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "2 El Nakhil Compound, First Settlement, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Merryland International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "fifth-settlement",
+  "kind": "school",
+  "nameEn": "Modern Education Schools",
+  "curricula": [
+   "ig"
+  ],
+  "address": "5th Settlement, 1st District, Area",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Modern Education Schools",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "fifth-settlement",
+  "kind": "school",
+  "nameEn": "Narmer American College",
+  "curricula": [
+   "ig"
+  ],
+  "address": "20 El Narguis service area, El-Tagamoa El Khames",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Narmer American College",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "fifth-settlement",
+  "kind": "school",
+  "nameEn": "Royal British International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Fifth District, El Banafseg Zone, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Royal British International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "fifth-settlement",
+  "kind": "school",
+  "nameEn": "Repton Cairo School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Emaar, Mivida, Gate 6, First New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Repton Cairo School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "fifth-settlement",
+  "kind": "school",
+  "nameEn": "Stanford International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Fifth Settlement, Street 26, District No. 2, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Stanford International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "fifth-settlement",
+  "kind": "school",
+  "nameEn": "The Royal College International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Aljazeera St., behind Concorde Plaza, 5th Settlement",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "The Royal College International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "first-third-settlement",
+  "kind": "school",
+  "nameEn": "Egypt Integrated School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Ring Road and Zaker Hussein St., 1st Settlement, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Egypt Integrated School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "rehab",
+  "kind": "school",
+  "nameEn": "The British School, Al Rehab",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Talaat Mostafa St., Al-Rehab City, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "osmId": "osm-n4243965092"
+ },
+ {
+  "area": "madinaty",
+  "kind": "school",
+  "nameEn": "British International School Madinaty",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Talat Moustafa Road, Madinaty, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "osmId": "osm-w859625338"
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "St Fatima School - Badr",
+  "curricula": [
+   "ig"
+  ],
+  "address": "End of Suez Rd., Badr",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "St Fatima School - Badr",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "British Modern School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Eltrfihia Zone, Schools and Universities area, Suez Road, Badr City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "British Modern School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Cardiff Modern School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Badr City, El Tarfihia Zone, Suez Rd.",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Cardiff Modern School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Liverpool International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Al Gamaat Road, Badr City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Liverpool International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Utopia International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Suez Road, entrance of Badr City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Utopia International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Roma International College",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Schools and Universities District, Suez Rd., Badr",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Roma International College",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "shorouk",
+  "kind": "school",
+  "nameEn": "Brighton British School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "4th District, Shorouk City, Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Brighton British School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "shorouk",
+  "kind": "school",
+  "nameEn": "Dover International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Hamza Ibn Abdelmotelb St., Zone (9), El Shorouk City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Dover International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Gheriany International School — Mostakbal City",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Al Mostakbal City, Al Shorouk",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Gheriany International School — Mostakbal City",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "shorouk",
+  "kind": "school",
+  "nameEn": "International Modern School (Sayed Galal)",
+  "curricula": [
+   "ig"
+  ],
+  "address": "5B, 6B schools' area, El Shorouk City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "International Modern School (Sayed Galal)",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "shorouk",
+  "kind": "school",
+  "nameEn": "Eastlands International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Plot 1, Area East 2, Shorouk City 2",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Eastlands International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "shorouk",
+  "kind": "school",
+  "nameEn": "Nermine Ismail Schools – Shorouk Campus",
+  "curricula": [
+   "ig"
+  ],
+  "address": "El-Shorooq City, Shahdara, Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Nermine Ismail Schools – Shorouk Campus",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "shorouk",
+  "kind": "school",
+  "nameEn": "Ramses International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Piece 1/3, Service Area no. 3, Fifth District, New Heliopolis, Shorouk City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Ramses International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "shorouk",
+  "kind": "school",
+  "nameEn": "Renaissance International School of Egypt",
+  "curricula": [
+   "ig"
+  ],
+  "address": "El Sherouk City, Second Quarter, Neighborhood K2",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Renaissance International School of Egypt",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "shorouk",
+  "kind": "school",
+  "nameEn": "The British School of Elite Education",
+  "curricula": [
+   "ig"
+  ],
+  "address": "District 4, behind Shorouk Sports Club, Shorouk City",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "The British School of Elite Education",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "shorouk",
+  "kind": "school",
+  "nameEn": "The Egyptian British International School - El Shorouk Campus",
+  "curricula": [
+   "ig"
+  ],
+  "address": "El Shorouk, Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "The Egyptian British International School - El Shorouk Campus",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Global Paradigm Baccalaureate School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "ASR2 Mostakbal City, New Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Global Paradigm Baccalaureate School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Cadmus International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Residential Area 3 (R3), District 8, New Administrative Capital",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Cadmus International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Mount International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "New Administrative Capital, Second District, R2 Region",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Mount International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "New Capital English School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "New Capital, R-2 D1 SC4, Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "New Capital English School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Nermine Ismail International School - New Capital Campus",
+  "curricula": [
+   "ig"
+  ],
+  "address": "R2, New Capital",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Nermine Ismail International School - New Capital Campus",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Newcastle International School - New Capital",
+  "curricula": [
+   "ig"
+  ],
+  "address": "R2 district, behind Al Fattah Al Aleem Mosque, New Capital",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Newcastle International School - New Capital",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "London College",
+  "curricula": [
+   "ig"
+  ],
+  "address": "R Code (SCH6), R7, New Administrative Capital, Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "London College",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Seven Pillars International School",
+  "curricula": [
+   "ig"
+  ],
+  "address": "R2 Square, New Capital",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Seven Pillars International School",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Sahara International School New Capital",
+  "curricula": [
+   "ig"
+  ],
+  "address": "New Administrative Capital, Third District (R3)",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Sahara International School New Capital",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Concord International College New Capital",
+  "curricula": [
+   "ig"
+  ],
+  "address": "No. 7, R3 D6, Administrative New Capital, Cairo",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Concord International College New Capital",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ },
+ {
+  "area": "new-capital-badr",
+  "kind": "school",
+  "nameEn": "Wycombe Abbey Cairo East",
+  "curricula": [
+   "ig"
+  ],
+  "address": "Cairo East Diplomatic District, New Administrative Capital",
+  "sources": [
+   {
+    "name": "قائمة المدارس الشريكة للمجلس الثقافي البريطاني (يوليو 2026)",
+    "url": "https://www.britishcouncil.org.eg/sites/default/files/british_council_partner_schools_list_-_jul_2026.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "slug": "Wycombe Abbey Cairo East",
+  "nameAr": null,
+  "type": "intl",
+  "about": "مدرسة فيها قسم بريطاني (IGCSE) ومسجّلة كمدرسة شريكة للمجلس الثقافي البريطاني."
+ }
+]
