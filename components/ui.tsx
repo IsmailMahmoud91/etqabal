@@ -4,6 +4,7 @@ import { STATUS, TYPE, KIND, CURR, GENDER, monthAr, title, areaLabel, feeShort, 
 import { CompareToggle } from "./CompareButton";
 import Logo from "./Logo";
 import Thumb from "./Thumb";
+import { RatingLine } from "./Stars";
 
 const ICON: Record<string, string> = { reviewed: "M5 10.5l3.2 3.2L15 6.8", auto: "M5 8h9l-3-3M15 12H6l3 3", stale: "M10 5.5V10l3 2" };
 export function Stamp({ status, date }: { status: string; date?: string }) {
@@ -34,7 +35,8 @@ export function MapThumb({ lat, lng }: { lat: number | null; lng: number | null 
   return <div className="thumb" aria-hidden="true"><img src={`https://tile.openstreetmap.org/${z}/${x}/${y}.png`} alt="" loading="lazy" style={{ objectPosition: `${px}% ${py}%` }} /><span className="pin" /></div>;
 }
 // Decision card: fees first, then stages, curricula; type / area / gender as tags; contact shortcuts and compare at the bottom.
-// Every row is always there, so cards line up in a grid and a missing fact reads as missing.
+// Fees, stages and curricula rows are always there, so a missing fact reads as missing. The rating row shows only when a named
+// external source has one: we never show an empty or invented rating.
 export function SchoolCard({ s, distance }: { s: CardSchool; distance?: number }) {
   const name = title(s), na = <span className="na">غير متوفر</span>;
   return (
@@ -49,6 +51,7 @@ export function SchoolCard({ s, distance }: { s: CardSchool; distance?: number }
       </div>
       <dl className="facts">
         <div className="fact-fee"><dt>المصاريف في السنة</dt><dd>{s.fee ? <>{feeShort(s.fee)}<small>حسب {s.fee.src}{s.fee.year ? ` · ${s.fee.year}` : ""}</small></> : <span className="na">غير متوفرة</span>}</dd></div>
+        {s.rating ? <div className="fact-rate"><dt>التقييم</dt><dd><RatingLine r={s.rating} /></dd></div> : null}
         <div><dt>المراحل</dt><dd>{s.stagesText || na}</dd></div>
         <div><dt>المناهج</dt><dd>{s.curricula.length ? s.curricula.map((c) => CURR[c] || c).join(" · ") : na}</dd></div>
       </dl>

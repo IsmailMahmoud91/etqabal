@@ -1,12 +1,13 @@
 // Turns the raw EasySchools listing extract (facts only: names, district, type, levels, certificates, fee range)
-// into curated records. No descriptions, ratings, reviews or images are taken.
+// into curated records. No descriptions, review texts or images are taken. The only rating kept is the listing's own
+// aggregate (average + number of ratings) from data/raw/easyschools-ratings.json, when that file exists; it is shown with its source.
 // Quality rules applied here (they need the raw district/address, which build-data no longer sees):
 //  - placeholder coordinates shared by unrelated rows are ignored;
 //  - coordinates that contradict the stated district are dropped unless the address agrees with them;
 //  - "القاهرة الجديدة" rows without coordinates are placed by the words in their address;
 //  - kind and type come from the listing when it states them, otherwise from the name (typeAuto: true).
 import fs from "node:fs";
-import { areaHints, adjacent, OUTSIDE_RE, inCairo, boxArea, areaDist, classify, currency, feeOk, feeLineOk, junkReason, AZHAR_RE } from "./lib-quality.mjs";
+import { areaHints, adjacent, OUTSIDE_RE, inCairo, boxArea, areaDist, classify, currency, feeOk, feeLineOk, junkReason, AZHAR_RE, RATING_MIN_COUNT } from "./lib-quality.mjs";
 const root = new URL("..", import.meta.url).pathname;
 const raw = JSON.parse(fs.readFileSync(root + "data/raw/easyschools-cairo.json", "utf8"));
 const DATE = raw.fetched, rows = raw.rows;
@@ -15,8 +16,14 @@ const profPath = root + "data/raw/easyschools-profiles.json";
 const prof = new Map((fs.existsSync(profPath) ? JSON.parse(fs.readFileSync(profPath, "utf8")).rows : []).map((p) => [p.id, p]));
 const nurPath = root + "data/raw/easyschools-nurseries.json";
 const nraw = fs.existsSync(nurPath) ? JSON.parse(fs.readFileSync(nurPath, "utf8")) : { rows: [] };
+// External ratings: { fetched, rows: [{ k: "s" | "n", id, rate, count }] }. Absent file = no ratings (no-op).
+const ratePath = process.env.ES_RATINGS_FILE || root + "data/raw/easyschools-ratings.json"; // the env override is for tests only
+const rraw = fs.existsSync(ratePath) ? JSON.parse(fs.readFileSync(ratePath, "utf8")) : { rows: [] };
+const rates = new Map();
+for (const x of rraw.rows || []) { const value = Math.round(+x.rate * 10) / 10, count = Math.trunc(+x.count); if (!(count >= RATING_MIN_COUNT) || !(value >= 1 && value <= 5) || !/^\d{4}-\d{2}-\d{2}$/.test(rraw.fetched || "")) continue; const k = `${x.k}:${x.id}`; if (!rates.has(k) || rates.get(k).count < count) rates.set(k, { value, count }); }
+const ratingOf = (k, id, page) => { const r = rates.get(`${k}:${id}`); if (!r) return null; st.ratings++; return { value: r.value, count: r.count, source: "EasySchools", url: page, date: rraw.fetched }; };
 const url = (u) => (u && /^https?:\/\/[^\s]+\.[^\s]+$/i.test(u.trim()) ? u.trim() : u && /^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(u.trim()) ? "https://" + u.trim() : null);
-const st = { placeholderCoords: 0, coordsContradictDistrict: 0, areaFromAddress: 0, areaByCoordsOverDistrict: 0, outsideCoverage: 0, newCairoRefined: {}, kindFixed: 0, typeConflict: 0, azharLabelIgnored: 0, typedFromName: 0, foreignFees: 0, feeRangesDropped: 0, feeLinesDropped: 0, districtOverruledByAddress: [], junk: {} };
+const st = { ratings: 0, placeholderCoords: 0, coordsContradictDistrict: 0, areaFromAddress: 0, areaByCoordsOverDistrict: 0, outsideCoverage: 0, newCairoRefined: {}, kindFixed: 0, typeConflict: 0, azharLabelIgnored: 0, typedFromName: 0, foreignFees: 0, feeRangesDropped: 0, feeLinesDropped: 0, districtOverruledByAddress: [], junk: {} };
 
 // District (as the listing writes it) -> the areas it can mean; the first one is the default.
 const D = [[/الرحاب/, ["rehab"]], [/مدينت[ىي]/, ["madinaty"]], [/الشروق/, ["shorouk"]], [/القاهرة الجديدة|التجمع/, ["fifth-settlement", "first-third-settlement", "rehab", "katameya"]], [/مدينة نصر/, ["nasr-city"]], [/مصر الجديدة/, ["heliopolis", "nozha-sheraton"]], [/النزهة|شيراتون/, ["nozha-sheraton"]], [/المعادي/, ["maadi"]], [/المقطم/, ["mokattam"]], [/القطامية/, ["katameya"]], [/بدر|العاصمة|المستقبل/, ["new-capital-badr"]], [/الزيتون|حدائق القبة|حمامات القبة/, ["zeitoun-kobba"]], [/عين شمس|المطرية/, ["ain-shams-matareya"]], [/شبرا|روض الفرج|الساحل/, ["shubra"]], [/حلوان|15 مايو/, ["helwan-15may"]]];
@@ -103,6 +110,7 @@ for (const r of rows) {
     grades: has(r.lv, /حضانة|تمهيد/) && stages.length ? { from: "رياض أطفال", to: stages.includes("secondary") ? "ثانوي" : stages.includes("prep") ? "إعدادي" : "ابتدائي" } : null,
     sources: [{ name: "EasySchools", url: page, date: DATE }],
   };
+  { const rt = ratingOf("s", r.id, page); if (rt) rec.rating = rt; }
   if (junk(rec)) continue;
   out.push(rec);
 }
@@ -118,6 +126,7 @@ for (const r of nraw.rows) {
     phones: r.phone ? [r.phone] : [], email: r.email || null, website: url(r.web),
     social: { facebook: url(r.fb), instagram: url(r.ig), youtube: url(r.yt), linkedin: url(r.li) }, admission: url(r.admUrl) ? { url: url(r.admUrl) } : null, features: (r.oth || []).slice(0, 10),
     feeRange: feeRange(r), sources: [{ name: "EasySchools", url: page, date: nraw.fetched }] };
+  { const rt = ratingOf("n", r.id, page); if (rt) rec.rating = rt; }
   if (junk(rec)) continue;
   out.push(rec); nur++;
 }

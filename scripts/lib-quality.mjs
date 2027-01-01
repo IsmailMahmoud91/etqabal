@@ -159,7 +159,11 @@ export const FEE_MIN = 500, FEE_MAX = 2_000_000; // EGP per year; outside this a
 export const feeOk = (n) => Number.isFinite(n) && n >= FEE_MIN && n <= FEE_MAX;
 // Fees quoted in a foreign currency (USD, EUR, GBP…) are never converted; a yearly figure above 100,000 of any of them is a mislabelled EGP amount.
 export const FOREIGN_FEE_MIN = 100, FOREIGN_FEE_MAX = 100_000;
-export const feeLineOk = (f) => f.amount > 0 && (!f.currency || f.currency === "EGP" ? feeOk(f.amount) : /^[A-Z]{3}$/.test(f.currency) && f.amount >= FOREIGN_FEE_MIN && f.amount <= FOREIGN_FEE_MAX);
+// Fees fixed for a whole category by a ministerial decree (data/category-fees.json). Government-school fees are a few hundred
+// pounds, below the plausibility floor used for listing data, so these lines have their own floor.
+export const CATEGORY_FEE_NOTE = "رسوم موحّدة بقرار وزاري", CATEGORY_FEE_MIN = 100;
+export const isCategoryFee = (f) => typeof f.note === "string" && f.note.startsWith(CATEGORY_FEE_NOTE);
+export const feeLineOk = (f) => f.amount > 0 && (!f.currency || f.currency === "EGP" ? feeOk(f.amount) || (isCategoryFee(f) && f.amount >= CATEGORY_FEE_MIN && f.amount <= FEE_MAX) : /^[A-Z]{3}$/.test(f.currency) && f.amount >= FOREIGN_FEE_MIN && f.amount <= FOREIGN_FEE_MAX);
 export const currency = (u) => { const s = String(u || "").trim().toUpperCase(); return !s || /^EG[PY]$|^LE$|^L\.E\.?$/.test(s) ? "EGP" : /^[A-Z]{3}$/.test(s) ? s : null; };
 
 // ───────────────────────── junk / not a place to apply to ─────────────────────────
@@ -321,3 +325,15 @@ export function completeness(s) {
   for (const f of Object.values(FIELDS)) if (f.kinds.includes(s.kind)) { all += f.w; if (f.has(s)) got += f.w; }
   return all ? Math.round((got / all) * 100) : 0;
 }
+
+// ── external ratings ────────────────────────────────────────────────────────
+// An aggregate rating published by another site (never our own, never review texts). It is only kept when enough
+// people rated (count >= 5) and the value is on a 1-5 scale, and it always carries its source, page URL and date.
+// It does not enter completeness and is not used in sorting.
+export const RATING_MIN_COUNT = 5;
+// EasySchools seeds its listings with about 25 ratings each (1,507 of 1,520 nurseries and 685 of 1,745 schools show exactly 25),
+// so a rating from that source only means something well above that floor.
+export const EASYSCHOOLS_RATING_MIN_COUNT = 100;
+export const ratingOk = (r) => !!r && typeof r.value === "number" && r.value >= 1 && r.value <= 5 && Number.isInteger(r.count) && r.count >= RATING_MIN_COUNT && typeof r.source === "string" && !!r.source && /^https?:\/\//.test(r.url || "") && /^\d{4}-\d{2}-\d{2}$/.test(r.date || "");
+// Of two ratings for one place (two listing rows merged into one record) the one more people rated wins.
+export const betterRating = (a, b) => (!ratingOk(b) ? (ratingOk(a) ? a : null) : !ratingOk(a) ? b : b.count > a.count ? b : a);

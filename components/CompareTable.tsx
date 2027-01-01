@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CURR, GENDER, KIND, TYPE, areaLabel, feeShort, telHref, title, type CardSchool } from "@/lib/labels";
+import { CURR, GENDER, KIND, TYPE, areaLabel, feeShort, fmtRating, ratingCount, telHref, title, type CardSchool } from "@/lib/labels";
 import { Mono, Stamp } from "./ui";
+import { Star } from "./Stars";
 import { MAX, useCompare, writeList } from "./compare";
 
 export default function CompareTable({ schools }: { schools: CardSchool[] }) {
@@ -17,6 +18,7 @@ export default function CompareTable({ schools }: { schools: CardSchool[] }) {
   const egpMins = items.filter((s) => s.fee?.cur === "EGP").map((s) => s.fee!.min), low = egpMins.length > 1 ? Math.min(...egpMins) : null;
   const rows: [string, (s: CardSchool) => React.ReactNode][] = [
     ["المصاريف في السنة", (s) => (s.fee ? <><b className="cmp-fee">{feeShort(s.fee)}</b>{low != null && s.fee.cur === "EGP" && s.fee.min === low ? <span className="tag tag-brand">بتبدأ من الأقل</span> : null}<small>حسب {s.fee.src}{s.fee.year ? ` · ${s.fee.year}` : ""}</small></> : none)],
+    ["التقييم (مصدر خارجي)", (s) => (s.rating ? <><b className="cmp-rate"><Star size={15} />{fmtRating(s.rating.value)} <span>من 5</span></b><small>{ratingCount(s.rating.count)} على {s.rating.url ? <a href={s.rating.url} rel="noopener">{s.rating.source}</a> : s.rating.source}</small></> : none)],
     ["المراحل", (s) => s.stagesText || none],
     ["المناهج", (s) => (s.curricula.length ? s.curricula.map((c) => CURR[c] || c).join("، ") : none)],
     ["النوع", (s) => (s.type ? TYPE[s.type] : s.kind === "school" ? none : KIND[s.kind])],

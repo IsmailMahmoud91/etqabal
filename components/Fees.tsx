@@ -20,7 +20,7 @@ function parse(f: Fee): Row {
 const range = (rows: Row[]) => { const a = rows.map((r) => r.f.amount), cur = rows[0].f.currency, lo = Math.min(...a), hi = Math.max(...a); return lo === hi ? egp(lo, cur) : `${lo.toLocaleString("en-US")} – ${egp(hi, cur)}`; };
 const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "المصدر"; } };
 
-export default function Fees({ fees }: { fees: Fee[] }) {
+export default function Fees({ fees, demo }: { fees: Fee[]; demo?: boolean }) {
   const rows = fees.map(parse);
   const systems = [...new Set(rows.map((r) => r.system))];
   const stageNames = [...STAGES.map((s) => s[1]), ""];
@@ -43,7 +43,7 @@ export default function Fees({ fees }: { fees: Fee[] }) {
                 ) : null;
               })}
             </div>
-            <p className="note">السنة الدراسية: {years.map((y) => (/\d{4}/.test(y) ? y : "مش مذكورة في المصدر")).join("، ")} · المصدر: {srcs.map((u, j) => <a key={u} href={u}>{j ? "، " : ""}{hostOf(u)}</a>)}</p>
+            <p className="note">السنة الدراسية: {years.map((y) => (/\d{4}/.test(y) ? y : "مش مذكورة في المصدر")).join("، ")} · المصدر: {demo ? "بيانات تجريبية" : srcs.map((u, j) => <a key={u} href={u}>{j ? "، " : ""}{hostOf(u)}</a>)}</p>
           </details>
         );
       })}

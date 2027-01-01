@@ -1,0 +1,337 @@
+{
+ "_note": "FICTIONAL DEMO DATA. The school, its fees, its rating and every review here are invented to show the layout of the page. Nothing here describes a real place.",
+ "school": {
+  "id": "demo-school",
+  "slug": "demo",
+  "nameAr": "مدرسة المثال التجريبية",
+  "nameEn": "Example Demo School (not a real school)",
+  "kind": "school",
+  "type": "lang",
+  "typeAuto": false,
+  "stages": [
+   "kg",
+   "primary",
+   "prep",
+   "secondary"
+  ],
+  "gender": "mixed",
+  "curricula": [
+   "national"
+  ],
+  "area": "demo",
+  "lat": null,
+  "lng": null,
+  "address": null,
+  "phones": [],
+  "email": null,
+  "website": null,
+  "social": {},
+  "grades": {
+   "from": "KG1",
+   "to": "الصف الثالث الثانوي"
+  },
+  "fees": [
+   {
+    "grade": "الشهادة المصري كى جى ١",
+    "amount": 38000,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "الشهادة المصري كى جى ٢",
+    "amount": 38000,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "المرحلة الابتدائية الشهادة المصري للصف الاول",
+    "amount": 42000,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "المرحلة الابتدائية الشهادة المصري للصف الثانى",
+    "amount": 43200,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "المرحلة الابتدائية الشهادة المصري للصف الثالث",
+    "amount": 44400,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "المرحلة الابتدائية الشهادة المصري للصف الرابع",
+    "amount": 45600,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "المرحلة الابتدائية الشهادة المصري للصف الخامس",
+    "amount": 46800,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "المرحلة الابتدائية الشهادة المصري للصف السادس",
+    "amount": 48000,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "المرحلة الاعدادية الشهادة المصري للصف الاول",
+    "amount": 52000,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "المرحلة الاعدادية الشهادة المصري للصف الثانى",
+    "amount": 53500,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "المرحلة الاعدادية الشهادة المصري للصف الثالث",
+    "amount": 55000,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "المرحلة الثانوية الشهادة المصري للصف الاول",
+    "amount": 60000,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "المرحلة الثانوية الشهادة المصري للصف الثانى",
+    "amount": 62000,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   },
+   {
+    "grade": "المرحلة الثانوية الشهادة المصري للصف الثالث",
+    "amount": 64000,
+    "year": "2026/2027",
+    "sourceUrl": ""
+   }
+  ],
+  "feeRange": {
+   "min": 38000,
+   "max": 64000,
+   "unit": "EGP",
+   "source": "بيانات تجريبية",
+   "updated": "2026-12"
+  },
+  "district": null,
+  "admission": {
+   "note": "مثال: التقديم بيفتح في فبراير، والمقابلة بتكون مع الطفل وولي الأمر. (نص تجريبي)"
+  },
+  "about": "مدرسة مش موجودة في الحقيقة. الصفحة دي معمولة عشان نوضّح شكل صفحة المدرسة لما يبقى فيها مصاريف وتقييمات.",
+  "rating": {
+   "value": 4.2,
+   "count": 137,
+   "source": "مصدر تجريبي",
+   "url": "",
+   "date": "2026-12-01"
+  },
+  "features": [
+   "ملعب",
+   "معمل علوم",
+   "مكتبة",
+   "أتوبيسات"
+  ],
+  "sources": [],
+  "status": "auto",
+  "checked": "2026-12-01"
+ },
+ "reviews": [
+  {
+   "id": "demo-1",
+   "slug": "demo",
+   "relation": "parent",
+   "schoolYear": "2026/2027",
+   "stage": "ابتدائي",
+   "rating": 5,
+   "aspects": {
+    "teaching": 5,
+    "teachers": 5,
+    "admin": 4,
+    "facilities": 4,
+    "activities": 5,
+    "value": 4
+   },
+   "title": "تجربة ممتازة في ابتدائي",
+   "text": "بنتي في الصف التالت وبقالها تلات سنين في المدرسة. المدرسين متابعين معاها كويس وبيبعتوا تقرير كل أسبوعين، ومستواها في القراية اتحسن جدًا.",
+   "pros": "متابعة المدرسين، الأنشطة بعد اليوم الدراسي",
+   "cons": "الأتوبيس بيتأخر أحيانًا الصبح",
+   "helpful": 24,
+   "date": "2026-11-18",
+   "reply": null
+  },
+  {
+   "id": "demo-2",
+   "slug": "demo",
+   "relation": "parent",
+   "schoolYear": "2026/2027",
+   "stage": "رياض أطفال",
+   "rating": 4,
+   "aspects": {
+    "teaching": 4,
+    "teachers": 5,
+    "admin": 3,
+    "facilities": 4,
+    "activities": 4,
+    "value": 3
+   },
+   "title": "KG كويس بس التواصل محتاج يتحسن",
+   "text": "المدرّسات في KG حنينين وابني بيحب يروح. المشكلة إن الرد على الرسايل بياخد يومين أو تلاتة، وساعات بعرف المواعيد متأخر.",
+   "pros": "المدرّسات، الفصول نضيفة",
+   "cons": "الرد على أولياء الأمور بطيء",
+   "helpful": 17,
+   "date": "2026-10-30",
+   "reply": {
+    "text": "شكرًا على ملاحظتك. من أول نوفمبر بقى فيه رقم واتساب لكل مرحلة والرد في نفس اليوم. (رد تجريبي من إدارة المدرسة)",
+    "date": "2026-11-03"
+   }
+  },
+  {
+   "id": "demo-3",
+   "slug": "demo",
+   "relation": "graduate",
+   "schoolYear": "2024/2025",
+   "stage": "ثانوي",
+   "rating": 5,
+   "aspects": {
+    "teaching": 5,
+    "teachers": 4,
+    "admin": 4,
+    "facilities": 3,
+    "activities": 4,
+    "value": 4
+   },
+   "title": "اتخرجت منها وراضي عن المستوى",
+   "text": "قضيت فيها من إعدادي لحد ثانوي. مدرسين العلوم والرياضة كانوا أقوى حاجة، ودخلت الكلية اللي عايزها من غير دروس كتير بره.",
+   "pros": "مستوى العلوم والرياضة",
+   "cons": "المعامل كانت محتاجة تجديد",
+   "helpful": 31,
+   "date": "2026-09-12",
+   "reply": null
+  },
+  {
+   "id": "demo-4",
+   "slug": "demo",
+   "relation": "parent",
+   "schoolYear": "2025/2026",
+   "stage": "إعدادي",
+   "rating": 4,
+   "aspects": {
+    "teaching": 4,
+    "teachers": 4,
+    "admin": 4,
+    "facilities": 4,
+    "activities": 3,
+    "value": 3
+   },
+   "title": "مستوى كويس والمصاريف بتزيد كل سنة",
+   "text": "التعليم كويس والواجبات معقولة. اللي مضايقني إن المصاريف زادت سنتين ورا بعض من غير ما الخدمات تتغير بنفس النسبة.",
+   "pros": "انضباط، واجبات معقولة",
+   "cons": "زيادة المصاريف، الأنشطة قليلة في إعدادي",
+   "helpful": 12,
+   "date": "2026-08-04",
+   "reply": null
+  },
+  {
+   "id": "demo-5",
+   "slug": "demo",
+   "relation": "student",
+   "schoolYear": "2026/2027",
+   "stage": "ثانوي",
+   "rating": 3,
+   "aspects": {
+    "teaching": 3,
+    "teachers": 4,
+    "admin": 2,
+    "facilities": 3,
+    "activities": 3,
+    "value": 3
+   },
+   "title": "المدرسين كويسين والإدارة صعبة",
+   "text": "أنا في تانية ثانوي. المدرسين بيشرحوا كويس وبيساعدوا، بس أي طلب من الإدارة زي تغيير مادة أو ورقة بياخد وقت طويل.",
+   "pros": "المدرسين متعاونين",
+   "cons": "إجراءات الإدارة بطيئة",
+   "helpful": 9,
+   "date": "2026-11-02",
+   "reply": null
+  },
+  {
+   "id": "demo-6",
+   "slug": "demo",
+   "relation": "parent",
+   "schoolYear": "2026/2027",
+   "stage": "ابتدائي",
+   "rating": 4,
+   "aspects": {
+    "teaching": 4,
+    "teachers": 4,
+    "admin": 4,
+    "facilities": 5,
+    "activities": 4,
+    "value": 4
+   },
+   "title": "مبنى نضيف وأمان كويس",
+   "text": "الفصول والحمّامات نضيفة وفيه أمن على البوابة، وبيتأكدوا مين اللي بيستلم الطفل. العدد في الفصل حوالي 28 وده شوية كتير.",
+   "pros": "النضافة والأمان",
+   "cons": "عدد الطلبة في الفصل",
+   "helpful": 8,
+   "date": "2026-10-11",
+   "reply": null
+  },
+  {
+   "id": "demo-7",
+   "slug": "demo",
+   "relation": "parent",
+   "schoolYear": "2025/2026",
+   "stage": "رياض أطفال",
+   "rating": 2,
+   "aspects": {
+    "teaching": 3,
+    "teachers": 3,
+    "admin": 1,
+    "facilities": 3,
+    "activities": 2,
+    "value": 2
+   },
+   "title": "مشكلة في استرداد مقدم الحجز",
+   "text": "حجزت لابني ودفعت المقدم وبعدها ظروفنا اتغيرت. استرداد المبلغ أخد أكتر من شهرين ومتابعات كتير، ومحدش كان بيدّيني ميعاد واضح.",
+   "pros": null,
+   "cons": "التعامل المالي والرد على الشكاوى",
+   "helpful": 15,
+   "date": "2026-07-20",
+   "reply": null
+  },
+  {
+   "id": "demo-8",
+   "slug": "demo",
+   "relation": "parent",
+   "schoolYear": "2026/2027",
+   "stage": "إعدادي",
+   "rating": 5,
+   "aspects": {
+    "teaching": 5,
+    "teachers": 5,
+    "admin": 4,
+    "facilities": 4,
+    "activities": 5,
+    "value": 4
+   },
+   "title": "أنشطة ورحلات فرقت مع ابني",
+   "text": "ابني كان خجول، ومن ساعة ما اشترك في نادي الروبوت ومسابقة العلوم بقى عنده ثقة أكتر. المدرسين بيشجعوا الطلبة يشاركوا.",
+   "pros": "نادي الروبوت، مسابقات العلوم",
+   "cons": "الاشتراك في بعض الأنشطة بمصاريف إضافية",
+   "helpful": 11,
+   "date": "2026-12-05",
+   "reply": null
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 // Fails the build when a record breaks the data rules (CI gate).
 import fs from "node:fs";
-import { plainName, km, areaDist, isArabic, PHONE_RE, EMAIL_RE, JUNK_EMAIL, cleanUrl, cleanSocial, networkOf, siteHost, NOT_OWN_SITE, FEE_MIN, FEE_MAX, FOREIGN_FEE_MIN, FOREIGN_FEE_MAX, feeOk, feeLineOk, junkReason, AZHAR_RE, nameKey, sameCoreConflict, completeness, FIELDS } from "./lib-quality.mjs";
+import { plainName, km, areaDist, isArabic, PHONE_RE, EMAIL_RE, JUNK_EMAIL, cleanUrl, cleanSocial, networkOf, siteHost, NOT_OWN_SITE, FEE_MIN, FEE_MAX, FOREIGN_FEE_MIN, FOREIGN_FEE_MAX, feeOk, feeLineOk, junkReason, AZHAR_RE, nameKey, sameCoreConflict, completeness, FIELDS, ratingOk, RATING_MIN_COUNT, EASYSCHOOLS_RATING_MIN_COUNT, isCategoryFee, CATEGORY_FEE_NOTE } from "./lib-quality.mjs";
 const root = new URL("..", import.meta.url).pathname;
 const schools = JSON.parse(fs.readFileSync(root + "data/generated/schools.json", "utf8"));
 const areaList = JSON.parse(fs.readFileSync(root + "data/areas.json", "utf8"));
@@ -46,12 +46,20 @@ for (const s of schools) {
   // fees: plausible yearly EGP amounts only; other currencies must say so
   for (const f of s.fees || []) { if (f.currency && !/^[A-Z]{3}$/.test(f.currency)) e(`bad fee currency ${f.currency}`); if (!feeLineOk(f)) e(`absurd fee: ${f.amount} ${f.currency || "EGP"} (allowed ${FEE_MIN}-${FEE_MAX} EGP, ${FOREIGN_FEE_MIN}-${FOREIGN_FEE_MAX} in a foreign currency)`); }
   if (s.feeRange && !(s.feeRange.unit === "EGP" && feeOk(s.feeRange.min) && feeOk(s.feeRange.max) && s.feeRange.min <= s.feeRange.max)) e(`fee range is absurd or reversed: ${s.feeRange.min}-${s.feeRange.max} ${s.feeRange.unit}`);
+  // category fees (ministerial decree): only on schools with a stated type, and the decree's source must be listed on the record
+  for (const f of s.fees || []) if (isCategoryFee(f)) { if (s.kind !== "school" || !s.type || s.typeAuto) e("a category fee needs a school whose type a source stated"); if (!s.sources.some((x) => x.url === f.sourceUrl)) e("a category fee must list its decree source among the record's sources"); if (!/قرار/.test(f.note.slice(CATEGORY_FEE_NOTE.length))) e("a category fee note must name the decree"); }
   // kind / type
   if (typeof s.typeAuto !== "boolean") e("typeAuto must be true or false");
   if (!s.type && s.typeAuto) e("typeAuto without a type");
   if (s.kind === "nursery" && (s.stages || []).length) e("a nursery cannot have school stages");
   if (s.kind !== "school" && s.type && s.typeAuto) e("an inferred type is only allowed on schools");
   if (s.kind === "school" && AZHAR_RE.test(`${s.nameAr || ""} ${s.nameEn || ""}`) && s.type !== "azhar") e("an Azhar institute must have type azhar");
+  // external rating: optional; when present it is a 1-5 average from at least 5 raters with its source, page and date, and never our own
+  if (s.rating != null) {
+    const r = s.rating;
+    if (!ratingOk(r)) e(`bad rating: needs value 1-5, integer count >= ${RATING_MIN_COUNT}, source, url and date (${JSON.stringify(r)})`);
+    else { if (Math.round(r.value * 10) / 10 !== r.value) e("rating value must have one decimal at most"); if (r.date > new Date().toISOString().slice(0, 10)) e("rating date is in the future"); if (/etqabal|اتقبل/i.test(r.source)) e("rating must name the external source"); if (r.source === "EasySchools" && r.count < EASYSCHOOLS_RATING_MIN_COUNT) e(`an EasySchools rating needs at least ${EASYSCHOOLS_RATING_MIN_COUNT} raters (the listing seeds about 25 per page), got ${r.count}`); if (r.source === "EasySchools" && !(/^https:\/\/www\.easyschools\.org\//.test(r.url) && s.sources.some((x) => x.name === "EasySchools"))) e("an EasySchools rating must link to the EasySchools page and the record must list EasySchools as a source"); }
+  }
   // completeness: present, correct, and the list is sorted by it
   if (!Number.isInteger(s.completeness) || s.completeness < 0 || s.completeness > 100) e("completeness must be an integer 0-100");
   else { if (s.completeness !== completeness(s)) e(`completeness ${s.completeness} does not match the fields (${completeness(s)})`); if (s.completeness > prev) e("list is not sorted by completeness"); prev = s.completeness; }

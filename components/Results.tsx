@@ -1,15 +1,15 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BUDGETS, CURR, GENDER, KINDS, STAGE, TYPE, inBudget, type CardSchool } from "@/lib/labels";
+import { BUDGETS, CURR, GENDER, KINDS, RATING_MIN, STAGE, TYPE, byRating, inBudget, type CardSchool } from "@/lib/labels";
 import { SchoolCard } from "./ui";
 
 type A = { slug: string; nameAr: string };
-type F = { kind: string; type: string; area: string; stage: string; curr: string; gender: string; budget: string; q: string; fee: boolean; phone: boolean; adm: boolean; site: boolean };
-type Sort = "rich" | "fee" | "feeDesc" | "name" | "near";
-const EMPTY: F = { kind: "school", type: "", area: "", stage: "", curr: "", gender: "", budget: "", q: "", fee: false, phone: false, adm: false, site: false };
-const STR = ["type", "area", "stage", "curr", "gender", "budget", "q"] as const, BOOL = ["fee", "phone", "adm", "site"] as const;
-const BOOL_LABEL: Record<string, string> = { fee: "فيها مصاريف", phone: "ليها تليفون", adm: "ليها رابط تقديم", site: "ليها موقع رسمي" };
-const SORTS: [Sort, string][] = [["rich", "الأكمل بيانات"], ["fee", "الأقل مصاريف"], ["feeDesc", "الأعلى مصاريف"], ["name", "الاسم"], ["near", "الأقرب ليّ"]];
+type F = { kind: string; type: string; area: string; stage: string; curr: string; gender: string; budget: string; q: string; fee: boolean; phone: boolean; adm: boolean; site: boolean; r4: boolean };
+type Sort = "rich" | "rating" | "fee" | "feeDesc" | "name" | "near";
+const EMPTY: F = { kind: "school", type: "", area: "", stage: "", curr: "", gender: "", budget: "", q: "", fee: false, phone: false, adm: false, site: false, r4: false };
+const STR = ["type", "area", "stage", "curr", "gender", "budget", "q"] as const, BOOL = ["fee", "phone", "adm", "site", "r4"] as const, CHECKS = ["fee", "phone", "adm", "site"] as const;
+const BOOL_LABEL: Record<string, string> = { fee: "فيها مصاريف", phone: "ليها تليفون", adm: "ليها رابط تقديم", site: "ليها موقع رسمي", r4: "تقييم 4 أو أكتر" };
+const SORTS: [Sort, string][] = [["rich", "الأكمل بيانات"], ["rating", "الأعلى تقييمًا"], ["fee", "الأقل مصاريف"], ["feeDesc", "الأعلى مصاريف"], ["name", "الاسم"], ["near", "الأقرب ليّ"]];
 const PAGE = 24;
 const dist = (a: [number, number], b: [number, number]) => { const R = 6371, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
 const fold = (s: string) => s.toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
@@ -19,7 +19,7 @@ const noun = (k: string, n: number) => (k === "school" ? (n === 1 ? "مدرسة 
 function match(s: CardSchool, f: F, q: string, skip?: keyof F) {
   const on = (k: keyof F) => k !== skip && !!f[k];
   return s.kind === f.kind && (!on("type") || s.type === f.type) && (!on("area") || s.area === f.area) && (!on("stage") || s.stages.includes(f.stage)) && (!on("curr") || s.curricula.includes(f.curr))
-    && (!on("gender") || s.gender === f.gender) && (!on("budget") || inBudget(s.fee, f.budget)) && (!on("fee") || !!s.fee) && (!on("phone") || !!s.phone) && (!on("adm") || !!s.adm) && (!on("site") || !!s.website)
+    && (!on("gender") || s.gender === f.gender) && (!on("budget") || inBudget(s.fee, f.budget)) && (!on("fee") || !!s.fee) && (!on("phone") || !!s.phone) && (!on("adm") || !!s.adm) && (!on("site") || !!s.website) && (!on("r4") || (!!s.rating && s.rating.value >= 4))
     && (skip === "q" || !q || fold(`${s.nameAr || ""} ${s.nameEn || ""}`).includes(q));
 }
 export default function Results({ schools, areas }: { schools: CardSchool[]; areas: A[] }) {
@@ -59,6 +59,7 @@ export default function Results({ schools, areas }: { schools: CardSchool[]; are
     if (sort === "near" && pos) r.sort((a, b) => (a.lat == null ? Infinity : dist(pos, [a.lat, a.lng!])) - (b.lat == null ? Infinity : dist(pos, [b.lat, b.lng!])));
     else if (sort === "fee") r.sort((a, b) => feeKey(a, 1) - feeKey(b, 1));
     else if (sort === "feeDesc") r.sort((a, b) => feeKey(a, -1) - feeKey(b, -1));
+    else if (sort === "rating") r.sort((a, b) => byRating(a, b) || b.score - a.score);
     else if (sort === "name") r.sort((a, b) => nm(a).localeCompare(nm(b), "ar"));
     else r.sort((a, b) => b.score - a.score);
     return r;
@@ -68,6 +69,7 @@ export default function Results({ schools, areas }: { schools: CardSchool[]; are
   const currs = useMemo(() => Object.keys(CURR).filter((c) => inKind.some((s) => s.curricula.includes(c))), [inKind]);
   const types = useMemo(() => Object.keys(TYPE).filter((t) => inKind.some((s) => s.type === t)), [inKind]);
   const hasGender = useMemo(() => inKind.some((s) => s.gender), [inKind]);
+  const rated = useMemo(() => inKind.filter((s) => s.rating).length, [inKind]);
   const hasStages = useMemo(() => inKind.some((s) => s.stages.length), [inKind]);
   const near = () => {
     if (pos) return setSort("near");
@@ -100,7 +102,8 @@ export default function Results({ schools, areas }: { schools: CardSchool[]; are
             {f.kind === "school" && hasStages ? <fieldset><legend>المرحلة</legend><div className="chips">{["kg", "primary", "prep", "secondary"].map((k) => chip("stage", k, STAGE[k]))}</div><p className="hint">للأماكن اللي مراحلها معروفة عندنا.</p></fieldset> : null}
             {currs.length ? <fieldset><legend>المنهج</legend><div className="chips">{currs.map((k) => chip("curr", k, CURR[k]))}</div></fieldset> : null}
             {hasGender ? <fieldset><legend>بنين / بنات</legend><div className="chips">{Object.entries(GENDER).map(([k, t]) => chip("gender", k, t))}</div></fieldset> : null}
-            <fieldset><legend>البيانات المتاحة</legend>{BOOL.map((k) => <label key={k} className="check"><input type="checkbox" checked={f[k]} onChange={(e) => set(k, e.target.checked)} />{BOOL_LABEL[k]}</label>)}</fieldset>
+            <fieldset><legend>التقييم</legend><div className="chips"><button type="button" className="chip" aria-pressed={f.r4} disabled={!rated && !f.r4} onClick={() => set("r4", !f.r4)}>تقييم 4 أو أكتر<span className="n">{count("r4", (s) => !!s.rating && s.rating.value >= 4)}</span></button></div><p className="hint">{rated ? "تقييم من مصدر خارجي، واسم المصدر مكتوب على كل كارت." : "لسه مفيش أماكن في القسم ده ليها تقييم من مصدر خارجي عندنا."}</p></fieldset>
+            <fieldset><legend>البيانات المتاحة</legend>{CHECKS.map((k) => <label key={k} className="check"><input type="checkbox" checked={f[k]} onChange={(e) => set(k, e.target.checked)} />{BOOL_LABEL[k]}</label>)}</fieldset>
           </div>
           <div className="sheet-foot"><button type="button" className="btn btn-primary" onClick={() => setOpen(false)}>اعرض {noun(f.kind, list.length)}</button></div>
         </aside>
@@ -116,6 +119,7 @@ export default function Results({ schools, areas }: { schools: CardSchool[]; are
           {active.length ? <div className="active" aria-label="الفلاتر المختارة">{active.map(([k, l]) => <button type="button" key={k} className="chip chip-x" onClick={() => clearOne(k)} aria-label={`شيل فلتر ${l}`}>{l}<span aria-hidden="true">×</span></button>)}<button type="button" className="link" onClick={clearAll}>امسح الكل</button></div> : null}
           {geoErr ? <p className="hint" role="alert">{geoErr}</p> : null}
           {sort === "fee" || sort === "feeDesc" ? <p className="hint">الأماكن اللي مصاريفها مش منشورة بتيجي في الآخر.</p> : null}
+          {sort === "rating" ? <p className="hint">{list.some((s) => s.rating && s.rating.count >= RATING_MIN) ? `التقييم من مصادر خارجية مكتوبة على كل كارت. الأماكن اللي مالهاش تقييم أو ليها أقل من ${RATING_MIN} تقييمات بتيجي في الآخر.` : "مفيش في النتايج دي أماكن ليها تقييم خارجي كفاية للترتيب، فالترتيب بالأكمل بيانات."}</p> : null}
           {sort === "near" && pos ? <p className="hint">الأماكن اللي مالهاش موقع على الخريطة عندنا بتيجي في الآخر.</p> : null}
           {list.length ? <div className="grid">{list.slice(0, n).map((s) => <SchoolCard key={s.slug} s={s} distance={sort === "near" && pos && s.lat != null ? dist(pos, [s.lat, s.lng!]) : undefined} />)}</div>
             : <div className="empty"><b>مفيش نتائج بالاختيارات دي كلها مع بعض</b>

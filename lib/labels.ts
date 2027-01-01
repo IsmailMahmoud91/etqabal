@@ -1,4 +1,4 @@
-import type { School } from "./types";
+import type { Rating, School } from "./types";
 import areasJson from "@/data/areas.json";
 export const TYPE: Record<string, string> = { gov: "حكومي", exp: "رسمي لغات (تجريبي)", private: "خاص", lang: "لغات", intl: "دولي (إنترناشونال)", azhar: "أزهري" };
 export const KIND: Record<string, string> = { school: "مدرسة", nursery: "حضانة", higher: "جامعة أو معهد" };
@@ -71,14 +71,21 @@ export function scoreOf(s: School & { completeness?: number }): number {
   if (typeof s.completeness === "number") return s.completeness;
   return (s.fees.length || s.feeRange ? 3 : 0) + (s.phones.length ? 2 : 0) + (s.grades || s.stages.length ? 1 : 0) + (s.curricula.length ? 1 : 0) + (s.type ? 1 : 0) + (s.admission?.url ? 1 : 0) + (s.website ? 1 : 0) + (s.gender ? 1 : 0) + (s.lat != null ? 1 : 0) + (s.about ? 1 : 0);
 }
+// External rating: used only when it is a real number out of 5 with a count and a named source. Anything else is treated as absent.
+export const ratingOf = (s: Pick<School, "rating">): Rating | null => { const r = s.rating; return r && typeof r.value === "number" && r.value > 0 && r.value <= 5 && r.count > 0 && !!r.source ? r : null; };
+export const RATING_MIN = 10; // fewer ratings than this do not count for "top rated" lists and sorting
+export const fmtRating = (v: number) => v.toFixed(1);
+export const ratingCount = (n: number) => (n === 1 ? "تقييم واحد" : n === 2 ? "تقييمين" : n <= 10 ? `${n} تقييمات` : `${n.toLocaleString("en-US")} تقييم`);
+// Top rated first: only ratings with enough votes are ranked (by value, then by count); everything else keeps its order after them.
+export const byRating = <T extends { rating: Rating | null }>(a: T, b: T) => { const ok = (x: T) => (x.rating && x.rating.count >= RATING_MIN ? x.rating : null), ra = ok(a), rb = ok(b); return ra && rb ? rb.value - ra.value || rb.count - ra.count : ra ? -1 : rb ? 1 : 0; };
 // The slim record cards, results and compare work on, so phones do not download every fee row and source of every place.
 export type CardSchool = {
   id: string; slug: string; nameAr: string | null; nameEn: string | null; kind: School["kind"]; type: School["type"]; gender: School["gender"]; curricula: string[]; area: string;
   lat: number | null; lng: number | null; phone: string | null; wa: string | null; website: string | null; adm: string | null; stages: string[]; stagesText: string | null;
-  fee: FeeInfo | null; preview?: string | null; fbPic?: string | null; status: School["status"]; checked: string; score: number;
+  fee: FeeInfo | null; rating: Rating | null; preview?: string | null; fbPic?: string | null; status: School["status"]; checked: string; score: number;
 };
 export const slim = (s: School): CardSchool => ({
   id: s.id, slug: s.slug, nameAr: s.nameAr, nameEn: s.nameEn, kind: s.kind, type: s.type, gender: s.gender, curricula: s.curricula, area: s.area, lat: s.lat, lng: s.lng,
-  phone: s.phones[0] || null, wa: waNumber(s.phones), website: s.website, adm: s.admission?.url || null, stages: stageSet(s), stagesText: stagesText(s), fee: feeOf(s),
+  phone: s.phones[0] || null, wa: waNumber(s.phones), website: s.website, adm: s.admission?.url || null, stages: stageSet(s), stagesText: stagesText(s), fee: feeOf(s), rating: ratingOf(s),
   preview: s.preview || null, fbPic: s.fbPic || null, status: s.status, checked: s.checked, score: scoreOf(s),
 });

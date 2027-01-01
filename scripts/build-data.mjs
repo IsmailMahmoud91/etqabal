@@ -6,7 +6,7 @@
 //   3. kind and type are corrected from evidence in the name (typeAuto stays true when the type is inferred);
 //   4. every record gets a completeness score and the list is sorted by it.
 import fs from "node:fs";
-import { fold, plainName, km, boxArea, areaDist, isArabic, normPhones, LEGACY_PHONE, cleanLinks, cleanEmail, siteHost, NOT_OWN_SITE, networkOf, feeOk, feeLineOk, junkReason, classify, AZHAR_RE, nameKey, compareKeys, sameCoreConflict, typeClassOf, FIELDS, completeness } from "./lib-quality.mjs";
+import { fold, plainName, km, boxArea, areaDist, isArabic, normPhones, LEGACY_PHONE, cleanLinks, cleanEmail, siteHost, NOT_OWN_SITE, networkOf, feeOk, feeLineOk, junkReason, classify, AZHAR_RE, nameKey, compareKeys, sameCoreConflict, typeClassOf, FIELDS, completeness, ratingOk, betterRating, CATEGORY_FEE_NOTE } from "./lib-quality.mjs";
 const root = new URL("..", import.meta.url).pathname;
 const rd = (p) => JSON.parse(fs.readFileSync(root + p, "utf8"));
 const areas = rd("data/areas.json");
@@ -104,6 +104,7 @@ function fillFrom(base, other) {
   if (!base.fees?.length && other.fees?.length) base.fees = other.fees;
   base.social = { ...Object.fromEntries(Object.entries(other.social || {}).filter(([, v]) => v)), ...Object.fromEntries(Object.entries(base.social || {}).filter(([, v]) => v)) };
   for (const x of other.sources) if (!base.sources.some((y) => y.url === x.url)) base.sources.push(x);
+  base.rating = betterRating(base.rating, other.rating);
   base._names = union(base._names, other._names);
 }
 
@@ -161,7 +162,8 @@ for (const c of curated) {
   }
   const isNew = !base;
   if (base) merged++; else { added++; base = { id: newId, slug: slugify(c.nameEn || "") || slugify(c.slug || "") || "place", lat: null, lng: null, phones: [], social: {}, kind: "school", type: null, status: "auto", stages: [], curricula: [], fees: [], features: [], sources: [], grades: null, feeRange: null, district: null, admission: null, about: null, email: null, website: null, address: null, gender: null, typeAuto: false, _loose: c.lat == null && !c.district }; out.push(base); }
-  const { sources = [], social = {}, osmId, slug: _s, typeAuto: cAuto, ...rest } = c;
+  const { sources = [], social = {}, osmId, slug: _s, typeAuto: cAuto, rating: cRating, ...rest } = c;
+  base.rating = betterRating(base.rating, cRating); // external aggregate rating: the one with more raters is kept
   const weak = weakSrc && !isNew;
   const before = { area: base.area, lat: base.lat, kind: base.kind, type: base.type, typeAuto: base.typeAuto, _fromName: base._typeFromName };
   for (const [k, v] of Object.entries(rest)) {
@@ -234,6 +236,7 @@ for (const s of out) {
   }
   if (!s.type) s.typeAuto = false;
   s.typeAuto = !!s.typeAuto;
+  s.rating = ratingOk(s.rating) ? s.rating : null;
   s.curated = !!(s.admission || s.fees.length || s.grades || s.feeRange);
   s.completeness = completeness(s);
   final.push(s);
@@ -260,6 +263,27 @@ for (let i = 0; i < final.length; i++) for (let j = final.length - 1; j > i; j--
   for (let i = 0; i < final.length; i++) for (let j = final.length - 1; j > i; j--) {
     const a = final[i], b = final[j]; if (ambiguous.has(a) || ambiguous.has(b) || !partners.get(a)?.has(b)) continue;
     const m = matchPair(a, b, false); if (m && m.score > 40) mergeAt(i, j, m);
+  }
+}
+// ── 5. Category fees: one official figure for a whole category (ministerial decree), applied to the records it covers ──
+// Only records whose type a source stated (typeAuto false) and whose stage is known get the line; the school's own fees stay first.
+Q.categoryFees = { rules: 0, records: 0, lines: 0, byType: {} };
+if (fs.existsSync(root + "data/category-fees.json")) {
+  const rules = rd("data/category-fees.json"); Q.categoryFees.rules = rules.length;
+  for (const s of final) {
+    if (s.kind !== "school" || !s.type || s.typeAuto) continue;
+    const nm = `${s.nameAr || ""} ${s.nameEn || ""}`; let n = 0;
+    for (const r of rules) {
+      if (r.type && r.type !== s.type) continue;
+      if (r.match && !new RegExp(r.match, "i").test(nm)) continue;
+      if (r.excludeMatch && new RegExp(r.excludeMatch, "i").test(nm)) continue;
+      if (r.stages && !r.stages.some((x) => s.stages.includes(x))) continue;
+      if (s.fees.some((f) => f.sourceUrl === r.sourceUrl && f.grade === r.grade)) continue;
+      s.fees.push({ grade: r.grade, amount: r.amount, year: r.year, note: [CATEGORY_FEE_NOTE, r.decree, r.detail].filter(Boolean).join(" — "), sourceUrl: r.sourceUrl });
+      if (!s.sources.some((x) => x.url === r.sourceUrl)) s.sources.push({ name: r.sourceName, url: r.sourceUrl, date: r.date });
+      n++;
+    }
+    if (n) { Q.categoryFees.records++; Q.categoryFees.lines += n; bump(Q.categoryFees.byType, s.type); s.curated = true; s.completeness = completeness(s); }
   }
 }
 for (const s of final) { delete s._names; delete s._keys; delete s._keysP; delete s._typeFromName; delete s._phones; delete s._site; delete s._loose; s.sources = s.sources.filter((x, i, l) => l.findIndex((y) => y.url === x.url) === i); }
