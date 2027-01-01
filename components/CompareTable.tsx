@@ -20,7 +20,7 @@ export default function CompareTable({ schools, areaNames }: { schools: School[]
     ["المراحل", (s) => (s.grades ? `${s.grades.from} إلى ${s.grades.to}` : s.stages.length ? s.stages.map((x) => STAGE[x]).join("، ") : none)],
     ["المناهج", (s) => (s.curricula.length ? s.curricula.map((c) => CURR[c] || c).join("، ") : none)],
     ["بنين / بنات", (s) => (s.gender ? GENDER[s.gender] : none)],
-    ["المصاريف", (s) => (s.fees.length ? `من ${egp(Math.min(...s.fees.map((f) => f.amount)), s.fees[0].currency)} (${s.fees[0].year})` : none)],
+    ["المصاريف", (s) => (s.fees.length ? `من ${egp(Math.min(...s.fees.map((f) => f.amount)), s.fees[0].currency)} (${s.fees[0].year})` : s.feeRange ? `${s.feeRange.min.toLocaleString("en-US")} – ${egp(s.feeRange.max)} (حسب ${s.feeRange.source})` : none)],
     ["التقديم", (s) => (s.admission?.url ? <a href={s.admission.url}>رابط التقديم</a> : none)],
     ["تليفون", (s) => (s.phones.length ? <span dir="ltr">{s.phones[0]}</span> : none)],
     ["الموقع الرسمي", (s) => (s.website ? <a href={s.website} dir="ltr">{new URL(s.website).hostname.replace("www.", "")}</a> : none)],

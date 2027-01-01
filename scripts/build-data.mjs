@@ -83,13 +83,16 @@ let merged = 0, added = 0;
 for (const c of curated) {
   if (c.remove) { const i = out.findIndex((s) => s.id === c.osmId); if (i >= 0) out.splice(i, 1); continue; }
   let base = out.find((s) => (c.osmId && s.id === c.osmId) || (s.area === c.area && [s.nameAr, s.nameEn].some((n) => n && [c.nameAr, c.nameEn].some((m) => m && norm(n) === norm(m)))));
-  if (base) merged++; else { added++; base = { id: `cur-${slugify(c.nameEn || c.slug)}`, slug: slugify(c.nameEn || c.slug), lat: null, lng: null, phones: [], social: {}, kind: "school", type: null, status: "auto", stages: [], curricula: [], fees: [], features: [], sources: [], grades: null, admission: null, about: null, email: null, website: null, address: null, gender: null, typeAuto: false }; out.push(base); }
+  const isNew = !base;
+  if (base) merged++; else { added++; base = { id: `cur-${slugify(c.slug || "") || slugify(c.nameEn || "")}`, slug: slugify(c.nameEn || "") || slugify(c.slug || "") || "place", lat: null, lng: null, phones: [], social: {}, kind: "school", type: null, status: "auto", stages: [], curricula: [], fees: [], features: [], sources: [], grades: null, feeRange: null, district: null, admission: null, about: null, email: null, website: null, address: null, gender: null, typeAuto: false }; out.push(base); }
   const { sources = [], social = {}, osmId, slug: _s, ...rest } = c;
-  for (const [k, v] of Object.entries(rest)) if (v !== null && v !== undefined && !(Array.isArray(v) && !v.length)) base[k] = v;
-  if (rest.type) base.typeAuto = !!c.slug && !rest.grades && !rest.website;
+  const weakSrc = (c.sources || []).some((x) => x.name === "EasySchools"); const weak = weakSrc && !isNew;
+  for (const [k, v] of Object.entries(rest)) if (v !== null && v !== undefined && !(Array.isArray(v) && !v.length)) { const cur = base[k]; if (weak && cur !== null && cur !== undefined && !(Array.isArray(cur) && !cur.length) && k !== "feeRange" && k !== "district") continue; base[k] = v; }
+  if (rest.type && !weak) base.typeAuto = !!c.slug && !rest.grades && !rest.website; else if (rest.type && base.type === rest.type) base.typeAuto = false;
   base.social = { ...base.social, ...social };
-  base.sources = [...sources, ...base.sources];
-  base.curated = !!(base.admission || base.fees.length || base.grades);
+  if (isNew) { const g = classify({ name: base.nameAr || "", "name:en": base.nameEn || "" }); if (!base.type && g.type && base.kind === "school") { base.type = g.type; base.typeAuto = true; } if (!base.stages.length) base.stages = g.stages; if (!base.gender) base.gender = g.gender; }
+  base.sources = weakSrc ? [...base.sources, ...sources] : [...sources, ...base.sources];
+  base.curated = !!(base.admission || base.fees.length || base.grades || base.feeRange);
   base.checked = sources.map((s) => s.date).sort().pop() || base.checked;
 }
 const seen = new Set();

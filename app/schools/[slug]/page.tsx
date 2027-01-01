@@ -23,10 +23,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     ["النوع", typeLabel || KIND[s.kind]],
     ["المراحل", s.grades ? `${s.grades.from} إلى ${s.grades.to}` : s.stages.length ? s.stages.map((x) => STAGE[x]).join("، ") : "غير متوفر"],
     ["المنطقة", areaName(s.area)],
-    ["المصاريف", s.fees.length ? `من ${egp(Math.min(...s.fees.map((f) => f.amount)), s.fees[0].currency)}` : "غير متوفر"],
+    ["المصاريف", s.fees.length ? `من ${egp(Math.min(...s.fees.map((f) => f.amount)), s.fees[0].currency)}` : s.feeRange ? (s.feeRange.min === s.feeRange.max ? egp(s.feeRange.min) : `${s.feeRange.min.toLocaleString("en-US")} – ${egp(s.feeRange.max)}`) : "غير متوفر"],
   ];
   const issue = `${REPO}/issues/new?title=${encodeURIComponent("تصحيح بيانات: " + title(s))}&body=${encodeURIComponent(`المكان: ${title(s)} (${s.slug})\nالمعلومة الغلط أو الناقصة:\nالمصدر الصحيح (رابط):\n`)}`;
-  const missing = [!s.about && "نبذة عن المكان", !s.grades && !s.stages.length && "الصفوف المتاحة", !s.fees.length && "المصاريف", !s.admission?.url && "مواعيد وشروط التقديم", !s.phones.length && !s.website && "بيانات التواصل"].filter(Boolean) as string[];
+  const missing = [!s.about && "نبذة عن المكان", !s.grades && !s.stages.length && "الصفوف المتاحة", !s.fees.length && !s.feeRange && "المصاريف", !s.admission?.url && "مواعيد وشروط التقديم", !s.phones.length && !s.website && "بيانات التواصل"].filter(Boolean) as string[];
   return (
     <>
       <section className="band school-hero"><div className="wrap">
@@ -55,7 +55,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {s.fees.length ? (
               <div className="table-scroll"><table className="fees"><thead><tr><th scope="col">الصف</th><th scope="col">المصاريف في السنة</th><th scope="col">السنة الدراسية</th><th scope="col">المصدر</th></tr></thead>
                 <tbody>{s.fees.map((f, i) => <tr key={i}><th scope="row">{f.grade}</th><td>{egp(f.amount, f.currency)}{f.note ? <small> {f.note}</small> : null}</td><td>{f.year}</td><td><a href={f.sourceUrl}>المصدر</a></td></tr>)}</tbody></table></div>
-            ) : null}
+            ) : s.feeRange ? <p>المصاريف في السنة: <b>{s.feeRange.min === s.feeRange.max ? egp(s.feeRange.min) : `من ${egp(s.feeRange.min)} لـ ${egp(s.feeRange.max)}`}</b>. <span className="note">الرقم ده حسب {s.feeRange.source}{s.feeRange.updated ? `، وآخر تحديث عندهم ${monthAr(s.feeRange.updated)}` : ""}. لسه ما راجعناهوش مع المدرسة، فاتأكد منها قبل ما تعتمد عليه.</span></p> : null}
           </section>
           <section><h2>التقديم</h2>
             {s.admission?.note ? <p>{s.admission.note}</p> : null}
@@ -63,7 +63,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <p className="note">لحد ما نوثّق المواعيد، أضمن طريقة إنك تكلّم المكان مباشرة من بيانات التواصل.</p>
           </section>
           <section><h2>المكان</h2>
-            {s.address ? <p>{s.address}</p> : null}
+            {s.address ? <p>{s.address}</p> : s.district ? <p>{s.district}</p> : null}
             {s.lat != null && s.lng != null ? (<>
               <iframe className="map" title={`خريطة ${title(s)}`} loading="lazy" src={`https://www.openstreetmap.org/export/embed.html?bbox=${s.lng - d}%2C${s.lat - d}%2C${s.lng + d}%2C${s.lat + d}&layer=mapnik&marker=${s.lat}%2C${s.lng}`} />
               <p className="links"><a href={`https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=17/${s.lat}/${s.lng}`}>افتح الخريطة</a><a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`}>الاتجاهات على Google Maps</a></p>

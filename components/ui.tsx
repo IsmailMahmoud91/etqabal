@@ -36,7 +36,7 @@ export function SchoolCard({ s, distance }: { s: School; distance?: number }) {
       <p className="meta">{areaName(s.area)} · {s.type ? TYPE[s.type] : KIND[s.kind]}{distance != null ? ` · ${distance.toFixed(1)} كم` : ""}</p>
       <div className="tags">
         {s.curated ? <span className="tag tag-brand">تفاصيل أكتر</span> : null}
-        {s.fees.length ? <span className="tag">فيها مصاريف</span> : null}
+        {s.fees.length || s.feeRange ? <span className="tag">{s.feeRange && !s.fees.length ? `من ${s.feeRange.min.toLocaleString("en-US")} ج.م` : "فيها مصاريف"}</span> : null}
         {s.website ? <span className="tag">موقع رسمي</span> : null}
         {s.phones.length ? <span className="tag">تليفون</span> : null}
       </div>
