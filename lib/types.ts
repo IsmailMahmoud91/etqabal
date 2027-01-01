@@ -9,6 +9,6 @@ export type School = {
   lat: number | null; lng: number | null; address: string | null; phones: string[]; email: string | null; website: string | null;
   social: Record<string, string | null | undefined>; grades: { from: string; to: string } | null; fees: Fee[]; feeRange?: { min: number; max: number; unit: string; source: string; updated: string } | null; district?: string | null;
   admission: { status?: "open" | "closed"; url?: string; note?: string; opens?: string } | null;
-  about: string | null; preview?: string | null; features: string[]; sources: Source[]; status: Status; checked: string; curated?: boolean;
+  about: string | null; preview?: string | null; fbPic?: string | null; features: string[]; sources: Source[]; status: Status; checked: string; curated?: boolean;
 };
 export type Area = { slug: string; nameAr: string; nameEn: string; wave: number; boxes: number[][] };
