@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CompareButton from "@/components/CompareButton";
-import { Mono, SchoolCard, Stamp } from "@/components/ui";
+import { Missing, Mono, SchoolCard, Stamp } from "@/components/ui";
 import { REPO, areaName, schools } from "@/lib/data";
 import { CURR, GENDER, KIND, SOCIAL, STAGE, TYPE, egp, monthAr, title } from "@/lib/labels";
 
