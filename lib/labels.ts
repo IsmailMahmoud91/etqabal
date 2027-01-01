@@ -1,0 +1,12 @@
+import type { School } from "./types";
+export const TYPE: Record<string, string> = { gov: "حكومي", exp: "رسمي لغات (تجريبي)", private: "خاص", lang: "لغات", intl: "دولي (إنترناشونال)", azhar: "أزهري" };
+export const KIND: Record<string, string> = { school: "مدرسة", nursery: "حضانة", higher: "جامعة أو معهد" };
+export const KINDS: Record<string, string> = { school: "المدارس", nursery: "الحضانات", higher: "الجامعات والمعاهد" };
+export const STAGE: Record<string, string> = { nursery: "حضانة", kg: "رياض أطفال", primary: "ابتدائي", prep: "إعدادي", secondary: "ثانوي" };
+export const CURR: Record<string, string> = { national: "المنهج الوطني", ig: "IGCSE بريطاني", american: "أمريكي", ib: "IB", french: "فرنسي", german: "ألماني", canadian: "كندي", azhar: "أزهري", montessori: "مونتيسوري", japanese: "ياباني (توكاتسو)" };
+export const GENDER: Record<string, string> = { boys: "بنين", girls: "بنات", mixed: "مشترك" };
+export const STATUS: Record<string, string> = { reviewed: "راجعه فريقنا", auto: "متحقق آليًا", stale: "محتاجة تحديث" };
+export const SOCIAL: Record<string, string> = { facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", linkedin: "LinkedIn", x: "X", tiktok: "TikTok" };
+export const title = (s: Pick<School, "nameAr" | "nameEn">) => s.nameAr || s.nameEn || "";
+export const monthAr = (d: string) => { const m = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]; const [y, mo, day] = d.split("-"); return `${day ? +day + " " : ""}${m[+mo - 1]} ${y}`; };
+export const egp = (n: number) => n.toLocaleString("en-US") + " ج.م";
