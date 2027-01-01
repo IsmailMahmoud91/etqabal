@@ -12,7 +12,7 @@ console.log(`websites: ${hosts.size}, to fetch: ${todo.length}`);
 const pick = (html, base) => {
   const m = html.match(/<meta[^>]+(?:property|name)=["'](?:og:image(?::secure_url)?|twitter:image(?::src)?)["'][^>]*content=["']([^"']+)["']/i) || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']/i);
   if (!m) return null;
-  try { const u = new URL(m[1].replace(/&amp;/g, "&"), base); return u.protocol === "https:" && /\.(jpe?g|png|webp)(\?|$)/i.test(u.pathname + u.search) ? u.href : null; } catch { return null; }
+  try { const u = new URL(m[1].replace(/&amp;/g, "&"), base); return u.protocol === "https:" && !/\.(svg|gif|ico)(\?|$)/i.test(u.pathname) ? u.href : null; } catch { return null; }
 };
 let i = 0, found = 0;
 await Promise.all(Array.from({ length: 16 }, async () => {
