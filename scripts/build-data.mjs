@@ -89,7 +89,7 @@ for (const c of curated) {
   const weakSrc = (c.sources || []).some((x) => x.name === "EasySchools"); const weak = weakSrc && !isNew;
   for (const [k, v] of Object.entries(rest)) if (v !== null && v !== undefined && !(Array.isArray(v) && !v.length)) { const cur = base[k]; if (weak && cur !== null && cur !== undefined && !(Array.isArray(cur) && !cur.length) && k !== "feeRange" && k !== "district") continue; base[k] = v; }
   if (rest.type && !weak) base.typeAuto = !!c.slug && !rest.grades && !rest.website; else if (rest.type && base.type === rest.type) base.typeAuto = false;
-  base.social = { ...base.social, ...social };
+  { const so = Object.fromEntries(Object.entries(social).filter(([, v]) => v)); base.social = weak ? { ...so, ...Object.fromEntries(Object.entries(base.social).filter(([, v]) => v)) } : { ...base.social, ...so }; }
   if (isNew) { const g = classify({ name: base.nameAr || "", "name:en": base.nameEn || "" }); if (!base.type && g.type && base.kind === "school") { base.type = g.type; base.typeAuto = true; } if (!base.stages.length) base.stages = g.stages; if (!base.gender) base.gender = g.gender; }
   base.sources = weakSrc ? [...base.sources, ...sources] : [...sources, ...base.sources];
   base.curated = !!(base.admission || base.fees.length || base.grades || base.feeRange);

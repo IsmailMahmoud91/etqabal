@@ -19,6 +19,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const social = Object.entries(s.social || {}).filter(([, v]) => v) as [string, string][];
   const similar = schools.filter((x) => x.area === s.area && x.kind === s.kind && x.slug !== s.slug).sort((a, b) => Number(b.type === s.type) - Number(a.type === s.type)).slice(0, 3);
   const d = 0.006;
+  const fb = s.social?.facebook && /facebook\.com\/[^/?#]+/.test(s.social.facebook) && !/sharer|share\//.test(s.social.facebook) ? s.social.facebook : null;
   const glance: [string, string][] = [
     ["النوع", typeLabel || KIND[s.kind]],
     ["المراحل", s.grades ? `${s.grades.from} إلى ${s.grades.to}` : s.stages.length ? s.stages.map((x) => STAGE[x]).join("، ") : "غير متوفر"],
@@ -66,9 +67,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {s.address ? <p>{s.address}</p> : s.district ? <p>{s.district}</p> : null}
             {s.lat != null && s.lng != null ? (<>
               <iframe className="map" title={`خريطة ${title(s)}`} loading="lazy" src={`https://www.openstreetmap.org/export/embed.html?bbox=${s.lng - d}%2C${s.lat - d}%2C${s.lng + d}%2C${s.lat + d}&layer=mapnik&marker=${s.lat}%2C${s.lng}`} />
-              <p className="links"><a href={`https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=17/${s.lat}/${s.lng}`}>افتح الخريطة</a><a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`}>الاتجاهات على Google Maps</a></p>
+              <p className="links"><a href={`https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=17/${s.lat}/${s.lng}`}>افتح الخريطة</a><a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`}>الاتجاهات على Google Maps</a><a href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${s.lat},${s.lng}`}>شوف الشارع (Street View)</a></p>
             </>) : <Missing what="إحداثيات المكان" />}
           </section>
+          {fb ? <section><h2>صور وأخبار المدرسة</h2><p className="note">معروضة مباشرة من صفحة المدرسة الرسمية على Facebook.</p><iframe className="fb" title={`صفحة ${title(s)} على Facebook`} loading="lazy" src={`https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(fb)}&tabs=timeline&width=500&height=640&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false`} /></section> : null}
           <section><h2>التقييمات</h2><p className="note">التقييمات من أولياء الأمور هتتفتح قريب. مش بنعرض تقييمات منقولة من مواقع تانية.</p></section>
           <section><h2>مصادر البيانات</h2>
             <ul className="sources">{s.sources.map((x, i) => <li key={i}><a href={x.url}>{x.name}</a><span>اتراجع في {monthAr(x.date)}{x.license ? ` · ${x.license}` : ""}</span></li>)}</ul>

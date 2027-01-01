@@ -4,6 +4,7 @@ import { Lens, SchoolCard, Stamp } from "@/components/ui";
 import { areas, schools, stats } from "@/lib/data";
 import { monthAr } from "@/lib/labels";
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export default function Home() {
   const count = (k: string) => schools.filter((s) => s.kind === k).length;
   const featured = schools.filter((s) => s.curated).slice(0, 6);
@@ -17,10 +18,11 @@ export default function Home() {
     <>
       <section className="hero">
         <Lens size={300} className="hero-lens" />
-        <div className="wrap">
+        <div className="wrap hero-grid"><div>
           <span className="pill">حضانات · مدارس · جامعات</span>
           <h1>اختار المكان الصح، <mark>بمعلومة موثّقة</mark></h1>
           <p>لابنك أو لنفسك: النوع، المراحل، المكان وطرق التواصل، وكل معلومة عليها مصدرها وتاريخها.</p>
+        </div><div className="hero-photos" aria-hidden="true"><img src={`${base}/photos/class-color.jpg`} alt="" /><img src={`${base}/photos/play-b.jpg`} alt="" /><img src={`${base}/photos/library-b.jpg`} alt="" /></div>
         </div>
       </section>
       <div className="wrap lift"><SearchConsole areas={areas.map((a) => ({ slug: a.slug, nameAr: a.nameAr, count: stats.perArea[a.slug] || 0 }))} /></div>
