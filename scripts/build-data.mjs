@@ -17,7 +17,8 @@ const has = (s, re) => re.test(s);
 function classify(t) {
   const n = `${t.name || ""} ${t["name:ar"] || ""} ${t["name:en"] || ""}`;
   const a = t.amenity;
-  let kind = a === "kindergarten" || a === "childcare" || has(n, /حضان|nursery|preschool|pre-school|kindergarten|روضة|day ?care/i) ? "nursery" : a === "university" || a === "college" ? "higher" : "school";
+  const b = t.building;
+  let kind = a === "kindergarten" || a === "childcare" || b === "kindergarten" || has(n, /حضان|nursery|preschool|pre-school|kindergarten|روضة|day ?care/i) ? "nursery" : a === "university" || a === "college" || b === "university" || b === "college" || (!a && has(n, /جامع[ةه]|معهد عال|المعهد العالي|university|higher institute/i)) ? "higher" : "school";
   let type = null;
   if (kind === "school") {
     if (has(n, /أزهر|ازهر|azhar|معهد .*(ابتدائي|إعدادي|اعدادي|ثانوي)/i)) type = "azhar";
@@ -45,11 +46,20 @@ for (const e of osm.elements) {
   const nameAr = t["name:ar"] || (/[\u0621-\u064A]/.test(t.name || "") ? t.name : null);
   const nameEn = t["name:en"] || (/^[\x20-\x7E]+$/.test(t.name || "") ? t.name : null);
   if (!nameAr && !nameEn) continue;
+  // Keep only education places: drop streets, stops, shops, mosques and other things that merely have "school" in the name.
+  const edu = /^(school|kindergarten|childcare|college|university)$/;
+  const nm = `${nameAr || ""} ${nameEn || ""}`;
+  if (!edu.test(t.amenity || "") && !edu.test(t.building || "")) {
+    if (t.highway || t.public_transport || t.railway || t.shop || t.place || t.landuse || t.leisure || t.tourism || t.office || t.craft || (t.amenity && !edu.test(t.amenity))) continue;
+    if (/شارع|طريق|محور|موقف|محطة|كوبري|ميدان|street|road|\bst\b|station|driving|قيادة|سواق|مسجد|كنيسة|صيدلي|مطعم|كافيه|cafe|مكتبة|library|مستشفى|hospital|hostel|سكن|dorm/i.test(nm)) continue;
+  }
   if (skip.test((nameEn || nameAr).trim())) continue;
   const lat = e.lat ?? e.center?.lat, lng = e.lon ?? e.center?.lon;
   const area = areaOf(lat, lng);
   if (!area) continue;
   const c = classify(t);
+  if (c.kind === "higher" && !/جامع[ةه]|university|معهد|institute|أكاديمي|academy/i.test(nm)) continue; // faculties, halls and lettered buildings are parts of a university, not places to apply to
+  if ((nameAr || nameEn).trim().length < 4) continue;
   const src = { name: "OpenStreetMap", url: `https://www.openstreetmap.org/${e.type}/${e.id}`, date: osmDate, license: "ODbL" };
   const addr = [t["addr:housenumber"], t["addr:street"]].filter(Boolean).join(" ") || null;
   out.push({
