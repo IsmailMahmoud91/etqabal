@@ -49,7 +49,7 @@ let nur = 0;
 if (fs.existsSync(nurPath)) {
   const nraw = JSON.parse(fs.readFileSync(nurPath, "utf8"));
   for (const r of nraw.rows) {
-    const name = (r.name || "").trim(); if (name.length < 3 || /test|تجربة|^[\W\d]+$/i.test(name)) continue;
+    const name = (r.name || "").trim(); if (name.length < 3 || /test|تجربة/i.test(name) || /^[\d\s\p{P}]+$/u.test(name)) continue;
     const lat = +r.lat, lng = +r.lng, geo = lat > 29.5 && lat < 30.5 && lng > 31 && lng < 32.1;
     const area = (geo && boxArea(lat, lng)) || areaOf({ dar: r.dar, ar: name, en: r.en }); if (!area) continue;
     const page = `https://www.easyschools.org/ar/nursery-profile/${encodeURI(r.slug || "")}`;
