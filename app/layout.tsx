@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header, Footer } from "@/components/Chrome";
+import { CompareTray } from "@/components/CompareButton";
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const metadata: Metadata = {
   title: { default: "اتقبل — اختار المدرسة أو الحضانة الصح في القاهرة", template: "%s — اتقبل" },
-  description: "دليل حضانات ومدارس وجامعات القاهرة: النوع، المراحل، التواصل، المكان، وكل معلومة عليها مصدرها وتاريخها.",
+  description: "دليل حضانات ومدارس وجامعات القاهرة: المصاريف، النوع، المراحل، التواصل، المكان، وكل معلومة عليها مصدرها وتاريخها.",
   icons: { icon: `${base}/logo.svg` },
 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
@@ -15,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <CompareTray />
       </body>
     </html>
   );

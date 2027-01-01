@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { School } from "@/lib/types";
-import { STATUS, TYPE, KIND, STAGE, CURR, GENDER, monthAr, title } from "@/lib/labels";
-import { areaName } from "@/lib/data";
+import { STATUS, TYPE, KIND, CURR, GENDER, monthAr, title, areaLabel, feeShort, telHref, type CardSchool } from "@/lib/labels";
+import { CompareToggle } from "./CompareButton";
 import Logo from "./Logo";
 import Thumb from "./Thumb";
 
@@ -33,29 +33,42 @@ export function MapThumb({ lat, lng }: { lat: number | null; lng: number | null 
   const x = Math.floor(xf), y = Math.floor(yf), px = (xf - x) * 100, py = (yf - y) * 100;
   return <div className="thumb" aria-hidden="true"><img src={`https://tile.openstreetmap.org/${z}/${x}/${y}.png`} alt="" loading="lazy" style={{ objectPosition: `${px}% ${py}%` }} /><span className="pin" /></div>;
 }
-export function SchoolCard({ s, distance }: { s: School; distance?: number }) {
-  const fee = s.feeRange ? [s.feeRange.min, s.feeRange.max] : s.fees.length && (!s.fees[0].currency || s.fees[0].currency === "EGP") ? [Math.min(...s.fees.map((f) => f.amount)), Math.max(...s.fees.map((f) => f.amount))] : null;
-  const k = (n: number) => (n >= 1000 ? `${Math.round(n / 1000)} ألف` : `${n}`);
-  const stages = s.grades ? `${s.grades.from} ← ${s.grades.to}` : s.stages.length ? s.stages.map((x) => STAGE[x]).join(" · ") : null;
+// Decision card: fees first, then stages, curricula; type / area / gender as tags; contact shortcuts and compare at the bottom.
+// Every row is always there, so cards line up in a grid and a missing fact reads as missing.
+export function SchoolCard({ s, distance }: { s: CardSchool; distance?: number }) {
+  const name = title(s), na = <span className="na">غير متوفر</span>;
   return (
     <article className="card">
-      <Thumb preview={s.preview} fbPic={s.fbPic}><MapThumb lat={s.lat} lng={s.lng} /></Thumb>
-      <div className="card-top">
+      <div className="card-media">
+        <Thumb preview={s.preview} fbPic={s.fbPic}><MapThumb lat={s.lat} lng={s.lng} /></Thumb>
         <Mono s={s} />
-        <Stamp status={s.status} date={s.checked} />
       </div>
-      <h3><Link href={`/schools/${s.slug}/`}>{title(s)}</Link></h3>
-      <p className="meta">{areaName(s.area)} · {s.type ? TYPE[s.type] : KIND[s.kind]}{s.gender ? ` · ${GENDER[s.gender]}` : ""}{distance != null ? ` · ${distance.toFixed(1)} كم` : ""}</p>
+      <div className="card-head">
+        <h3><Link href={`/schools/${s.slug}/`}>{name}</Link></h3>
+        <p className="meta">{[s.type ? TYPE[s.type] : KIND[s.kind], s.gender ? GENDER[s.gender] : null, areaLabel(s.area)].filter(Boolean).join(" · ")}{distance != null ? <b> · {distance < 10 ? distance.toFixed(1) : Math.round(distance)} كم منك</b> : null}</p>
+      </div>
       <dl className="facts">
-        <div className="fact-fee"><dt>المصاريف في السنة</dt><dd>{fee ? (fee[0] === fee[1] ? `${k(fee[0])} ج.م` : `${k(fee[0])} – ${k(fee[1])} ج.م`) : <span className="na">غير متوفرة</span>}</dd></div>
-        {stages ? <div><dt>المراحل</dt><dd>{stages}</dd></div> : null}
-        {s.curricula.length ? <div><dt>المناهج</dt><dd>{s.curricula.map((c) => CURR[c] || c).join(" · ")}</dd></div> : null}
+        <div className="fact-fee"><dt>المصاريف في السنة</dt><dd>{s.fee ? <>{feeShort(s.fee)}<small>حسب {s.fee.src}{s.fee.year ? ` · ${s.fee.year}` : ""}</small></> : <span className="na">غير متوفرة</span>}</dd></div>
+        <div><dt>المراحل</dt><dd>{s.stagesText || na}</dd></div>
+        <div><dt>المناهج</dt><dd>{s.curricula.length ? s.curricula.map((c) => CURR[c] || c).join(" · ") : na}</dd></div>
       </dl>
+      <div className="card-foot"><Stamp status={s.status} date={s.checked} /></div>
       <div className="card-actions">
-        {s.phones.length ? <a className="btn btn-primary btn-sm" href={`tel:${s.phones[0].replace(/[^+\d]/g, "")}`}>اتصل</a> : null}
-        {s.admission?.url ? <a className="btn btn-sm" href={s.admission.url}>التقديم</a> : null}
-        <span className="btn btn-sm btn-ghost">التفاصيل ←</span>
+        {s.phone ? <a className="btn btn-primary btn-sm" href={telHref(s.phone)} aria-label={`اتصل بـ ${name}`}>اتصل</a> : <span className="btn btn-sm btn-none">مفيش تليفون</span>}
+        {s.adm ? <a className="btn btn-sm" href={s.adm} aria-label={`صفحة التقديم: ${name}`}>التقديم</a> : null}
+        <CompareToggle slug={s.slug} name={name} />
       </div>
     </article>
   );
+}
+const PATHS: Record<string, string> = {
+  call: "M5 3.5h3l1.2 3.6-1.8 1.3a9 9 0 0 0 4.2 4.2l1.3-1.8 3.6 1.2v3c0 .8-.7 1.5-1.5 1.5C8.6 16.5 3.5 11.4 3.5 5c0-.8.7-1.5 1.5-1.5z",
+  chat: "M4 4.5h12v9H9l-3.5 3v-3H4z",
+  web: "M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM3 10h14M10 3c2.2 2 2.2 12 0 14M10 3c-2.2 2-2.2 12 0 14",
+  pin: "M10 17.5s5-4.6 5-8.5a5 5 0 0 0-10 0c0 3.9 5 8.5 5 8.5zM10 7.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z",
+  page: "M5 3.5h10v13H5zM7.5 7h5M7.5 10h5M7.5 13h3",
+  form: "M6 3.5h8v13H6zM8.5 7.5l1 1 2-2M8.5 12h3",
+};
+export function Icon({ name }: { name: string }) {
+  return <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d={PATHS[name]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }

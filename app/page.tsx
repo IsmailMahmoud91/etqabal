@@ -1,19 +1,26 @@
 import Link from "next/link";
 import SearchConsole from "@/components/SearchConsole";
+import { cards } from "@/components/cards";
 import { Lens, SchoolCard, Stamp } from "@/components/ui";
-import { areas, schools, stats } from "@/lib/data";
-import { monthAr } from "@/lib/labels";
+import { areas, stats } from "@/lib/data";
+import { BUDGETS, TYPE, WAVE1, inBudget, monthAr } from "@/lib/labels";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export default function Home() {
-  const count = (k: string) => schools.filter((s) => s.kind === k).length;
-  const featured = schools.filter((s) => s.curated).slice(0, 6);
-  const entries = [
-    ["المدارس", `${count("school")} مدرسة`, "/schools/?kind=school", "حكومي، لغات، خاص، دولي وأزهري"],
-    ["الحضانات", `${count("nursery")} حضانة`, "/schools/?kind=nursery", "حضانات ورياض أطفال"],
-    ["الجامعات والمعاهد", `${count("higher")} مكان`, "/schools/?kind=higher", "لو بتدوّر لنفسك"],
-    ["قارن", "لحد 3 أماكن", "/compare/", "جنب بعض في جدول واحد"],
-  ];
+  const count = (k: string) => cards.filter((s) => s.kind === k).length;
+  const sch = cards.filter((s) => s.kind === "school");
+  const w1 = cards.filter((s) => WAVE1.includes(s.area) && s.kind === "school");
+  const w1Names = "التجمع والرحاب ومدينتي والشروق";
+  const complete = [...w1].filter((s) => s.fee).sort((a, b) => b.score - a.score).slice(0, 8);
+  const cheap = w1.filter((s) => s.fee?.cur === "EGP" && (s.type === "private" || s.type === "lang")).sort((a, b) => a.fee!.min - b.fee!.min).slice(0, 8);
+  const kinds = [
+    ["المدارس", count("school"), "مدرسة", "/schools/?kind=school", "حكومي، لغات، خاص، دولي وأزهري"],
+    ["الحضانات", count("nursery"), "حضانة", "/schools/?kind=nursery", "حضانات ورياض أطفال"],
+    ["الجامعات", count("higher"), "جامعة ومعهد", "/schools/?kind=higher", "لو بتدوّر لنفسك"],
+  ] as const;
+  const types = Object.entries(TYPE).map(([k, t]) => [k, t, sch.filter((s) => s.type === k).length] as const).filter((x) => x[2]);
+  const budgets = BUDGETS.map(([k, t]) => [k, t, sch.filter((s) => inBudget(s.fee, k)).length] as const).filter((x) => x[2]);
+  const withFee = sch.filter((s) => s.fee).length;
   return (
     <>
       <section className="hero">
@@ -21,37 +28,49 @@ export default function Home() {
         <div className="wrap hero-grid"><div>
           <span className="pill">حضانات · مدارس · جامعات</span>
           <h1>اختار المكان الصح، <mark>بمعلومة موثّقة</mark></h1>
-          <p>لابنك أو لنفسك: النوع، المراحل، المكان وطرق التواصل، وكل معلومة عليها مصدرها وتاريخها.</p>
+          <p>لابنك أو لنفسك: المصاريف، النوع، المراحل، المكان وطرق التواصل، وكل معلومة عليها مصدرها وتاريخها.</p>
         </div><div className="hero-photos" aria-hidden="true"><img src={`${base}/photos/class-color.jpg`} alt="" /><img src={`${base}/photos/play-b.jpg`} alt="" /><img src={`${base}/photos/library-b.jpg`} alt="" /></div>
         </div>
       </section>
       <div className="wrap lift"><SearchConsole areas={areas.map((a) => ({ slug: a.slug, nameAr: a.nameAr, count: stats.perArea[a.slug] || 0 }))} /></div>
       <section className="wrap section">
-        <div className="bento">
-          {entries.map(([t, n, h, d]) => <Link key={h} href={h} className="tile"><b>{t}</b><span className="big">{n}</span><span>{d}</span></Link>)}
+        <div className="kinds">
+          {kinds.map(([t, n, unit, h, d]) => <Link key={h} href={h} className="tile"><b>{t}</b><span className="big">{n} <small>{unit}</small></span><span>{d}</span></Link>)}
         </div>
       </section>
       <section className="wrap section">
-        <h2>المناطق</h2>
-        <p className="sub">{stats.total} مكان في {areas.length} منطقة في القاهرة. آخر تحديث للبيانات {monthAr(stats.built)}.</p>
-        <div className="pills">{areas.map((a) => <Link key={a.slug} href={`/areas/${a.slug}/`} className="area-pill">{a.nameAr}<b>{stats.perArea[a.slug] || 0}</b></Link>)}</div>
+        <h2>تصفّح المدارس</h2>
+        <div className="panel">
+          <div><h3>حسب النوع</h3><div className="pills">{types.map(([k, t, n]) => <Link key={k} href={`/schools/?kind=school&type=${k}`} className="area-pill">{t}<b>{n}</b></Link>)}</div></div>
+          {budgets.length ? <div><h3>حسب المصاريف في السنة</h3><div className="pills">{budgets.map(([k, t, n]) => <Link key={k} href={`/schools/?kind=school&budget=${k}`} className="area-pill">{t}<b>{n}</b></Link>)}</div></div> : null}
+          <p className="sub">النوع معروف عندنا لـ {types.reduce((a, x) => a + x[2], 0)} مدرسة والمصاريف منشورة لـ {withFee}، من {sch.length}. الباقي لسه مش موثّق.</p>
+        </div>
       </section>
-      {featured.length ? (
+      {complete.length ? (
         <section className="wrap section">
-          <h2>أماكن بتفاصيل أكتر</h2>
-          <p className="sub">جمعنا لها بيانات من موقعها الرسمي فوق بيانات الخريطة.</p>
-          <div className="grid">{featured.map((s) => <SchoolCard key={s.slug} s={s} />)}</div>
+          <div className="sec-head"><div><h2>مدارس بياناتها أكمل</h2><p className="sub">في {w1Names}: مصاريف، مراحل وتواصل.</p></div><Link href="/schools/?kind=school&area=fifth-settlement&fee=1">شوف الكل</Link></div>
+          <div className="rail">{complete.map((s) => <SchoolCard key={s.slug} s={s} />)}</div>
+        </section>
+      ) : null}
+      {cheap.length ? (
+        <section className="wrap section">
+          <div className="sec-head"><div><h2>أقل مصاريف: خاص ولغات</h2><p className="sub">في {w1Names}، من الأقل، والمصدر مكتوب على كل كارت.</p></div><Link href="/schools/?kind=school&type=lang&sort=fee">شوف الكل</Link></div>
+          <div className="rail">{cheap.map((s) => <SchoolCard key={s.slug} s={s} />)}</div>
         </section>
       ) : null}
       <section className="wrap section">
+        <div className="sec-head"><div><h2>المناطق</h2><p className="sub">{stats.total} مكان في {areas.length} منطقة في القاهرة. آخر تحديث للبيانات {monthAr(stats.built)}.</p></div><Link href="/areas/">كل المناطق ({areas.length})</Link></div>
+        <div className="pills">{areas.filter((a) => a.wave === 1).map((a) => <Link key={a.slug} href={`/areas/${a.slug}/`} className="area-pill">{a.nameAr}<b>{stats.perArea[a.slug] || 0}</b></Link>)}</div>
+      </section>
+      <section className="wrap section">
         <div className="trust">
-          <h2>كل معلومة ليها حالة</h2>
+          <h2>كل معلومة عليها حالتها ومصدرها</h2>
           <ul>
-            <li><Stamp status="reviewed" /> <span>شخص من فريقنا راجعها مع المصدر.</span></li>
-            <li><Stamp status="auto" /> <span>اتجمعت آليًا من مصدر عام ومكتوب جنبها المصدر والتاريخ.</span></li>
+            <li><Stamp status="reviewed" /> <span>راجعها شخص من فريقنا مع المصدر.</span></li>
+            <li><Stamp status="auto" /> <span>اتجمعت آليًا من مصدر عام مكتوب جنبها.</span></li>
             <li><Stamp status="stale" /> <span>ناقصة أو قديمة، ومش بنكمّلها من عندنا.</span></li>
           </ul>
-          <Link href="/about/" className="btn">إزاي بنوثّق البيانات</Link>
+          <Link href="/about/">إزاي بنوثّق البيانات</Link>
         </div>
       </section>
     </>

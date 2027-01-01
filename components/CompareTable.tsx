@@ -1,37 +1,46 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { School } from "@/lib/types";
-import { CURR, GENDER, KIND, STAGE, TYPE, egp, title } from "@/lib/labels";
+import { CURR, GENDER, KIND, TYPE, areaLabel, feeShort, telHref, title, type CardSchool } from "@/lib/labels";
 import { Mono, Stamp } from "./ui";
-import { readList, writeList } from "./CompareButton";
+import { MAX, useCompare, writeList } from "./compare";
 
-export default function CompareTable({ schools, areaNames }: { schools: School[]; areaNames: Record<string, string> }) {
-  const [list, setList] = useState<string[] | null>(null);
-  useEffect(() => { const p = new URLSearchParams(window.location.search).get("s"); setList(p ? p.split(",").slice(0, 3) : readList()); }, []);
-  if (list === null) return <p className="hint">بنحمّل المقارنة…</p>;
-  const items = list.map((sl) => schools.find((s) => s.slug === sl)).filter(Boolean) as School[];
-  const remove = (sl: string) => { const l = list.filter((x) => x !== sl); writeList(l); setList(l); };
-  if (!items.length) return <div className="empty"><b>لسه ما اخترتش أماكن للمقارنة</b><span>افتح صفحة أي مدرسة أو حضانة واضغط "ضيفها للمقارنة". تقدر تقارن لحد 3.</span><Link className="btn btn-primary" href="/schools/">ابدأ البحث</Link></div>;
+export default function CompareTable({ schools }: { schools: CardSchool[] }) {
+  const { list, toggle } = useCompare();
+  const [ready, setReady] = useState(false); const [copied, setCopied] = useState(false);
+  // A shared link (?s=a,b,c) replaces the saved list once, then the list is the single source.
+  useEffect(() => { const p = new URLSearchParams(window.location.search).get("s"); if (p) writeList(p.split(",").filter((x) => schools.some((s) => s.slug === x)).slice(0, MAX)); setReady(true); }, [schools]);
+  if (!ready) return <p className="hint">بنحمّل المقارنة…</p>;
+  const items = list.map((sl) => schools.find((s) => s.slug === sl)).filter(Boolean) as CardSchool[];
+  if (!items.length) return <div className="empty"><b>لسه ما اخترتش أماكن للمقارنة</b><span>علّم على "قارن" في كارت أي مدرسة أو حضانة. تقدر تقارن لحد {MAX}.</span><Link className="btn btn-primary" href="/schools/">ابدأ البحث</Link></div>;
   const none = <span className="na">غير متوفر</span>;
-  const rows: [string, (s: School) => React.ReactNode][] = [
-    ["النوع", (s) => (s.type ? TYPE[s.type] : KIND[s.kind])],
-    ["المنطقة", (s) => areaNames[s.area]],
-    ["المراحل", (s) => (s.grades ? `${s.grades.from} إلى ${s.grades.to}` : s.stages.length ? s.stages.map((x) => STAGE[x]).join("، ") : none)],
+  const egpMins = items.filter((s) => s.fee?.cur === "EGP").map((s) => s.fee!.min), low = egpMins.length > 1 ? Math.min(...egpMins) : null;
+  const rows: [string, (s: CardSchool) => React.ReactNode][] = [
+    ["المصاريف في السنة", (s) => (s.fee ? <><b className="cmp-fee">{feeShort(s.fee)}</b>{low != null && s.fee.cur === "EGP" && s.fee.min === low ? <span className="tag tag-brand">بتبدأ من الأقل</span> : null}<small>حسب {s.fee.src}{s.fee.year ? ` · ${s.fee.year}` : ""}</small></> : none)],
+    ["المراحل", (s) => s.stagesText || none],
     ["المناهج", (s) => (s.curricula.length ? s.curricula.map((c) => CURR[c] || c).join("، ") : none)],
+    ["النوع", (s) => (s.type ? TYPE[s.type] : s.kind === "school" ? none : KIND[s.kind])],
     ["بنين / بنات", (s) => (s.gender ? GENDER[s.gender] : none)],
-    ["المصاريف", (s) => (s.fees.length ? `من ${egp(Math.min(...s.fees.map((f) => f.amount)), s.fees[0].currency)} (${s.fees[0].year})` : s.feeRange ? `${s.feeRange.min.toLocaleString("en-US")} – ${egp(s.feeRange.max)} (حسب ${s.feeRange.source})` : none)],
-    ["التقديم", (s) => (s.admission?.url ? <a href={s.admission.url}>رابط التقديم</a> : none)],
-    ["تليفون", (s) => (s.phones.length ? <span dir="ltr">{s.phones[0]}</span> : none)],
-    ["الموقع الرسمي", (s) => (s.website ? <a href={s.website} dir="ltr">{new URL(s.website).hostname.replace("www.", "")}</a> : none)],
+    ["المنطقة", (s) => areaLabel(s.area)],
+    ["التقديم", (s) => (s.adm ? <a href={s.adm}>رابط التقديم</a> : none)],
+    ["تليفون", (s) => (s.phone ? <a href={telHref(s.phone)} dir="ltr">{s.phone}</a> : none)],
+    ["الموقع الرسمي", (s) => { let h = ""; try { h = s.website ? new URL(s.website).hostname.replace("www.", "") : ""; } catch {} return h ? <a href={s.website!} dir="ltr">{h}</a> : none; }],
     ["حالة البيانات", (s) => <Stamp status={s.status} date={s.checked} />],
   ];
+  const share = async () => { const u = `${window.location.origin}${window.location.pathname}?s=${list.join(",")}`; try { await navigator.clipboard.writeText(u); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { window.prompt("انسخ الرابط", u); } };
   return (
-    <div className="table-scroll">
-      <table className="compare">
-        <thead><tr><th scope="col">البند</th>{items.map((s) => <th scope="col" key={s.slug}><div className="cmp-head"><Mono s={s} size={44} /><Link href={`/schools/${s.slug}/`}>{title(s)}</Link><button className="link" onClick={() => remove(s.slug)}>شيلها</button></div></th>)}</tr></thead>
+    <>
+      <div className="cmp-bar">
+        <p className="count"><b>{items.length}</b> من {MAX}</p>
+        {items.length < MAX ? <Link className="btn btn-sm" href="/schools/">ضيف مكان كمان</Link> : null}
+        <button type="button" className="btn btn-sm" onClick={share}>{copied ? "الرابط اتنسخ" : "انسخ رابط المقارنة"}</button>
+        <span role="status" className="skip">{copied ? "الرابط اتنسخ" : ""}</span>
+      </div>
+      {items.length === 1 ? <p className="hint">اختار مكان كمان علشان تقارن بينهم.</p> : null}
+      <table className="compare" style={{ ["--n" as string]: items.length }}>
+        <thead><tr><th scope="col" className="corner">البند</th>{items.map((s) => <th scope="col" key={s.slug}><div className="cmp-head"><Mono s={s} size={44} /><Link href={`/schools/${s.slug}/`}>{title(s)}</Link><button type="button" className="link" onClick={() => toggle(s.slug)} aria-label={`شيل ${title(s)} من المقارنة`}>شيلها</button></div></th>)}</tr></thead>
         <tbody>{rows.map(([l, fn]) => <tr key={l}><th scope="row">{l}</th>{items.map((s) => <td key={s.slug}>{fn(s)}</td>)}</tr>)}</tbody>
       </table>
-    </div>
+    </>
   );
 }
