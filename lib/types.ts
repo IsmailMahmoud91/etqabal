@@ -1,5 +1,5 @@
 export type Source = { name: string; url: string; date: string; license?: string };
-export type Fee = { grade: string; amount: number; year: string; note?: string; sourceUrl: string };
+export type Fee = { grade: string; amount: number; currency?: string; year: string; note?: string; sourceUrl: string };
 export type Status = "reviewed" | "auto" | "stale";
 export type SchoolType = "gov" | "exp" | "private" | "lang" | "intl" | "azhar" | null;
 export type Kind = "school" | "nursery" | "higher";

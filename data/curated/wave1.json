@@ -288,7 +288,8 @@
   "address": "Road 17, 1st District, 3rd Zone, 5th Settlement, New Cairo",
   "website": "https://www.ncbis.co.uk/",
   "admission": {
-   "url": "https://ncbis.co.uk/admissions/welcome-from-admissions/"
+   "url": "https://ncbis.co.uk/admissions/welcome-from-admissions/",
+   "note": "حسب دليل المصاريف الرسمي لسنة 2026/2027: رسوم التقديم 100 جنيه إسترليني غير مستردة، وتأمين مسترد 40,000 ج.م، وفيه رسوم تسجيل بتختلف حسب الصف. المصاريف السنوية مكتوبة بالجنيه الإسترليني."
   },
   "social": {
    "facebook": "https://www.facebook.com/New.Cairo.British.International.School/",
@@ -301,6 +302,62 @@
     "name": "الموقع الرسمي: NCBIS",
     "url": "https://www.ncbis.co.uk/",
     "date": "2027-01-01"
+   },
+   {
+    "name": "دليل مصاريف NCBIS الرسمي 2026/2027",
+    "url": "https://ncbis.co.uk/wp-content/uploads/2026/07/School-Fees-Guidance-2026-2027.pdf",
+    "date": "2027-01-01"
+   }
+  ],
+  "fees": [
+   {
+    "grade": "Nursery",
+    "amount": 8072,
+    "currency": "GBP",
+    "year": "2026/2027",
+    "sourceUrl": "https://ncbis.co.uk/wp-content/uploads/2026/07/School-Fees-Guidance-2026-2027.pdf"
+   },
+   {
+    "grade": "Reception – Year 5",
+    "amount": 11820,
+    "currency": "GBP",
+    "year": "2026/2027",
+    "sourceUrl": "https://ncbis.co.uk/wp-content/uploads/2026/07/School-Fees-Guidance-2026-2027.pdf"
+   },
+   {
+    "grade": "Year 6",
+    "amount": 12045,
+    "currency": "GBP",
+    "year": "2026/2027",
+    "sourceUrl": "https://ncbis.co.uk/wp-content/uploads/2026/07/School-Fees-Guidance-2026-2027.pdf"
+   },
+   {
+    "grade": "Year 7 – Year 8",
+    "amount": 13879,
+    "currency": "GBP",
+    "year": "2026/2027",
+    "sourceUrl": "https://ncbis.co.uk/wp-content/uploads/2026/07/School-Fees-Guidance-2026-2027.pdf"
+   },
+   {
+    "grade": "Year 9",
+    "amount": 14081,
+    "currency": "GBP",
+    "year": "2026/2027",
+    "sourceUrl": "https://ncbis.co.uk/wp-content/uploads/2026/07/School-Fees-Guidance-2026-2027.pdf"
+   },
+   {
+    "grade": "Year 10 – Year 11",
+    "amount": 14333,
+    "currency": "GBP",
+    "year": "2026/2027",
+    "sourceUrl": "https://ncbis.co.uk/wp-content/uploads/2026/07/School-Fees-Guidance-2026-2027.pdf"
+   },
+   {
+    "grade": "Year 12 – Year 13",
+    "amount": 14785,
+    "currency": "GBP",
+    "year": "2026/2027",
+    "sourceUrl": "https://ncbis.co.uk/wp-content/uploads/2026/07/School-Fees-Guidance-2026-2027.pdf"
    }
   ]
  },

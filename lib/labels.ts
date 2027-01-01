@@ -9,4 +9,4 @@ export const STATUS: Record<string, string> = { reviewed: "راجعه فريقن
 export const SOCIAL: Record<string, string> = { facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", linkedin: "LinkedIn", x: "X", tiktok: "TikTok" };
 export const title = (s: Pick<School, "nameAr" | "nameEn">) => s.nameAr || s.nameEn || "";
 export const monthAr = (d: string) => { const m = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]; const [y, mo, day] = d.split("-"); return `${day ? +day + " " : ""}${m[+mo - 1]} ${y}`; };
-export const egp = (n: number) => n.toLocaleString("en-US") + " ج.م";
+export const egp = (n: number, cur?: string) => n.toLocaleString("en-US") + " " + (!cur || cur === "EGP" ? "ج.م" : cur === "GBP" ? "جنيه إسترليني" : cur);

@@ -23,7 +23,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     ["النوع", typeLabel || KIND[s.kind]],
     ["المراحل", s.grades ? `${s.grades.from} إلى ${s.grades.to}` : s.stages.length ? s.stages.map((x) => STAGE[x]).join("، ") : "غير متوفر"],
     ["المنطقة", areaName(s.area)],
-    ["المصاريف", s.fees.length ? `من ${egp(Math.min(...s.fees.map((f) => f.amount)))}` : "غير متوفر"],
+    ["المصاريف", s.fees.length ? `من ${egp(Math.min(...s.fees.map((f) => f.amount)), s.fees[0].currency)}` : "غير متوفر"],
   ];
   const issue = `${REPO}/issues/new?title=${encodeURIComponent("تصحيح بيانات: " + title(s))}&body=${encodeURIComponent(`المكان: ${title(s)} (${s.slug})\nالمعلومة الغلط أو الناقصة:\nالمصدر الصحيح (رابط):\n`)}`;
   const missing = [!s.about && "نبذة عن المكان", !s.grades && !s.stages.length && "الصفوف المتاحة", !s.fees.length && "المصاريف", !s.admission?.url && "مواعيد وشروط التقديم", !s.phones.length && !s.website && "بيانات التواصل"].filter(Boolean) as string[];
@@ -54,7 +54,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {s.grades ? <p>الصفوف المتاحة: من <b>{s.grades.from}</b> إلى <b>{s.grades.to}</b>.</p> : s.stages.length ? <p>المراحل حسب اسم المكان: {s.stages.map((x) => STAGE[x]).join("، ")}.</p> : null}
             {s.fees.length ? (
               <div className="table-scroll"><table className="fees"><thead><tr><th scope="col">الصف</th><th scope="col">المصاريف في السنة</th><th scope="col">السنة الدراسية</th><th scope="col">المصدر</th></tr></thead>
-                <tbody>{s.fees.map((f, i) => <tr key={i}><th scope="row">{f.grade}</th><td>{egp(f.amount)}{f.note ? <small> {f.note}</small> : null}</td><td>{f.year}</td><td><a href={f.sourceUrl}>المصدر</a></td></tr>)}</tbody></table></div>
+                <tbody>{s.fees.map((f, i) => <tr key={i}><th scope="row">{f.grade}</th><td>{egp(f.amount, f.currency)}{f.note ? <small> {f.note}</small> : null}</td><td>{f.year}</td><td><a href={f.sourceUrl}>المصدر</a></td></tr>)}</tbody></table></div>
             ) : null}
           </section>
           <section><h2>التقديم</h2>
