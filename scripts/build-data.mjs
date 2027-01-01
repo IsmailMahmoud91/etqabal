@@ -100,6 +100,7 @@ for (const s of out) { let k = s.slug, i = 2; while (seen.has(k)) k = `${s.slug}
 out.sort((a, b) => (b.curated ? 1 : 0) - (a.curated ? 1 : 0) || (a.nameAr || a.nameEn).localeCompare(b.nameAr || b.nameEn, "ar"));
 fs.mkdirSync(root + "data/generated", { recursive: true });
 fs.writeFileSync(root + "data/generated/schools.json", JSON.stringify(out));
+if (!fs.existsSync(root + "data/generated/previews.json")) fs.writeFileSync(root + "data/generated/previews.json", "{}");
 const per = Object.fromEntries(areas.map((a) => [a.slug, out.filter((s) => s.area === a.slug).length]));
 fs.writeFileSync(root + "data/generated/stats.json", JSON.stringify({ total: out.length, curated: out.filter((s) => s.curated).length, sourced: out.filter((s) => s.sources.length > 1 || !s.id.startsWith('osm')).length, perArea: per, osmDate, built: new Date().toISOString().slice(0, 10) }));
 console.log(`schools: ${out.length} (curated merged ${merged}, added ${added})`, per);

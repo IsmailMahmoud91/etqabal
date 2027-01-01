@@ -21,6 +21,17 @@ jobs:
       - run: npm ci
       - name: Build data and validate it
         run: npm run data
+      - name: Week number for the previews cache
+        id: week
+        run: echo "w=$(date +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: data/generated/previews.json
+          key: previews-${{ steps.week.outputs.w }}-${{ github.run_id }}
+          restore-keys: |
+            previews-${{ steps.week.outputs.w }}-
+      - name: Fetch link-preview images from official school websites
+        run: node scripts/fetch-previews.mjs
       - run: npm run typecheck
       - name: Build static site
         run: npx next build

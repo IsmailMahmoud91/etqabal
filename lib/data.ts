@@ -1,8 +1,11 @@
 import schoolsJson from "@/data/generated/schools.json";
 import statsJson from "@/data/generated/stats.json";
 import areasJson from "@/data/areas.json";
+import previewsJson from "@/data/generated/previews.json";
 import type { Area, School } from "./types";
-export const schools = schoolsJson as unknown as School[];
+const previewsRaw = previewsJson as Record<string, string | null>;
+const pv = (w: string | null) => { try { return w ? previewsRaw[new URL(w).hostname] || null : null; } catch { return null; } };
+export const schools = (schoolsJson as unknown as School[]).map((s) => ({ ...s, preview: pv(s.website) }));
 export const areas = areasJson as Area[];
 export const stats = statsJson as { total: number; curated: number; perArea: Record<string, number>; osmDate: string; built: string };
 export const areaName = (slug: string) => areas.find((a) => a.slug === slug)?.nameAr || slug;

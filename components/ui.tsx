@@ -3,6 +3,7 @@ import type { School } from "@/lib/types";
 import { STATUS, TYPE, KIND, monthAr, title } from "@/lib/labels";
 import { areaName } from "@/lib/data";
 import Logo from "./Logo";
+import Thumb from "./Thumb";
 
 const ICON: Record<string, string> = { reviewed: "M5 10.5l3.2 3.2L15 6.8", auto: "M5 8h9l-3-3M15 12H6l3 3", stale: "M10 5.5V10l3 2" };
 export function Stamp({ status, date }: { status: string; date?: string }) {
@@ -35,7 +36,7 @@ export function MapThumb({ lat, lng }: { lat: number | null; lng: number | null 
 export function SchoolCard({ s, distance }: { s: School; distance?: number }) {
   return (
     <article className="card">
-      <MapThumb lat={s.lat} lng={s.lng} />
+      <Thumb preview={s.preview}><MapThumb lat={s.lat} lng={s.lng} /></Thumb>
       <div className="card-top">
         <Mono s={s} />
         <Stamp status={s.status} date={s.checked} />

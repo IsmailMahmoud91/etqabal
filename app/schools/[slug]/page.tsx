@@ -44,6 +44,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="wrap school">
         <div className="school-main">
           {missing.length ? <div className="missing"><Stamp status="stale" /> لسه ما وثّقناش: <b>{missing.join("، ")}</b>. مش بنكتب معلومة من غير مصدر، فسبناها فاضية. <a href={issue}>عندك مصدر؟ ابعته</a>.</div> : null}
+          {s.preview ? <a className="cover" href={s.website!}><img src={s.preview} alt={`صورة من موقع ${title(s)} الرسمي`} referrerPolicy="no-referrer" loading="lazy" /><span>الصورة من الموقع الرسمي للمدرسة</span></a> : null}
           <dl className="glance">{glance.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className={v === "غير متوفر" ? "na" : ""}>{v}</dd></div>)}</dl>
           <section><h2>عن المكان</h2>
             {s.about ? <p>{s.about}</p> : null}
