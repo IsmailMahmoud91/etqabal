@@ -1,6 +1,6 @@
 [
- {"slug":"fifth-settlement","nameAr":"التجمع الخامس","nameEn":"Fifth Settlement","wave":1,"boxes":[[29.975,31.40,30.05,31.53]]},
- {"slug":"first-third-settlement","nameAr":"التجمع الأول والثالث","nameEn":"First & Third Settlement","wave":1,"boxes":[[30.05,31.40,30.095,31.478],[30.0,31.36,30.05,31.40]]},
+ {"slug":"fifth-settlement","nameAr":"التجمع الخامس","nameEn":"Fifth Settlement","wave":1,"boxes":[[29.975,31.40,30.05,31.54]]},
+ {"slug":"first-third-settlement","nameAr":"التجمع الأول والثالث","nameEn":"First & Third Settlement","wave":1,"boxes":[[30.05,31.40,30.095,31.478]]},
  {"slug":"rehab","nameAr":"الرحاب","nameEn":"Al Rehab","wave":1,"boxes":[[30.045,31.478,30.078,31.515]]},
  {"slug":"madinaty","nameAr":"مدينتي","nameEn":"Madinaty","wave":1,"boxes":[[30.065,31.595,30.118,31.69]]},
  {"slug":"shorouk","nameAr":"الشروق","nameEn":"El Shorouk","wave":1,"boxes":[[30.118,31.56,30.20,31.665]]},
@@ -14,5 +14,5 @@
  {"slug":"zeitoun-kobba","nameAr":"الزيتون وحدائق القبة","nameEn":"El Zeitoun & Hadayek El Kobba","wave":3,"boxes":[[30.083,31.27,30.125,31.30],[30.112,31.30,30.125,31.315]]},
  {"slug":"ain-shams-matareya","nameAr":"عين شمس والمطرية","nameEn":"Ain Shams & El Matareya","wave":3,"boxes":[[30.112,31.30,30.155,31.345]]},
  {"slug":"shubra","nameAr":"شبرا وروض الفرج","nameEn":"Shubra & Rod El Farag","wave":3,"boxes":[[30.065,31.225,30.115,31.262]]},
- {"slug":"helwan-15may","nameAr":"حلوان و15 مايو","nameEn":"Helwan & 15 May","wave":3,"boxes":[[29.79,31.28,29.88,31.42]]}
+ {"slug":"helwan-15may","nameAr":"حلوان و15 مايو","nameEn":"Helwan & 15 May","wave":3,"boxes":[[29.79,31.28,29.905,31.42]]}
 ]

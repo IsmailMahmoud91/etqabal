@@ -1,0 +1,7 @@
+{
+  "_about": "Hand-checked exceptions that the general rules in scripts/lib-quality.mjs cannot express. Every entry needs the record id and a reason. Nothing here adds facts; it only removes entries that are not education places.",
+  "drop": [
+    { "id": "cur-esn-2559-angy-aiman-ali-toni-ali", "reason": "person-name", "note": "EasySchools nursery row whose name field holds a person's name, not a nursery name" },
+    { "id": "osm-n4743822321", "reason": "private-tutor", "note": "OpenStreetMap node named «مس إيرينى» (a teacher), no address or contact: not a school" }
+  ]
+}
