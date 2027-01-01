@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { School } from "@/lib/types";
-import { STATUS, TYPE, KIND, monthAr, title } from "@/lib/labels";
+import { STATUS, TYPE, KIND, STAGE, CURR, GENDER, monthAr, title } from "@/lib/labels";
 import { areaName } from "@/lib/data";
 import Logo from "./Logo";
 import Thumb from "./Thumb";
@@ -34,6 +34,9 @@ export function MapThumb({ lat, lng }: { lat: number | null; lng: number | null 
   return <div className="thumb" aria-hidden="true"><img src={`https://tile.openstreetmap.org/${z}/${x}/${y}.png`} alt="" loading="lazy" style={{ objectPosition: `${px}% ${py}%` }} /><span className="pin" /></div>;
 }
 export function SchoolCard({ s, distance }: { s: School; distance?: number }) {
+  const fee = s.feeRange ? [s.feeRange.min, s.feeRange.max] : s.fees.length && (!s.fees[0].currency || s.fees[0].currency === "EGP") ? [Math.min(...s.fees.map((f) => f.amount)), Math.max(...s.fees.map((f) => f.amount))] : null;
+  const k = (n: number) => (n >= 1000 ? `${Math.round(n / 1000)} ألف` : `${n}`);
+  const stages = s.grades ? `${s.grades.from} ← ${s.grades.to}` : s.stages.length ? s.stages.map((x) => STAGE[x]).join(" · ") : null;
   return (
     <article className="card">
       <Thumb preview={s.preview} fbPic={s.fbPic}><MapThumb lat={s.lat} lng={s.lng} /></Thumb>
@@ -42,13 +45,16 @@ export function SchoolCard({ s, distance }: { s: School; distance?: number }) {
         <Stamp status={s.status} date={s.checked} />
       </div>
       <h3><Link href={`/schools/${s.slug}/`}>{title(s)}</Link></h3>
-      {s.nameAr && s.nameEn ? <p className="en" dir="ltr">{s.nameEn}</p> : null}
-      <p className="meta">{areaName(s.area)} · {s.type ? TYPE[s.type] : KIND[s.kind]}{distance != null ? ` · ${distance.toFixed(1)} كم` : ""}</p>
-      <div className="tags">
-        {s.curated ? <span className="tag tag-brand">تفاصيل أكتر</span> : null}
-        {s.fees.length || s.feeRange ? <span className="tag">{s.feeRange && !s.fees.length ? `من ${s.feeRange.min.toLocaleString("en-US")} ج.م` : "فيها مصاريف"}</span> : null}
-        {s.website ? <span className="tag">موقع رسمي</span> : null}
-        {s.phones.length ? <span className="tag">تليفون</span> : null}
+      <p className="meta">{areaName(s.area)} · {s.type ? TYPE[s.type] : KIND[s.kind]}{s.gender ? ` · ${GENDER[s.gender]}` : ""}{distance != null ? ` · ${distance.toFixed(1)} كم` : ""}</p>
+      <dl className="facts">
+        <div className="fact-fee"><dt>المصاريف في السنة</dt><dd>{fee ? (fee[0] === fee[1] ? `${k(fee[0])} ج.م` : `${k(fee[0])} – ${k(fee[1])} ج.م`) : <span className="na">غير متوفرة</span>}</dd></div>
+        {stages ? <div><dt>المراحل</dt><dd>{stages}</dd></div> : null}
+        {s.curricula.length ? <div><dt>المناهج</dt><dd>{s.curricula.map((c) => CURR[c] || c).join(" · ")}</dd></div> : null}
+      </dl>
+      <div className="card-actions">
+        {s.phones.length ? <a className="btn btn-primary btn-sm" href={`tel:${s.phones[0].replace(/[^+\d]/g, "")}`}>اتصل</a> : null}
+        {s.admission?.url ? <a className="btn btn-sm" href={s.admission.url}>التقديم</a> : null}
+        <span className="btn btn-sm btn-ghost">التفاصيل ←</span>
       </div>
     </article>
   );
