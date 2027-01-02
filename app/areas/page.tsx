@@ -4,7 +4,7 @@ import { COVERAGE, areas, cities, schools, stats } from "@/lib/data";
 import { feeOf } from "@/lib/labels";
 import type { Area } from "@/lib/types";
 export const metadata: Metadata = { title: "المناطق" };
-const WAVES = ["القاهرة الجديدة والشروق (بنركّز عليها الأول)", "مناطق المرحلة التانية", "مناطق المرحلة التالتة", "باقي أحياء القاهرة"];
+const WAVES = ["القاهرة الجديدة والشروق", "شرق وجنوب القاهرة", "شمال القاهرة والعاصمة وحلوان", "وسط القاهرة وباقي الأحياء"];
 export default function Page() {
   const n = (a: string, k: string) => schools.filter((s) => s.area === a && s.kind === k).length;
   const tile = (a: Area) => <Link key={a.slug} href={`/areas/${a.slug}/`} className="tile"><b>{a.nameAr}</b><span className="big">{n(a.slug, "school")} مدرسة</span><span>{n(a.slug, "nursery")} حضانة · {n(a.slug, "higher")} جامعة ومعهد</span><span>{schools.filter((s) => s.area === a.slug && feeOf(s)).length} مكان مصاريفه منشورة</span></Link>;

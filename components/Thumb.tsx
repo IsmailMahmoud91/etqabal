@@ -1,9 +1,9 @@
 "use client";
-import { useState } from "react";
-// Card picture: the school's own link-preview image when its website has one, otherwise the map of the place.
-export default function Thumb({ preview, fbPic, children }: { preview: string | null | undefined; fbPic?: string | null; children: React.ReactNode }) {
-  const [ok, setOk] = useState(true); const [fbOk, setFbOk] = useState(true);
-  if ((!preview || !ok) && fbPic && fbOk) return <div className="thumb thumb-logo" aria-hidden="true"><img src={fbPic} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFbOk(false)} /></div>;
+import { useEffect, useRef, useState } from "react";
+// Card cover: the school's own link-preview picture when its website has one, otherwise the drawing passed as children.
+export default function Thumb({ preview, children }: { preview: string | null | undefined; children: React.ReactNode }) {
+  const [ok, setOk] = useState(true); const ref = useRef<HTMLImageElement>(null);
+  useEffect(() => { const el = ref.current; if (el && el.complete && !el.naturalWidth) setOk(false); }, []);
   if (!preview || !ok) return <>{children}</>;
-  return <div className="thumb" aria-hidden="true"><img src={preview} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setOk(false)} /></div>;
+  return <img ref={ref} className="cover-img" src={preview} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setOk(false)} />;
 }

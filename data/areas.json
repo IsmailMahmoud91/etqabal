@@ -325,5 +325,13 @@
     31.3
    ]
   ]
+ },
+ {
+  "slug": "sheikh-zayed",
+  "nameAr": "الشيخ زايد",
+  "nameEn": "Sheikh Zayed",
+  "wave": 5,
+  "boxes": [],
+  "city": "giza"
  }
 ]

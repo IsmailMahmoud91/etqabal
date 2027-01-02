@@ -26,6 +26,7 @@ npm run typecheck
 | `data/raw/osm-cairo.json` | نسخة OpenStreetMap الخام (ODbL) |
 | `data/curated/*.json` | بيانات مجموعة من مصادر رسمية، كل سجل معاه مصادره وتاريخها |
 | `scripts/build-data.mjs` | يدمج الخام مع المجمّع ويطلّع `data/generated/schools.json` و`areas.json` و`stats.json` |
+| `scripts/publish-pass.mjs` | آخر مرحلة قبل النشر: يشيل بيانات التواصل الوهمية، يحوّل الأرقام القديمة، يحدد النوع من الاسم، ويعلّم الأماكن اللي مالهاش غير اسم (`bare`) |
 | `scripts/validate-data.mjs` | قواعد البيانات: لو سجل من غير مصدر أو مصاريف من غير سنة ورابط، الـ build يقع |
 | `supabase/migrations/` | سكيمة قاعدة البيانات (لسه مش متوصلة بالموقع) |
 | `scripts/make-seed.mjs` | `npm run seed` يطلّع `supabase/seed.sql` بنفس بيانات الموقع |

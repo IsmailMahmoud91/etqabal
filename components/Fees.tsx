@@ -13,7 +13,7 @@ function parse(f: Fee): Row {
   const cls = g.match(/للصف (\S+)/), kg = g.match(/كى جى (\S+)/);
   const system = g.replace(/المرحلة (التمهيدية للمدرسة|التمهيدية|الابتدائية|الاعدادية|الثانوية)|حضانة|للصف \S+|كى جى \S+/g, "").replace(/\s+/g, " ").trim();
   if (!st || (!cls && !kg)) return { system: "", stage: "", label: g, order: 0, f };
-  const label = kg ? `KG ${kg[1]}` : `الصف ${cls![1]}`;
+  const label = kg ? `KG ${kg[1].replace(/[١٢٣]/, (x) => String("١٢٣".indexOf(x) + 1))}` : `الصف ${cls![1]}`;
   const order = kg ? "١٢٣".indexOf(kg[1]) : ORD.indexOf(cls![1]);
   return { system, stage: st[1], label, order: order < 0 ? 99 : order, f };
 }
@@ -30,7 +30,7 @@ export default function Fees({ fees, demo }: { fees: Fee[]; demo?: boolean }) {
         const inSys = rows.filter((r) => r.system === sys);
         const years = [...new Set(inSys.map((r) => r.f.year))], srcs = [...new Set(inSys.map((r) => r.f.sourceUrl))];
         return (
-          <details className="fee-group" key={sys || "all"} open={i === 0 || systems.length === 1}>
+          <details className="fee-group" key={sys || "all"} open={i === 0 && fees.length <= 6}>
             <summary><b>{sys || (systems.length > 1 ? "صفوف تانية" : "المصاريف حسب الصف")}</b><span>{range(inSys)}</span></summary>
             <div className="fee-stages">
               {stageNames.map((st) => {

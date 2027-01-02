@@ -1,3 +1,4 @@
+import { isDialable } from "./publish-pass.mjs";
 // Fails the build when a record breaks the data rules (CI gate).
 import fs from "node:fs";
 import { sameLocality, inGreaterCairo, GC_BOUNDS, plainName, km, areaDist, isArabic, PHONE_RE, EMAIL_RE, JUNK_EMAIL, cleanUrl, cleanSocial, networkOf, siteHost, NOT_OWN_SITE, FEE_MIN, FEE_MAX, FOREIGN_FEE_MIN, FOREIGN_FEE_MAX, feeOk, feeLineOk, junkReason, AZHAR_RE, nameKey, sameCoreConflict, completeness, FIELDS, ratingOk, RATING_MIN_COUNT, EASYSCHOOLS_RATING_MIN_COUNT, isCategoryFee, CATEGORY_FEE_NOTE } from "./lib-quality.mjs";
@@ -40,6 +41,9 @@ for (const s of schools) {
   // phones: normalised, no repeats
   for (const p of s.phones || []) if (!PHONE_RE.test(p)) e(`phone not normalised: ${p}`);
   if (new Set(s.phones || []).size !== (s.phones || []).length) e("phone repeated inside the record");
+  if (s.phones.some((p) => !isDialable(p))) e("a phone number that cannot be dialled today");
+  if (/^(nomail|www\.)/i.test(s.email || "")) e("placeholder email");
+  if (typeof s.bare !== "boolean") e("bare must be true or false");
   // email
   if (s.email && (!EMAIL_RE.test(s.email) || JUNK_EMAIL.test(s.email))) e(`bad email ${s.email}`);
   // links: the website is the place's own site, social links are its own pages in the right slot

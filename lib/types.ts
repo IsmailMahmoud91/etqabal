@@ -19,7 +19,7 @@ export type School = {
   lat: number | null; lng: number | null; address: string | null; phones: string[]; email: string | null; website: string | null;
   social: Record<string, string | null | undefined>; grades: { from: string; to: string } | null; fees: Fee[]; feeRange?: { min: number; max: number; unit: string; source: string; updated: string } | null; district?: string | null;
   admission: { status?: "open" | "closed"; url?: string; note?: string; opens?: string } | null;
-  about: string | null; rating?: Rating | null; completeness?: number; preview?: string | null; fbPic?: string | null; features: string[]; sources: Source[]; status: Status; checked: string; curated?: boolean;
+  about: string | null; rating?: Rating | null; completeness?: number; bare?: boolean; preview?: string | null; fbPic?: string | null; features: string[]; sources: Source[]; status: Status; checked: string; curated?: boolean;
 };
 // `city` is a slug from data/cities.json. Areas generated from a source's districts (Greater Cairo import) have wave 5 and no boxes.
 export type Area = { slug: string; nameAr: string; nameEn: string; city: string; wave: number; boxes: number[][] };

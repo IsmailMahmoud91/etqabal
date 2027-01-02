@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import type { Rating, Review } from "@/lib/types";
 import { fmtRating, monthAr, ratingCount } from "@/lib/labels";
 import { RELATION, getReviews, markHelpful, summarize } from "@/lib/reviews";
@@ -65,7 +64,6 @@ export default function ReviewsPanel({ slug, name, external, initial, demo }: { 
           <div className="rv-empty">
             <b>لسه مفيش تقييمات على اتقبل</b>
             <span>لما أولياء الأمور والطلبة يكتبوا عن {name}، هيظهر هنا التقييم العام، توزيع النجوم وتقييم كل جانب. مش بنعرض أي تقييم مش حقيقي.</span>
-            <Link href="/demo/#reviews">شوف مثال لشكل التقييمات</Link>
           </div>
         )}
         {list.length ? (

@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BUDGETS, CURR, GENDER, KINDS, RATING_MIN, STAGE, TYPE, byRating, inBudget, type CardSchool } from "@/lib/labels";
-import { AreaOptions, SchoolCard, type AreaOpt, type CityOpt } from "./ui";
+import { AreaOptions, Icon, SchoolCard, mapsSearch, type AreaOpt, type CityOpt } from "./ui";
+import { Mark } from "./Art";
 import { useCards } from "./useCards";
 
 type F = { kind: string; type: string; city: string; area: string; stage: string; curr: string; gender: string; budget: string; q: string; fee: boolean; phone: boolean; adm: boolean; site: boolean; r4: boolean };
@@ -25,7 +26,7 @@ function match(s: CardSchool, f: F, q: string, skip?: keyof F) {
 const NONE: CardSchool[] = [];
 // `coverage` is what "everywhere" is called in the heading ("القاهرة الكبرى", or "القاهرة" while only Cairo has data).
 export default function Results({ areas, cities, coverage }: { areas: AreaOpt[]; cities: CityOpt[]; coverage: string }) {
-  const { cards, error, retry } = useCards(), schools = cards || NONE, loading = !cards;
+  const { cards, names, error, retry } = useCards(), schools = cards || NONE, loading = !cards;
   const [f, setF] = useState<F>(EMPTY);
   const [sort, setSort] = useState<Sort>("rich");
   const [pos, setPos] = useState<[number, number] | null>(null);
@@ -74,7 +75,7 @@ export default function Results({ areas, cities, coverage }: { areas: AreaOpt[];
   const inKind = useMemo(() => schools.filter((s) => s.kind === f.kind), [schools, f.kind]);
   const count = (skip: keyof F, test: (s: CardSchool) => boolean) => inKind.reduce((a, s) => a + (match(s, f, q, skip) && test(s) ? 1 : 0), 0);
   const currs = useMemo(() => Object.keys(CURR).filter((c) => inKind.some((s) => s.curricula.includes(c))), [inKind]);
-  const types = useMemo(() => Object.keys(TYPE).filter((t) => inKind.some((s) => s.type === t)), [inKind]);
+  const types = useMemo(() => f.kind !== "school" ? [] : Object.keys(TYPE).filter((t) => inKind.some((s) => s.type === t)), [inKind, f.kind]);
   const hasGender = useMemo(() => inKind.some((s) => s.gender), [inKind]);
   const rated = useMemo(() => inKind.filter((s) => s.rating).length, [inKind]);
   const hasStages = useMemo(() => inKind.some((s) => s.stages.length), [inKind]);
@@ -83,6 +84,10 @@ export default function Results({ areas, cities, coverage }: { areas: AreaOpt[];
     if (!navigator.geolocation) return setGeoErr("المتصفح مش بيدعم تحديد المكان.");
     navigator.geolocation.getCurrentPosition((p) => { setPos([p.coords.latitude, p.coords.longitude]); setSort("near"); setGeoErr(""); }, () => setGeoErr("ما قدرناش نحدد مكانك. اسمح للمتصفح بالوصول للموقع وجرّب تاني."));
   };
+  // Places known only by name: offered after the results, when no filter that needs data is on.
+  const plain = !f.type && !f.stage && !f.curr && !f.gender && !f.budget && !BOOL.some((k) => f[k]);
+  const others = useMemo(() => (plain ? names.filter((x) => x.kind === f.kind && (!f.area || x.area === f.area) && (!f.city || areas.find((a) => a.slug === x.area)?.city === f.city) && (!q || fold(x.name).includes(q))) : []), [names, plain, f.kind, f.area, f.city, q, areas]);
+  const [more, setMore] = useState(60);
   const pickSort = (s: Sort) => (s === "near" ? near() : setSort(s));
   const areaName = areas.find((a) => a.slug === f.area)?.nameAr, cityName = cities.find((c) => c.slug === f.city)?.nameAr;
   const label: Record<string, (v: string) => string> = { type: (v) => TYPE[v] || v, city: () => `محافظة ${cityName || f.city}`, area: () => areaName || f.area, stage: (v) => STAGE[v] || v, curr: (v) => CURR[v] || v, gender: (v) => GENDER[v] || v, budget: (v) => `مصاريف ${BUDGETS.find((b) => b[0] === v)?.[1] || v}`, q: (v) => `الاسم: ${v}` };
@@ -96,7 +101,7 @@ export default function Results({ areas, cities, coverage }: { areas: AreaOpt[];
     <>
       <section className="band band-results"><div className="wrap">
         <h1>{loading ? KINDS[f.kind] : noun(f.kind, list.length)} في {areaName || cityName || coverage}</h1>
-        <div className="seg seg-on-dark" role="group" aria-label="القسم">{Object.entries(KINDS).map(([k, t]) => <button type="button" key={k} aria-pressed={f.kind === k} onClick={() => setF((x) => ({ ...x, kind: k, type: "", stage: "", curr: "", gender: "" }))}>{t}</button>)}</div>
+        <div className="ktabs" role="group" aria-label="القسم">{Object.entries(KINDS).map(([k, t]) => <button type="button" key={k} aria-pressed={f.kind === k} onClick={() => setF((x) => ({ ...x, kind: k, type: "", stage: "", curr: "", gender: "" }))}><Mark name={k} size={26} />{t}</button>)}</div>
       </div></section>
       <div className="wrap results">
         {open ? <button type="button" className="sheet-back" aria-label="اقفل الفلاتر" onClick={() => setOpen(false)} /> : null}
@@ -106,8 +111,8 @@ export default function Results({ areas, cities, coverage }: { areas: AreaOpt[];
             <label className="field"><span>اسم المكان</span><input type="search" value={f.q} onChange={(e) => set("q", e.target.value)} placeholder="اكتب جزء من الاسم" /></label>
             {cities.length > 1 ? <label className="field"><span>المحافظة</span><select value={f.city} onChange={(e) => setCity(e.target.value)}><option value="">الكل ({coverage})</option>{cities.map((c) => <option key={c.slug} value={c.slug}>{c.nameAr}</option>)}</select></label> : null}
             <label className="field"><span>المنطقة</span><select value={f.area} onChange={(e) => set("area", e.target.value)}><option value="">{cityName ? `كل مناطق ${cityName}` : "كل المناطق"}</option><AreaOptions areas={areas} cities={cities} city={f.city} /></select></label>
-            <fieldset><legend>المصاريف في السنة <small>(بتبدأ من)</small></legend><div className="chips">{BUDGETS.map(([k, t]) => chip("budget", k, t, count("budget", (s) => inBudget(s.fee, k))))}</div><p className="hint">بالجنيه المصري، للأماكن اللي مصاريفها منشورة بس.</p></fieldset>
-            {f.kind === "school" && hasStages ? <fieldset><legend>المرحلة</legend><div className="chips">{["kg", "primary", "prep", "secondary"].map((k) => chip("stage", k, STAGE[k]))}</div><p className="hint">للأماكن اللي مراحلها معروفة عندنا.</p></fieldset> : null}
+            <fieldset><legend>المصاريف في السنة <small>(بتبدأ من)</small></legend><div className="chips">{BUDGETS.map(([k, t]) => chip("budget", k, t, count("budget", (s) => inBudget(s.fee, k))))}</div></fieldset>
+            {f.kind === "school" && hasStages ? <fieldset><legend>المرحلة</legend><div className="chips">{["kg", "primary", "prep", "secondary"].map((k) => chip("stage", k, STAGE[k]))}</div></fieldset> : null}
             {currs.length ? <fieldset><legend>المنهج</legend><div className="chips">{currs.map((k) => chip("curr", k, CURR[k]))}</div></fieldset> : null}
             {hasGender ? <fieldset><legend>بنين / بنات</legend><div className="chips">{Object.entries(GENDER).map(([k, t]) => chip("gender", k, t))}</div></fieldset> : null}
             <fieldset><legend>التقييم</legend><div className="chips"><button type="button" className="chip" aria-pressed={f.r4} disabled={!rated && !f.r4} onClick={() => set("r4", !f.r4)}>تقييم 4 أو أكتر<span className="n">{count("r4", (s) => !!s.rating && s.rating.value >= 4)}</span></button></div><p className="hint">{rated ? "تقييم من مصدر خارجي، واسم المصدر مكتوب على كل كارت." : "لسه مفيش أماكن في القسم ده ليها تقييم من مصدر خارجي عندنا."}</p></fieldset>
@@ -129,13 +134,14 @@ export default function Results({ areas, cities, coverage }: { areas: AreaOpt[];
           {sort === "fee" || sort === "feeDesc" ? <p className="hint">الأماكن اللي مصاريفها مش منشورة بتيجي في الآخر.</p> : null}
           {sort === "rating" ? <p className="hint">{list.some((s) => s.rating && s.rating.count >= RATING_MIN) ? `التقييم من مصادر خارجية مكتوبة على كل كارت. الأماكن اللي مالهاش تقييم أو ليها أقل من ${RATING_MIN} تقييمات بتيجي في الآخر.` : "مفيش في النتايج دي أماكن ليها تقييم خارجي كفاية للترتيب، فالترتيب بالأكمل بيانات."}</p> : null}
           {sort === "near" && pos ? <p className="hint">الأماكن اللي مالهاش موقع على الخريطة عندنا بتيجي في الآخر.</p> : null}
-          {loading ? (error ? <div className="empty" role="alert"><b>ما قدرناش نحمّل البيانات</b><span>اتأكد من الاتصال بالإنترنت وجرّب تاني.</span><button type="button" className="btn btn-primary btn-sm" onClick={retry}>جرّب تاني</button></div> : <div className="loading" aria-hidden="true" />)
+          {loading ? (error ? <div className="empty" role="alert"><b>ما قدرناش نحمّل البيانات</b><span>اتأكد من الاتصال بالإنترنت وجرّب تاني.</span><button type="button" className="btn btn-primary btn-sm" onClick={retry}>جرّب تاني</button></div> : <div className="grid" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map((i) => <div key={i} className="card skel" />)}</div>)
             : list.length ? <div className="grid">{list.slice(0, n).map((s) => <SchoolCard key={s.slug} s={s} distance={sort === "near" && pos && s.lat != null ? dist(pos, [s.lat, s.lng!]) : undefined} />)}</div>
             : <div className="empty"><b>مفيش نتائج بالاختيارات دي كلها مع بعض</b>
               {relax.length ? <><span>أقرب حاجة ليها، لو شلت فلتر واحد:</span><div className="chips">{relax.map(([k, l, c]) => <button type="button" key={k} className="chip" onClick={() => clearOne(k)}>من غير «{l}» <span className="n">{c}</span></button>)}</div></> : <span>مفيش فلتر واحد لو اتشال هيجيب نتائج، جرّب تبدأ من الأول.</span>}
               {active.length ? <button type="button" className="btn btn-primary btn-sm" onClick={clearAll}>امسح كل الفلاتر</button> : null}
               <span className="hint">بعض الأماكن نوعها أو مصاريفها لسه مش موثّقة عندنا، فمش بتظهر لما تفلتر بيهم.</span></div>}
-          {list.length > n ? <button type="button" className="btn more" onClick={() => setN(n + PAGE)}>اعرض أكتر ({list.length - n} باقي)</button> : list.length > PAGE ? <p className="hint more">دي كل النتائج.</p> : null}
+          {list.length > n ? <button type="button" className="btn more" onClick={() => setN(n + PAGE)}>اعرض أكتر ({list.length - n} باقي)</button> : list.length > PAGE ? null : null}
+          {others.length ? <details className="others" open={!list.length || !!q}><summary>{f.kind === "nursery" ? "حضانات" : "أماكن"} تانية نعرف اسمها ومنطقتها بس ({others.length})</summary><p className="hint">مالقيناش ليها رقم أو عنوان منشور. الرابط بيدوّر عليها في خرائط جوجل.</p><ul>{others.slice(0, more).map((x, i) => <li key={i}><span><b>{x.name}</b><small>{areas.find((a) => a.slug === x.area)?.nameAr}</small></span><a href={mapsSearch(x.name, areas.find((a) => a.slug === x.area)?.nameAr)} target="_blank" rel="noopener"><Icon name="pin" size={17} />دوّر عليها</a></li>)}</ul>{others.length > more ? <button type="button" className="btn btn-sm" onClick={() => setMore(more + 120)}>اعرض أكتر</button> : null}</details> : null}
         </div>
       </div>
     </>

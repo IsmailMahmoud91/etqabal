@@ -15,7 +15,7 @@ export function CompareToggle({ slug, name, className = "" }: { slug: string; na
 export default function CompareButton({ slug, name }: { slug: string; name: string }) {
   const { list, toggle, full } = useCompare();
   const on = list.includes(slug);
-  return <button type="button" className="act" onClick={() => toggle(slug, name)} disabled={!on && full} aria-pressed={on} title={!on && full ? `المقارنة بتاخد ${MAX} أماكن بس` : undefined} aria-label={on ? "شيلها من المقارنة" : "ضيفها للمقارنة"}><Tick on={on} />قارن</button>;
+  return <button type="button" className="btn cmp-btn" onClick={() => toggle(slug, name)} disabled={!on && full} aria-pressed={on} title={!on && full ? `المقارنة بتاخد ${MAX} أماكن بس` : undefined} aria-label={on ? "شيلها من المقارنة" : "ضيفها للمقارنة"}><Tick on={on} />{on ? "في المقارنة" : "ضيفها للمقارنة"}</button>;
 }
 // Floating tray, shown on every page once something is picked.
 export function CompareTray() {

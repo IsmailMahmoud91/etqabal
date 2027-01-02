@@ -1,6 +1,7 @@
 import type { Rating, School } from "./types";
 import areasJson from "@/data/generated/areas.json";
 export const TYPE: Record<string, string> = { gov: "حكومي", exp: "رسمي لغات (تجريبي)", private: "خاص", lang: "لغات", intl: "دولي (إنترناشونال)", azhar: "أزهري" };
+export const TYPE_HINT: Record<string, string> = { gov: "مدارس الدولة، المنهج المصري بالعربي", exp: "مدارس الدولة، والمواد العلمية بالإنجليزي", private: "المنهج المصري بالعربي بمصاريف", lang: "المنهج المصري والمواد العلمية بلغة أجنبية", intl: "مناهج أجنبية: بريطاني، أمريكي، IB وغيرها", azhar: "المنهج مع مواد شرعية وعربية" };
 export const KIND: Record<string, string> = { school: "مدرسة", nursery: "حضانة", higher: "جامعة أو معهد" };
 export const KINDS: Record<string, string> = { school: "المدارس", nursery: "الحضانات", higher: "الجامعات والمعاهد" };
 export const STAGE: Record<string, string> = { nursery: "حضانة", kg: "رياض أطفال", primary: "ابتدائي", prep: "إعدادي", secondary: "ثانوي" };
@@ -10,7 +11,7 @@ export const STATUS: Record<string, string> = { reviewed: "راجعه فريقن
 export const SOCIAL: Record<string, string> = { facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", linkedin: "LinkedIn", x: "X", tiktok: "TikTok" };
 export const title = (s: Pick<School, "nameAr" | "nameEn">) => s.nameAr || s.nameEn || "";
 export const monthAr = (d: string) => { const m = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]; const [y, mo, day] = d.split("-"); return `${day ? +day + " " : ""}${m[+mo - 1]} ${y}`; };
-export const egp = (n: number, cur?: string) => n.toLocaleString("en-US") + " " + (!cur || cur === "EGP" ? "ج.م" : cur === "GBP" ? "جنيه إسترليني" : cur);
+export const egp = (n: number, cur?: string) => n.toLocaleString("en-US") + " " + ({ EGP: "ج.م", GBP: "جنيه إسترليني", USD: "دولار", EUR: "يورو" }[cur || "EGP"] || cur);
 
 // ---- Card / results helpers (derived only from what the record already says; nothing is guessed) ----
 
@@ -57,7 +58,7 @@ export function stageSet(s: Pick<School, "stages" | "grades">): string[] {
   if (s.grades) { const a = stageIx(s.grades.from), b = stageIx(s.grades.to); if (a >= 0 && b >= a) for (let i = a; i <= b; i++) set.add(ORDER[i]); }
   return ORDER.filter((x) => set.has(x));
 }
-export const stagesText = (s: Pick<School, "stages" | "grades">) => (s.grades ? `${s.grades.from} ← ${s.grades.to}` : s.stages.length ? s.stages.map((x) => STAGE[x] || x).join(" · ") : null);
+export const stagesText = (s: Pick<School, "stages" | "grades">) => (s.grades ? `من ${s.grades.from} لـ ${s.grades.to}` : s.stages.length ? s.stages.map((x) => STAGE[x] || x).join(" · ") : null);
 
 export const telHref = (p: string) => `tel:${p.replace(/[^+\d]/g, "")}`;
 // Egyptian mobile numbers only (010/011/012/015). Used for the WhatsApp shortcut; landlines and short numbers get none.

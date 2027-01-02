@@ -6,12 +6,13 @@
 //   3. kind and type are corrected from evidence in the name (typeAuto stays true when the type is inferred);
 //   4. every record gets a completeness score and the list is sorted by it.
 import fs from "node:fs";
+import { publishPass } from "./publish-pass.mjs";
 import { sameLocality, fold, plainName, km, boxArea, areaDist, isArabic, normPhones, LEGACY_PHONE, cleanLinks, cleanEmail, siteHost, NOT_OWN_SITE, networkOf, feeOk, feeLineOk, junkReason, classify, AZHAR_RE, nameKey, compareKeys, sameCoreConflict, typeClassOf, FIELDS, completeness, ratingOk, betterRating, CATEGORY_FEE_NOTE } from "./lib-quality.mjs";
 const root = new URL("..", import.meta.url).pathname;
 const rd = (p) => JSON.parse(fs.readFileSync(root + p, "utf8"));
 // Areas: the hand-made Cairo ones (data/areas.json, with boxes) + the districts the Greater Cairo import generated (data/areas-gc.json, no boxes).
 const cities = rd("data/cities.json");
-const gcAreas = fs.existsSync(root + "data/areas-gc.json") ? rd("data/areas-gc.json") : [];
+const gcAreas = fs.existsSync(root + "data/areas-gc.json") ? rd("data/areas-gc.json").map((a) => (a.slug === "october" ? { ...a, nameAr: "6 أكتوبر", nameEn: "6th of October" } : a)) : [];
 const areas = [...rd("data/areas.json"), ...gcAreas];
 { const seenA = new Set(); for (const a of areas) { if (seenA.has(a.slug)) throw new Error(`area slug listed twice: ${a.slug}`); seenA.add(a.slug); if (!cities.some((c) => c.slug === a.city)) throw new Error(`area ${a.slug}: unknown city ${a.city}`); } }
 const cityOf = Object.fromEntries(areas.map((a) => [a.slug, a.city]));
@@ -296,6 +297,10 @@ if (fs.existsSync(root + "data/category-fees.json")) {
   }
 }
 for (const s of final) { delete s._names; delete s._keys; delete s._keysP; delete s._typeFromName; delete s._phones; delete s._site; delete s._loose; s.sources = s.sources.filter((x, i, l) => l.findIndex((y) => y.url === x.url) === i); }
+
+// ── 6. Publish pass: placeholders out, phones dialable, types from Ministry names, bare records marked ──
+Q.publish = publishPass(final, cityOf, { completeness });
+console.log("publish:", Q.publish);
 
 const seen = new Set();
 for (const s of final) { let k = s.slug, i = 2; while (seen.has(k)) k = `${s.slug}-${i++}`; s.slug = k; seen.add(k); }
